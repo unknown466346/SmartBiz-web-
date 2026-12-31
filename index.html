@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartBiz India — Multi-Tenant Business Management SaaS</title>
-  <!-- Free Google Fonts & Font Awesome Icons -->
+  <title>SmartBiz India — Complete All-in-One Business Management SaaS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Free Open-Source Chart.js -->
+  <!-- Free Open-Source Libraries: Chart.js, jsPDF, QRCode.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <style>
     :root {
@@ -30,18 +31,18 @@
       --danger: #dc2626;
       --radius: 12px;
       --shadow: 0 4px 20px rgba(11, 25, 44, 0.07);
-      --transition: all 0.25s ease;
+      --transition: all 0.22s ease;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
     body { background: var(--bg-body); color: var(--text-main); line-height: 1.5; overflow-x: hidden; }
     .hidden { display: none !important; }
 
-    /* ================= LOADER OVERLAY ================= */
+    /* LOADER */
     #app-loader {
       position: fixed; inset: 0; background: var(--navy-900); color: var(--white);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      z-index: 2000; gap: 14px;
+      z-index: 3000; gap: 14px;
     }
     .spinner {
       width: 42px; height: 42px; border: 4px solid rgba(255,255,255,0.2);
@@ -49,207 +50,202 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ================= BUTTONS & BADGES ================= */
+    /* BUTTONS & BADGES */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 18px; border-radius: 8px; border: none; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 8px; border: none; font-size: 13.5px;
       font-weight: 600; cursor: pointer; transition: var(--transition); text-decoration: none;
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--navy-700); color: var(--white); }
-    .btn-primary:hover:not(:disabled) { background: var(--blue-600); transform: translateY(-1px); }
+    .btn-primary:hover:not(:disabled) { background: var(--blue-600); }
     .btn-outline { background: transparent; color: var(--navy-700); border: 1.5px solid var(--navy-700); }
     .btn-outline:hover:not(:disabled) { background: var(--navy-700); color: var(--white); }
+    .btn-success { background: var(--success); color: var(--white); }
     .btn-danger { background: var(--danger); color: var(--white); }
-    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
     .btn-light { background: var(--white); color: var(--navy-900); }
-    .btn-light:hover { background: var(--blue-100); }
-    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
 
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600; }
     .badge-green { background: #dcfce7; color: #166534; }
     .badge-yellow { background: #fef3c7; color: #92400e; }
     .badge-red { background: #fee2e2; color: #991b1b; }
     .badge-blue { background: #dbeafe; color: #1e40af; }
 
-    /* ================= PUBLIC NAVBAR ================= */
+    /* PUBLIC NAVBAR */
     .pub-nav {
       position: sticky; top: 0; z-index: 100; background: var(--navy-900); color: var(--white);
       padding: 14px 5%; display: flex; align-items: center; justify-content: space-between;
       box-shadow: 0 2px 12px rgba(0,0,0,0.15);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: var(--white); cursor: pointer; }
-    .brand i { background: var(--blue-600); padding: 8px; border-radius: 8px; font-size: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; color: var(--white); cursor: pointer; }
+    .brand i { background: var(--blue-600); padding: 8px; border-radius: 8px; font-size: 15px; }
     .pub-links { display: flex; align-items: center; gap: 18px; }
-    .pub-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: var(--transition); }
+    .pub-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; }
     .pub-links a:hover, .pub-links a.active { color: var(--white); }
     .hamburger { display: none; background: none; border: none; color: var(--white); font-size: 22px; cursor: pointer; }
 
-    /* ================= PUBLIC PAGES ================= */
-    .pub-page { animation: fadeIn 0.3s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .container { max-width: 1180px; margin: 0 auto; padding: 48px 5%; }
+    /* PUBLIC PAGES */
+    .pub-page { animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .container { max-width: 1180px; margin: 0 auto; padding: 44px 5%; }
     .hero {
       background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
-      color: var(--white); padding: 72px 5%; text-align: center;
+      color: var(--white); padding: 68px 5%; text-align: center;
     }
-    .hero h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 800; margin-bottom: 16px; }
-    .hero p { max-width: 680px; margin: 0 auto 28px; color: #cbd5e1; font-size: 16px; }
+    .hero h1 { font-size: clamp(26px, 5vw, 44px); font-weight: 800; margin-bottom: 14px; }
+    .hero p { max-width: 680px; margin: 0 auto 26px; color: #cbd5e1; font-size: 15.5px; }
     .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-    .section-title { text-align: center; margin-bottom: 36px; }
-    .section-title h2 { font-size: 28px; color: var(--navy-900); margin-bottom: 8px; }
-    .section-title p { color: var(--text-muted); font-size: 15px; }
+    .section-title { text-align: center; margin-bottom: 32px; }
+    .section-title h2 { font-size: 26px; color: var(--navy-900); margin-bottom: 6px; }
+    .section-title p { color: var(--text-muted); font-size: 14.5px; }
 
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
 
     .card {
-      background: var(--white); border-radius: var(--radius); padding: 24px;
-      border: 1px solid var(--border); box-shadow: var(--shadow); transition: var(--transition);
+      background: var(--white); border-radius: var(--radius); padding: 22px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
     }
-    .card:hover { transform: translateY(-2px); }
     .card-icon {
-      width: 48px; height: 48px; border-radius: 10px; background: var(--blue-100); color: var(--navy-700);
-      display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px;
+      width: 44px; height: 44px; border-radius: 10px; background: var(--blue-100); color: var(--navy-700);
+      display: flex; align-items: center; justify-content: center; font-size: 19px; margin-bottom: 12px;
     }
-    .card h3 { font-size: 18px; color: var(--navy-900); margin-bottom: 8px; }
-    .card p { font-size: 14px; color: var(--text-muted); }
+    .card h3 { font-size: 17px; color: var(--navy-900); margin-bottom: 6px; }
+    .card p { font-size: 13.5px; color: var(--text-muted); }
 
-    /* Auth Forms */
+    /* FORMS */
     .auth-box {
-      max-width: 480px; margin: 32px auto; background: var(--white); padding: 32px;
+      max-width: 480px; margin: 28px auto; background: var(--white); padding: 28px;
       border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border);
     }
-    .auth-box h2 { color: var(--navy-900); margin-bottom: 6px; }
-    .auth-box .sub { color: var(--text-muted); font-size: 13.5px; margin-bottom: 20px; }
-
-    .form-group { margin-bottom: 15px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--navy-900); margin-bottom: 6px; }
+    .auth-box h2 { color: var(--navy-900); margin-bottom: 4px; }
+    .auth-box .sub { color: var(--text-muted); font-size: 13px; margin-bottom: 18px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 600; color: var(--navy-900); margin-bottom: 5px; }
     .form-control {
-      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px;
-      font-size: 14px; outline: none; transition: var(--transition); background: var(--white);
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: 13.5px; outline: none; background: var(--white);
     }
     .form-control:focus { border-color: var(--blue-600); }
-    .form-error { color: var(--danger); font-size: 12px; margin-top: 4px; display: none; }
-    .alert-box {
-      padding: 12px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; display: none;
-    }
+    .form-error { color: var(--danger); font-size: 11.5px; margin-top: 3px; display: none; }
+    .alert-box { padding: 11px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; display: none; }
     .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
     .alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
 
     .pub-footer {
       background: var(--navy-950); color: #94a3b8; text-align: center;
-      padding: 28px 5%; font-size: 13.5px; margin-top: 40px;
+      padding: 24px 5%; font-size: 13px; margin-top: 36px;
     }
 
-    /* ================= DASHBOARD SHELL ================= */
+    /* DASHBOARD */
     .dash-wrapper { display: flex; min-height: 100vh; }
     .sidebar {
-      width: 265px; background: var(--navy-900); color: var(--white); display: flex;
+      width: 260px; background: var(--navy-900); color: var(--white); display: flex;
       flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; z-index: 200;
-      transition: transform 0.3s ease; overflow-y: auto; padding-bottom: 24px;
+      transition: transform 0.25s ease; overflow-y: auto; padding-bottom: 24px;
     }
     .sidebar-header {
-      padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
       display: flex; align-items: center; justify-content: space-between;
     }
     .sidebar-tenant-box {
-      margin: 12px 16px 4px; padding: 10px 12px; border-radius: 8px;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      margin: 12px 14px 4px; padding: 10px 12px; border-radius: 8px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
     }
     .sidebar-tenant-box small { color: #94a3b8; font-size: 11px; display: block; }
     .sidebar-tenant-box strong { font-size: 13.5px; color: var(--white); display: block; margin-top: 2px; }
     .sidebar-close { display: none; background: none; border: none; color: #cbd5e1; font-size: 20px; cursor: pointer; }
     .nav-group-label {
-      font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
-      color: #64748b; padding: 14px 20px 6px; font-weight: 700;
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px;
+      color: #64748b; padding: 14px 18px 5px; font-weight: 700;
     }
     .side-link {
-      display: flex; align-items: center; gap: 12px; padding: 10px 20px; color: #cbd5e1;
-      font-size: 13.5px; font-weight: 500; cursor: pointer; transition: var(--transition);
-      border-left: 3px solid transparent;
+      display: flex; align-items: center; gap: 11px; padding: 9.5px 18px; color: #cbd5e1;
+      font-size: 13.5px; font-weight: 500; cursor: pointer; border-left: 3px solid transparent;
     }
-    .side-link i { width: 18px; text-align: center; }
+    .side-link i { width: 17px; text-align: center; }
     .side-link:hover { background: rgba(255,255,255,0.06); color: var(--white); }
-    .side-link.active {
-      background: rgba(37, 99, 235, 0.2); color: var(--white);
-      border-left-color: var(--blue-500); font-weight: 600;
-    }
+    .side-link.active { background: rgba(37, 99, 235, 0.22); color: var(--white); border-left-color: var(--blue-500); font-weight: 600; }
 
-    .dash-main { flex: 1; margin-left: 265px; display: flex; flex-direction: column; min-width: 0; }
+    .dash-main { flex: 1; margin-left: 260px; display: flex; flex-direction: column; min-width: 0; }
     .topbar {
-      background: var(--white); border-bottom: 1px solid var(--border); padding: 14px 24px;
+      background: var(--white); border-bottom: 1px solid var(--border); padding: 12px 22px;
       display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 90;
     }
-    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
     .dash-menu-btn {
       display: none; background: var(--bg-body); border: 1px solid var(--border);
-      padding: 8px 11px; border-radius: 8px; cursor: pointer; color: var(--navy-900); font-size: 16px;
+      padding: 7px 10px; border-radius: 8px; cursor: pointer; color: var(--navy-900); font-size: 16px;
     }
-    .topbar h2 { font-size: 18px; color: var(--navy-900); }
-    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar h2 { font-size: 17px; color: var(--navy-900); }
+    .topbar-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
 
-    .dash-content { padding: 24px; flex: 1; }
-    .dash-page { animation: fadeIn 0.25s ease; }
+    .dash-content { padding: 20px; flex: 1; }
+    .dash-page { animation: fadeIn 0.2s ease; }
 
-    /* KPI Cards */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
     .kpi-card {
-      background: var(--white); border-radius: var(--radius); padding: 20px;
+      background: var(--white); border-radius: var(--radius); padding: 18px;
       border: 1px solid var(--border); box-shadow: var(--shadow);
       display: flex; align-items: center; justify-content: space-between;
     }
-    .kpi-info span { font-size: 13px; color: var(--text-muted); font-weight: 500; }
-    .kpi-info h3 { font-size: 22px; color: var(--navy-900); margin-top: 4px; }
+    .kpi-info span { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+    .kpi-info h3 { font-size: 21px; color: var(--navy-900); margin-top: 3px; }
     .kpi-icon {
-      width: 46px; height: 46px; border-radius: 10px; background: var(--blue-100); color: var(--navy-700);
-      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      width: 44px; height: 44px; border-radius: 10px; background: var(--blue-100); color: var(--navy-700);
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
     }
 
-    /* Tables & Panels */
     .panel {
       background: var(--white); border-radius: var(--radius); border: 1px solid var(--border);
-      box-shadow: var(--shadow); padding: 20px; margin-bottom: 24px;
+      box-shadow: var(--shadow); padding: 18px; margin-bottom: 20px;
     }
     .panel-header {
       display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
     }
-    .panel-header h3 { font-size: 16px; color: var(--navy-900); }
-    .search-box { position: relative; max-width: 260px; width: 100%; }
+    .panel-header h3 { font-size: 15.5px; color: var(--navy-900); }
+    .search-box { position: relative; max-width: 240px; width: 100%; }
     .search-box input {
-      width: 100%; padding: 8px 12px 8px 34px; border: 1.5px solid var(--border);
-      border-radius: 8px; font-size: 13.5px; outline: none;
+      width: 100%; padding: 7px 12px 7px 32px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 13px; outline: none;
     }
-    .search-box i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 13px; }
+    .search-box i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 12px; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 580px; }
-    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
-    th { background: #f8fafc; color: var(--navy-900); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+    th { background: #f8fafc; color: var(--navy-900); font-weight: 600; font-size: 11.5px; text-transform: uppercase; }
     tr:hover td { background: #f8fafc; }
 
-    .perm-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+    .perm-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 5px; }
     .perm-item {
       display: inline-flex; align-items: center; gap: 6px; background: #f8fafc;
-      border: 1px solid var(--border); padding: 6px 10px; border-radius: 6px; font-size: 13px; cursor: pointer;
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px; font-size: 12.5px; cursor: pointer;
     }
 
-    .chart-box { position: relative; height: 280px; width: 100%; }
-    .info-row {
-      display: flex; justify-content: space-between; padding: 10px 0;
-      border-bottom: 1px solid var(--border); font-size: 14px;
-    }
+    .chart-box { position: relative; height: 260px; width: 100%; }
+    .info-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
     .info-row span { color: var(--text-muted); }
 
-    /* Toast */
+    .qr-card { text-align: center; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .qr-box { display: flex; justify-content: center; margin: 10px 0; }
+
+    /* CUSTOMER PUBLIC QR MENU */
+    #customer-qr-shell { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .menu-item-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px;
+    }
+
     #toast {
-      position: fixed; bottom: 24px; right: 24px; background: var(--navy-900); color: var(--white);
-      padding: 12px 20px; border-radius: 10px; font-size: 13.5px; font-weight: 500;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.2); z-index: 999; opacity: 0; pointer-events: none;
-      transform: translateY(15px); transition: all 0.3s ease; max-width: 90vw;
+      position: fixed; bottom: 20px; right: 20px; background: var(--navy-900); color: var(--white);
+      padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 500;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.22); z-index: 2500; opacity: 0; pointer-events: none;
+      transform: translateY(15px); transition: all 0.28s ease; max-width: 90vw;
     }
     #toast.show { opacity: 1; transform: translateY(0); }
 
@@ -259,9 +255,8 @@
     @media (max-width: 900px) {
       .hamburger { display: block; }
       .pub-links {
-        position: fixed; top: 62px; left: 0; right: 0; background: var(--navy-900);
-        flex-direction: column; padding: 20px; gap: 16px; display: none;
-        border-top: 1px solid rgba(255,255,255,0.1);
+        position: fixed; top: 60px; left: 0; right: 0; background: var(--navy-900);
+        flex-direction: column; padding: 18px; gap: 14px; display: none;
       }
       .pub-links.open { display: flex; }
       .sidebar { transform: translateX(-100%); }
@@ -269,16 +264,37 @@
       .sidebar-close { display: block; }
       .dash-main { margin-left: 0; }
       .dash-menu-btn { display: inline-flex; }
-      .dash-content { padding: 16px; }
+      .dash-content { padding: 14px; }
     }
   </style>
 </head>
 <body>
 
-<!-- INITIAL AUTH SESSION LOADER -->
 <div id="app-loader">
   <div class="spinner"></div>
-  <p style="font-size:14px; color:#cbd5e1;">SmartBiz India सुरक्षित सत्र (Session) जाँच रहा है...</p>
+  <p style="font-size:13.5px; color:#cbd5e1;">SmartBiz India लोड हो रहा है...</p>
+</div>
+
+<!-- =========================================================
+     0. PUBLIC CUSTOMER QR MENU (NO LOGIN REQUIRED)
+========================================================= -->
+<div id="customer-qr-shell" class="hidden">
+  <div class="panel" style="background:linear-gradient(135deg, var(--navy-900), var(--navy-700)); color:#fff;">
+    <span class="badge badge-blue" id="cust-table-badge">Table</span>
+    <h2 id="cust-rest-name" style="margin-top:6px;">Digital QR Menu</h2>
+    <p style="font-size:13px; color:#cbd5e1;">Select items below and place your order directly to the kitchen.</p>
+  </div>
+  <div id="cust-menu-list">Loading menu...</div>
+  <div class="panel" id="cust-cart-panel" style="margin-top:16px;">
+    <h3>Your Cart (<span id="cart-count">0</span> items) — Total: ₹<span id="cart-total">0</span></h3>
+    <div class="form-group" style="margin-top:10px;">
+      <label>Your Name *</label>
+      <input type="text" id="cust-name" class="form-control" placeholder="Enter your name" />
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="placeCustomerOrder()">
+      <i class="fa-solid fa-bell-concierge"></i> Place Order Now
+    </button>
+  </div>
 </div>
 
 <!-- =========================================================
@@ -290,7 +306,6 @@
       <i class="fa-solid fa-layer-group"></i>
       <span>SmartBiz India</span>
     </div>
-
     <div class="pub-links" id="pub-nav-links">
       <a onclick="openPublicPage('pub-home')" data-pub="pub-home" class="active">Home</a>
       <a onclick="openPublicPage('pub-about')" data-pub="pub-about">About Us</a>
@@ -300,321 +315,190 @@
       <button class="btn btn-outline btn-sm" style="color:#fff; border-color:#64748b;" onclick="openPublicPage('pub-login')">Login</button>
       <button class="btn btn-primary btn-sm" onclick="openPublicPage('pub-register')">Start Free</button>
     </div>
-
-    <button class="hamburger" onclick="togglePublicMenu()" aria-label="Menu">
-      <i class="fa-solid fa-bars"></i>
-    </button>
+    <button class="hamburger" onclick="togglePublicMenu()"><i class="fa-solid fa-bars"></i></button>
   </nav>
 
-  <!-- PUBLIC PAGE 1: HOME -->
+  <!-- HOME -->
   <section id="pub-home" class="pub-page">
     <div class="hero">
-      <span class="badge badge-blue" style="margin-bottom:14px;">100% Free-First Multi-Tenant SaaS</span>
-      <h1>Manage Your Entire Business From One Secure Platform</h1>
-      <p>Building Rent & Electricity, Restaurant QR Ordering, Shop Inventory & Billing, and Staff Management — built for Indian business owners.</p>
+      <span class="badge badge-blue" style="margin-bottom:12px;">100% Free-First Multi-Tenant SaaS</span>
+      <h1>All-in-One Business Management Platform for India</h1>
+      <p>Building Rent & Electricity Billing, Restaurant QR Menu & Kitchen Orders, Shop Inventory & P&L, and Staff Attendance & Payroll — all live in one secure workspace.</p>
       <div class="hero-btns">
-        <button class="btn btn-light" onclick="openPublicPage('pub-register')">
-          <i class="fa-solid fa-user-plus"></i> Create Free Business Account
-        </button>
-        <button class="btn btn-outline" style="color:#fff; border-color:#fff;" onclick="openPublicPage('pub-login')">
-          <i class="fa-solid fa-right-to-bracket"></i> Owner / Staff Login
-        </button>
+        <button class="btn btn-light" onclick="openPublicPage('pub-register')"><i class="fa-solid fa-user-plus"></i> Create Free Account</button>
+        <button class="btn btn-outline" style="color:#fff; border-color:#fff;" onclick="openPublicPage('pub-login')"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
       </div>
     </div>
-
     <div class="container">
       <div class="section-title">
-        <h2>All-in-One Business Modules</h2>
-        <p>Four powerful software modules with strict multi-tenant data isolation.</p>
+        <h2>4 Complete Live Modules</h2>
+        <p>Every module saves directly to your isolated cloud database.</p>
       </div>
       <div class="grid-4">
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-building"></i></div>
-          <h3>Building Management</h3>
-          <p>Rooms, tenants, automatic rent & electricity meter calculation, dues & PDF receipts.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-utensils"></i></div>
-          <h3>Restaurant QR System</h3>
-          <p>Digital QR menu, table-wise QR codes, live kitchen order board & fast billing.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-store"></i></div>
-          <h3>Shop Management</h3>
-          <p>Product inventory, stock in/out, sales & purchase invoices, and profit & loss.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-users-gear"></i></div>
-          <h3>Staff Management</h3>
-          <p>Employee records, daily attendance register, salary calculation & role permissions.</p>
-        </div>
+        <div class="card"><div class="card-icon"><i class="fa-solid fa-building"></i></div><h3>Building Management</h3><p>Multiple buildings, rooms, tenants, electricity meter billing, PDF receipts & WhatsApp share.</p></div>
+        <div class="card"><div class="card-icon"><i class="fa-solid fa-utensils"></i></div><h3>Restaurant QR System</h3><p>Digital food menu, table-wise QR generator, customer ordering & live kitchen board.</p></div>
+        <div class="card"><div class="card-icon"><i class="fa-solid fa-store"></i></div><h3>Shop Management</h3><p>Product inventory, stock alerts, sales billing, purchases & automatic profit calculation.</p></div>
+        <div class="card"><div class="card-icon"><i class="fa-solid fa-users-gear"></i></div><h3>Staff Management</h3><p>Role-based staff logins, daily attendance register & monthly salary payouts.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- PUBLIC PAGE 2: ABOUT US -->
+  <!-- ABOUT -->
   <section id="pub-about" class="pub-page hidden">
     <div class="container">
-      <div class="section-title">
-        <h2>About SmartBiz India</h2>
-        <p>Built to digitize Indian small & medium businesses without costly subscriptions.</p>
-      </div>
+      <div class="section-title"><h2>About SmartBiz India</h2><p>Free-First Multi-Tenant SaaS engineered for Indian business owners.</p></div>
       <div class="grid-2">
-        <div class="card">
-          <h3>Our Vision</h3>
-          <p>Thousands of building owners, restaurant managers, and shopkeepers still rely on paper registers. SmartBiz India brings all essential operations into one fast, mobile-friendly, secure multi-tenant web platform.</p>
-        </div>
-        <div class="card">
-          <h3>True Multi-Tenant Security</h3>
-          <p>Every business gets its own isolated Tenant ID enforced by Firebase Authentication and Firestore Security Rules so one business can never access another business's records.</p>
-        </div>
+        <div class="card"><h3>Our Mission</h3><p>Replace paper registers with a fast, mobile-first cloud platform that works on any Android phone or desktop.</p></div>
+        <div class="card"><h3>Strict Data Isolation</h3><p>Powered by Firebase Authentication and Firestore Security Rules so each business gets a private Tenant ID.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- PUBLIC PAGE 3: SERVICES -->
+  <!-- SERVICES -->
   <section id="pub-services" class="pub-page hidden">
     <div class="container">
-      <div class="section-title">
-        <h2>Our Core Services</h2>
-        <p>Designed for both Android mobile phones and desktop computers.</p>
-      </div>
+      <div class="section-title"><h2>Core Services</h2><p>Everything you need to run daily operations smoothly.</p></div>
       <div class="grid-2">
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
-          <h3>Smart Rent & Electricity Billing</h3>
-          <p>Track multiple buildings, vacant rooms, security deposits, partial payments, and share receipts on WhatsApp.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-qrcode"></i></div>
-          <h3>Contactless Table QR Ordering</h3>
-          <p>Generate free table QR codes. Customers scan, order from their phones, and orders appear directly in the kitchen.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
-          <h3>Retail Inventory & Billing</h3>
-          <p>Manage products, low-stock alerts, customer & supplier accounts, and daily profit-loss summaries.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-user-check"></i></div>
-          <h3>Attendance & Role-Based Staff</h3>
-          <p>Create Manager & Staff accounts with exact permissions, track attendance, and calculate monthly salaries.</p>
-        </div>
+        <div class="card"><h3>Rent & Electricity Automation</h3><p>Auto-calculate units used, total payable, partial payments, dues, and generate instant PDF receipts.</p></div>
+        <div class="card"><h3>Contactless Table QR Ordering</h3><p>Generate printable QR codes for every table and manage incoming kitchen orders in real time.</p></div>
+        <div class="card"><h3>Shop Inventory & Profit Tracking</h3><p>Automatic stock deduction on every sale with instant profit and low-stock visibility.</p></div>
+        <div class="card"><h3>Team Roles & Attendance</h3><p>Add managers and staff with module-level permissions and mark daily attendance in one tap.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- PUBLIC PAGE 4: PRICING -->
+  <!-- PRICING -->
   <section id="pub-pricing" class="pub-page hidden">
     <div class="container">
-      <div class="section-title">
-        <h2>Simple, Transparent Pricing</h2>
-        <p>Free-First platform powered by Firebase Spark Free Plan.</p>
-      </div>
+      <div class="section-title"><h2>Pricing</h2><p>Start 100% Free with Firebase Spark Plan.</p></div>
       <div class="grid-3">
-        <div class="card" style="border: 2px solid var(--navy-700);">
-          <span class="badge badge-green" style="margin-bottom:10px;">Active Now</span>
-          <h3>Free-First Starter</h3>
-          <h2 style="font-size:32px; color:var(--navy-900); margin:12px 0;">₹0 <span style="font-size:14px; color:var(--text-muted);">/ month</span></h2>
-          <p style="margin-bottom:18px;">All 4 Modules (Building, Restaurant, Shop, Staff) with isolated cloud database.</p>
-          <button class="btn btn-primary" style="width:100%;" onclick="openPublicPage('pub-register')">Get Started Free</button>
+        <div class="card" style="border:2px solid var(--navy-700);">
+          <span class="badge badge-green">Active</span>
+          <h3 style="margin-top:8px;">Free-First Starter</h3>
+          <h2 style="font-size:30px; margin:10px 0;">₹0 / month</h2>
+          <p style="margin-bottom:14px;">All 4 Modules + PDF Receipts + QR Menu + JSON Backup.</p>
+          <button class="btn btn-primary" style="width:100%;" onclick="openPublicPage('pub-register')">Start Free</button>
         </div>
         <div class="card">
-          <span class="badge badge-blue" style="margin-bottom:10px;">Future SaaS Plan</span>
-          <h3>Business Pro</h3>
-          <h2 style="font-size:32px; color:var(--navy-900); margin:12px 0;">Coming Soon</h2>
-          <p style="margin-bottom:18px;">Multi-branch analytics, custom domain branding, and automated cloud backups.</p>
-          <button class="btn btn-outline" style="width:100%;" onclick="showToast('Currently 100% Free-First Mode is active!')">Learn More</button>
+          <span class="badge badge-blue">Future</span>
+          <h3 style="margin-top:8px;">Business Pro</h3>
+          <h2 style="font-size:30px; margin:10px 0;">Coming Soon</h2>
+          <p>Custom domain & multi-branch enterprise analytics.</p>
         </div>
         <div class="card">
-          <span class="badge badge-yellow" style="margin-bottom:10px;">Future Enterprise</span>
-          <h3>Enterprise</h3>
-          <h2 style="font-size:32px; color:var(--navy-900); margin:12px 0;">Custom</h2>
-          <p style="margin-bottom:18px;">Dedicated database quotas and custom workflows for large teams.</p>
-          <button class="btn btn-outline" style="width:100%;" onclick="openPublicPage('pub-contact')">Contact Sales</button>
+          <span class="badge badge-yellow">Custom</span>
+          <h3 style="margin-top:8px;">Enterprise</h3>
+          <h2 style="font-size:30px; margin:10px 0;">Custom</h2>
+          <p>Dedicated cloud limits for large chains.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PUBLIC PAGE 5: CONTACT US -->
+  <!-- CONTACT -->
   <section id="pub-contact" class="pub-page hidden">
     <div class="container">
-      <div class="auth-box" style="max-width: 540px;">
+      <div class="auth-box" style="max-width:520px;">
         <h2>Contact Us</h2>
-        <p class="sub">Your message is saved directly to SmartBiz India's Firestore database.</p>
+        <p class="sub">Messages are saved directly to Firestore.</p>
         <div id="contact-alert" class="alert-box"></div>
-        <form id="contact-form" onsubmit="handleContactSubmit(event)" novalidate>
-          <div class="form-group">
-            <label>Full Name *</label>
-            <input type="text" id="c-name" class="form-control" placeholder="Enter your name" required />
-            <div class="form-error" id="err-c-name">Please enter your full name.</div>
-          </div>
-          <div class="form-group">
-            <label>Email Address *</label>
-            <input type="email" id="c-email" class="form-control" placeholder="you@example.com" required />
-            <div class="form-error" id="err-c-email">Please enter a valid email address.</div>
-          </div>
-          <div class="form-group">
-            <label>Message *</label>
-            <textarea id="c-msg" rows="4" class="form-control" placeholder="Write your message..." required></textarea>
-            <div class="form-error" id="err-c-msg">Message must be at least 10 characters.</div>
-          </div>
-          <button type="submit" id="btn-contact" class="btn btn-primary" style="width:100%;">
-            <i class="fa-solid fa-paper-plane"></i> Send Message
-          </button>
+        <form onsubmit="handleContactSubmit(event)" novalidate>
+          <div class="form-group"><label>Full Name *</label><input type="text" id="c-name" class="form-control" required /></div>
+          <div class="form-group"><label>Email *</label><input type="email" id="c-email" class="form-control" required /></div>
+          <div class="form-group"><label>Message *</label><textarea id="c-msg" rows="4" class="form-control" required></textarea></div>
+          <button type="submit" id="btn-contact" class="btn btn-primary" style="width:100%;">Send Message</button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- PUBLIC PAGE 6: LOGIN -->
+  <!-- LOGIN -->
   <section id="pub-login" class="pub-page hidden">
     <div class="container">
       <div class="auth-box">
         <h2>Secure Login</h2>
-        <p class="sub">Sign in to access your isolated Business Dashboard.</p>
+        <p class="sub">Access your isolated SmartBiz India dashboard.</p>
         <div id="login-alert" class="alert-box"></div>
-        <form id="login-form" onsubmit="handleLoginSubmit(event)" novalidate>
-          <div class="form-group">
-            <label>Email Address *</label>
-            <input type="email" id="l-email" class="form-control" placeholder="owner@business.com" required />
-            <div class="form-error" id="err-l-email">Enter a valid email address.</div>
-          </div>
-          <div class="form-group">
-            <label>Password *</label>
-            <input type="password" id="l-pass" class="form-control" placeholder="Enter your password" required />
-            <div class="form-error" id="err-l-pass">Password must be at least 6 characters.</div>
-          </div>
-          <div style="text-align:right; margin-bottom:16px;">
+        <form onsubmit="handleLoginSubmit(event)" novalidate>
+          <div class="form-group"><label>Email *</label><input type="email" id="l-email" class="form-control" required /></div>
+          <div class="form-group"><label>Password *</label><input type="password" id="l-pass" class="form-control" required /></div>
+          <div style="text-align:right; margin-bottom:14px;">
             <a href="#" onclick="openPublicPage('pub-forgot'); return false;" style="font-size:13px; color:var(--blue-600);">Forgot Password?</a>
           </div>
-          <button type="submit" id="btn-login" class="btn btn-primary" style="width:100%;">
-            <i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard
-          </button>
+          <button type="submit" id="btn-login" class="btn btn-primary" style="width:100%;">Login to Dashboard</button>
         </form>
-        <p style="text-align:center; font-size:13px; margin-top:16px; color:var(--text-muted);">
-          New to SmartBiz India? <a href="#" onclick="openPublicPage('pub-register'); return false;" style="color:var(--blue-600); font-weight:600;">Register Free Account</a>
+        <p style="text-align:center; font-size:13px; margin-top:14px;">
+          New here? <a href="#" onclick="openPublicPage('pub-register'); return false;" style="color:var(--blue-600); font-weight:600;">Register Free</a>
         </p>
       </div>
     </div>
   </section>
 
-  <!-- PUBLIC PAGE 7: REGISTER -->
+  <!-- REGISTER -->
   <section id="pub-register" class="pub-page hidden">
     <div class="container">
       <div class="auth-box">
         <h2>Create Business Account</h2>
-        <p class="sub">A unique isolated Tenant ID will be created for your business.</p>
+        <p class="sub">Generates a unique isolated Tenant ID for your business.</p>
         <div id="reg-alert" class="alert-box"></div>
-        <form id="register-form" onsubmit="handleRegisterSubmit(event)" novalidate>
-          <div class="form-group">
-            <label>Full Name *</label>
-            <input type="text" id="r-name" class="form-control" placeholder="e.g. Aditya Kumar" required />
-            <div class="form-error" id="err-r-name">Full name is required (min 2 chars).</div>
-          </div>
-          <div class="form-group">
-            <label>Email Address *</label>
-            <input type="email" id="r-email" class="form-control" placeholder="owner@business.com" required />
-            <div class="form-error" id="err-r-email">Enter a valid email address.</div>
-          </div>
-          <div class="form-group">
-            <label>Mobile Number *</label>
-            <input type="tel" id="r-mobile" class="form-control" placeholder="10-digit mobile number" required />
-            <div class="form-error" id="err-r-mobile">Enter a valid 10-digit mobile number.</div>
-          </div>
-          <div class="form-group">
-            <label>Business Name *</label>
-            <input type="text" id="r-biz" class="form-control" placeholder="e.g. Sharma Enterprises" required />
-            <div class="form-error" id="err-r-biz">Business name is required.</div>
-          </div>
+        <form onsubmit="handleRegisterSubmit(event)" novalidate>
+          <div class="form-group"><label>Full Name *</label><input type="text" id="r-name" class="form-control" required /></div>
+          <div class="form-group"><label>Email *</label><input type="email" id="r-email" class="form-control" required /></div>
+          <div class="form-group"><label>Mobile Number (10 digits) *</label><input type="tel" id="r-mobile" class="form-control" required /></div>
+          <div class="form-group"><label>Business Name *</label><input type="text" id="r-biz" class="form-control" required /></div>
           <div class="form-group">
             <label>Business Type *</label>
             <select id="r-type" class="form-control" required>
-              <option value="">-- Select Business Type --</option>
               <option value="All-in-One Business">All-in-One (Building + Restaurant + Shop)</option>
-              <option value="Building & Rental">Building & Rental Property</option>
-              <option value="Restaurant & Dhaba">Restaurant / Dhaba / Cafe</option>
-              <option value="Retail Shop & Kirana">Retail Shop / Kirana / Store</option>
-              <option value="Other">Other Business</option>
+              <option value="Building & Rental">Building & Rental</option>
+              <option value="Restaurant & Dhaba">Restaurant / Dhaba</option>
+              <option value="Retail Shop">Retail Shop / Kirana</option>
             </select>
-            <div class="form-error" id="err-r-type">Please select a business type.</div>
           </div>
-          <div class="form-group">
-            <label>Password *</label>
-            <input type="password" id="r-pass" class="form-control" placeholder="Minimum 6 characters" required />
-            <div class="form-error" id="err-r-pass">Password must be at least 6 characters.</div>
-          </div>
-          <div class="form-group">
-            <label>Confirm Password *</label>
-            <input type="password" id="r-cpass" class="form-control" placeholder="Re-enter password" required />
-            <div class="form-error" id="err-r-cpass">Passwords do not match.</div>
-          </div>
-          <button type="submit" id="btn-register" class="btn btn-primary" style="width:100%;">
-            <i class="fa-solid fa-building-shield"></i> Register Business
-          </button>
+          <div class="form-group"><label>Password (min 6 chars) *</label><input type="password" id="r-pass" class="form-control" required /></div>
+          <div class="form-group"><label>Confirm Password *</label><input type="password" id="r-cpass" class="form-control" required /></div>
+          <button type="submit" id="btn-register" class="btn btn-primary" style="width:100%;">Register Business</button>
         </form>
-        <p style="text-align:center; font-size:13px; margin-top:16px; color:var(--text-muted);">
-          Already have an account? <a href="#" onclick="openPublicPage('pub-login'); return false;" style="color:var(--blue-600); font-weight:600;">Login</a>
-        </p>
       </div>
     </div>
   </section>
 
-  <!-- PUBLIC PAGE 8: FORGOT PASSWORD -->
+  <!-- FORGOT PASSWORD -->
   <section id="pub-forgot" class="pub-page hidden">
     <div class="container">
       <div class="auth-box">
         <h2>Reset Password</h2>
-        <p class="sub">Enter your registered email. Firebase will send a real password reset link.</p>
+        <p class="sub">We will send a Firebase password reset email.</p>
         <div id="forgot-alert" class="alert-box"></div>
-        <form id="forgot-form" onsubmit="handleForgotSubmit(event)" novalidate>
-          <div class="form-group">
-            <label>Registered Email *</label>
-            <input type="email" id="f-email" class="form-control" placeholder="owner@business.com" required />
-            <div class="form-error" id="err-f-email">Please enter a valid email address.</div>
-          </div>
-          <button type="submit" id="btn-forgot" class="btn btn-primary" style="width:100%;">
-            <i class="fa-solid fa-envelope"></i> Send Reset Email
-          </button>
+        <form onsubmit="handleForgotSubmit(event)" novalidate>
+          <div class="form-group"><label>Registered Email *</label><input type="email" id="f-email" class="form-control" required /></div>
+          <button type="submit" id="btn-forgot" class="btn btn-primary" style="width:100%;">Send Reset Email</button>
         </form>
-        <p style="text-align:center; font-size:13px; margin-top:16px;">
-          <a href="#" onclick="openPublicPage('pub-login'); return false;" style="color:var(--blue-600); font-weight:600;">Back to Login</a>
-        </p>
       </div>
     </div>
   </section>
 
-  <footer class="pub-footer">
-    &copy; 2026 SmartBiz India — Free-First Multi-Tenant Business Management SaaS (Phase 3 Auth Active)
-  </footer>
+  <footer class="pub-footer">&copy; 2026 SmartBiz India — All-in-One Free-First Business Management SaaS</footer>
 </div>
 
 <!-- =========================================================
-     2. PROTECTED DASHBOARD SHELL (AUTHENTICATED USERS ONLY)
+     2. PROTECTED DASHBOARD SHELL (ALL MODULES LIVE)
 ========================================================= -->
 <div id="dashboard-shell" class="dash-wrapper hidden">
   <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
 
-  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
-      <div class="brand" style="font-size:17px;">
-        <i class="fa-solid fa-layer-group"></i>
-        <span>SmartBiz India</span>
-      </div>
-      <button class="sidebar-close" onclick="toggleSidebar(false)">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+      <div class="brand" style="font-size:17px;"><i class="fa-solid fa-layer-group"></i><span>SmartBiz India</span></div>
+      <button class="sidebar-close" onclick="toggleSidebar(false)"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
     <div class="sidebar-tenant-box">
       <small id="side-role-badge">ROLE</small>
       <strong id="side-biz-name">Loading...</strong>
-      <small id="side-tenant-id" style="margin-top:2px; font-family:monospace;">ID: —</small>
+      <small id="side-tenant-id" style="font-family:monospace;">ID: —</small>
     </div>
 
-    <!-- SUPER ADMIN MENU -->
     <div id="nav-superadmin-group" class="hidden">
       <div class="nav-group-label" style="color:#60a5fa;">Platform Control</div>
       <div class="side-link" data-dash="dash-superadmin" onclick="openDashPage('dash-superadmin', 'Super Admin Panel')">
@@ -628,345 +512,276 @@
     </div>
 
     <div class="nav-group-label perm-group" data-perm="building">Building Module</div>
-    <div class="side-link perm-link" data-perm="building" data-dash="dash-building" onclick="openDashPage('dash-building', 'Building Management')">
-      <i class="fa-solid fa-building"></i> Building Management
+    <div class="side-link perm-link" data-perm="building" data-dash="dash-building" onclick="openDashPage('dash-building', 'Buildings & Rooms')">
+      <i class="fa-solid fa-building"></i> Buildings & Rooms
     </div>
-    <div class="side-link perm-link" data-perm="building" data-dash="dash-room" onclick="openDashPage('dash-room', 'Room Management')">
-      <i class="fa-solid fa-door-open"></i> Room Management
-    </div>
-    <div class="side-link perm-link" data-perm="building" data-dash="dash-tenant" onclick="openDashPage('dash-tenant', 'Tenant Management')">
-      <i class="fa-solid fa-people-roof"></i> Tenant Management
+    <div class="side-link perm-link" data-perm="building" data-dash="dash-tenant" onclick="openDashPage('dash-tenant', 'Tenants & Rent Billing')">
+      <i class="fa-solid fa-file-invoice-dollar"></i> Tenants, Rent & Electricity
     </div>
 
     <div class="nav-group-label perm-group" data-perm="restaurant">Restaurant QR Module</div>
-    <div class="side-link perm-link" data-perm="restaurant" data-dash="dash-restaurant" onclick="openDashPage('dash-restaurant', 'Restaurant Management')">
-      <i class="fa-solid fa-utensils"></i> Restaurant Management
+    <div class="side-link perm-link" data-perm="restaurant" data-dash="dash-food" onclick="openDashPage('dash-food', 'Food Menu & QR Codes')">
+      <i class="fa-solid fa-qrcode"></i> Menu & Table QR
     </div>
-    <div class="side-link perm-link" data-perm="restaurant" data-dash="dash-qrmenu" onclick="openDashPage('dash-qrmenu', 'QR Menu')">
-      <i class="fa-solid fa-qrcode"></i> QR Menu
-    </div>
-    <div class="side-link perm-link" data-perm="restaurant" data-dash="dash-food" onclick="openDashPage('dash-food', 'Food Management')">
-      <i class="fa-solid fa-bowl-food"></i> Food Management
-    </div>
-    <div class="side-link perm-link" data-perm="restaurant" data-dash="dash-order" onclick="openDashPage('dash-order', 'Order Management')">
-      <i class="fa-solid fa-receipt"></i> Order Management
+    <div class="side-link perm-link" data-perm="restaurant" data-dash="dash-order" onclick="openDashPage('dash-order', 'Kitchen Order Board')">
+      <i class="fa-solid fa-utensils"></i> Kitchen Orders
     </div>
 
-    <div class="nav-group-label perm-group" data-perm="shop">Shop & Inventory</div>
-    <div class="side-link perm-link" data-perm="shop" data-dash="dash-shop" onclick="openDashPage('dash-shop', 'Shop Management')">
-      <i class="fa-solid fa-store"></i> Shop Management
+    <div class="nav-group-label perm-group" data-perm="shop">Shop Module</div>
+    <div class="side-link perm-link" data-perm="shop" data-dash="dash-inventory" onclick="openDashPage('dash-inventory', 'Shop Inventory')">
+      <i class="fa-solid fa-boxes-stacked"></i> Product Inventory
     </div>
-    <div class="side-link perm-link" data-perm="shop" data-dash="dash-inventory" onclick="openDashPage('dash-inventory', 'Inventory')">
-      <i class="fa-solid fa-boxes-stacked"></i> Inventory
+    <div class="side-link perm-link" data-perm="shop" data-dash="dash-shop" onclick="openDashPage('dash-shop', 'Shop Billing & P&L')">
+      <i class="fa-solid fa-cash-register"></i> Sales Billing & P&L
     </div>
 
     <div class="nav-group-label">Team & System</div>
-    <div class="side-link perm-link" data-perm="staff" data-dash="dash-staff" onclick="openDashPage('dash-staff', 'Staff Management')">
-      <i class="fa-solid fa-users-gear"></i> Staff Management
+    <div class="side-link perm-link" data-perm="staff" data-dash="dash-staff" onclick="openDashPage('dash-staff', 'Staff, Attendance & Salary')">
+      <i class="fa-solid fa-users-gear"></i> Staff & Attendance
     </div>
-    <div class="side-link perm-link" data-perm="reports" data-dash="dash-reports" onclick="openDashPage('dash-reports', 'Reports & Analytics')">
-      <i class="fa-solid fa-chart-pie"></i> Reports
+    <div class="side-link perm-link" data-perm="reports" data-dash="dash-reports" onclick="openDashPage('dash-reports', 'Reports & Backup')">
+      <i class="fa-solid fa-chart-pie"></i> Reports & Backup
     </div>
     <div class="side-link perm-link" data-perm="settings" data-dash="dash-settings" onclick="openDashPage('dash-settings', 'Business Settings')">
       <i class="fa-solid fa-gear"></i> Settings
     </div>
-    <div class="side-link" data-dash="dash-profile" onclick="openDashPage('dash-profile', 'User Profile & Account')">
+    <div class="side-link" data-dash="dash-profile" onclick="openDashPage('dash-profile', 'User Profile')">
       <i class="fa-solid fa-id-card"></i> User Profile
     </div>
   </aside>
 
-  <!-- MAIN AREA -->
   <div class="dash-main">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="dash-menu-btn" onclick="toggleSidebar(true)">
-          <i class="fa-solid fa-bars"></i>
-        </button>
+        <button class="dash-menu-btn" onclick="toggleSidebar(true)"><i class="fa-solid fa-bars"></i></button>
         <h2 id="dash-page-title">Main Dashboard</h2>
       </div>
       <div class="topbar-right">
-        <span id="top-user-name" style="font-size:13.5px; font-weight:600; color:var(--navy-900);"></span>
+        <span id="top-user-name" style="font-size:13px; font-weight:600;"></span>
         <span id="top-role-badge" class="badge badge-blue"></span>
-        <button class="btn btn-danger btn-sm" onclick="handleLogout()">
-          <i class="fa-solid fa-right-from-bracket"></i> Logout
-        </button>
+        <button class="btn btn-danger btn-sm" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
       </div>
     </header>
 
     <div class="dash-content">
 
-      <!-- DASH 1: MAIN DASHBOARD -->
+      <!-- MAIN DASHBOARD -->
       <section id="dash-main" class="dash-page">
         <div class="panel" style="background:linear-gradient(135deg, var(--navy-900), var(--navy-700)); color:#fff;">
-          <h3 style="color:#fff; font-size:18px;" id="welcome-heading">Welcome to SmartBiz India</h3>
-          <p style="color:#cbd5e1; font-size:13.5px; margin-top:4px;" id="welcome-sub">
-            Your workspace is isolated by Tenant ID. Firebase Authentication is live.
-          </p>
+          <h3 id="welcome-heading" style="color:#fff;">Welcome</h3>
+          <p id="welcome-sub" style="color:#cbd5e1; font-size:13px; margin-top:4px;"></p>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-info"><span>Tenant Status (Live)</span><h3 id="kpi-status">Active</h3></div>
-            <div class="kpi-icon"><i class="fa-solid fa-shield-check"></i></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-info"><span>Team Members (Live)</span><h3 id="kpi-members">1</h3></div>
-            <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-info"><span>Monthly Rent (Demo)</span><h3>₹1,42,000</h3></div>
-            <div class="kpi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-info"><span>Shop Sales Today (Demo)</span><h3>₹18,450</h3></div>
-            <div class="kpi-icon"><i class="fa-solid fa-store"></i></div>
-          </div>
+          <div class="kpi-card"><div class="kpi-info"><span>Total Rent Collected</span><h3 id="kpi-rent">₹0</h3></div><div class="kpi-icon"><i class="fa-solid fa-building"></i></div></div>
+          <div class="kpi-card"><div class="kpi-info"><span>Restaurant Revenue</span><h3 id="kpi-rest">₹0</h3></div><div class="kpi-icon"><i class="fa-solid fa-utensils"></i></div></div>
+          <div class="kpi-card"><div class="kpi-info"><span>Shop Sales / Profit</span><h3 id="kpi-shop">₹0</h3></div><div class="kpi-icon"><i class="fa-solid fa-store"></i></div></div>
+          <div class="kpi-card"><div class="kpi-info"><span>Active Rooms / Staff</span><h3 id="kpi-count">0 / 0</h3></div><div class="kpi-icon"><i class="fa-solid fa-users"></i></div></div>
         </div>
 
         <div class="panel">
           <div class="panel-header">
-            <h3>Monthly Revenue Overview (Demo Data — Live in Phase 5-9)</h3>
-            <span class="badge badge-blue">Demo Chart</span>
+            <h3>Live Revenue Overview (Real Firestore Data)</h3>
+            <button class="btn btn-outline btn-sm" onclick="loadAllBusinessData()"><i class="fa-solid fa-rotate"></i> Refresh All</button>
           </div>
           <div class="chart-box"><canvas id="revenueChart"></canvas></div>
         </div>
       </section>
 
-      <!-- SUPER ADMIN PANEL -->
+      <!-- SUPER ADMIN -->
       <section id="dash-superadmin" class="dash-page hidden">
         <div class="panel">
-          <div class="panel-header">
-            <h3>All Registered Businesses (Live Firestore)</h3>
-            <button class="btn btn-outline btn-sm" onclick="loadSuperAdminData()">
-              <i class="fa-solid fa-rotate"></i> Refresh
-            </button>
-          </div>
+          <div class="panel-header"><h3>All Registered Businesses</h3><button class="btn btn-outline btn-sm" onclick="loadSuperAdminData()">Refresh</button></div>
           <div class="table-wrap">
-            <table>
-              <thead><tr><th>Tenant ID</th><th>Business Name</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody id="sa-biz-body">
-                <tr><td colspan="5">Loading businesses...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header"><h3>All Platform Users (Live Firestore)</h3></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Business ID</th><th>Status</th></tr></thead>
-              <tbody id="sa-users-body">
-                <tr><td colspan="5">Loading users...</td></tr>
-              </tbody>
-            </table>
+            <table><thead><tr><th>Tenant ID</th><th>Business Name</th><th>Type</th><th>Status</th><th>Action</th></tr></thead><tbody id="sa-biz-body"></tbody></table>
           </div>
         </div>
       </section>
 
-      <!-- DASH 2: BUILDING MANAGEMENT -->
+      <!-- MODULE A: BUILDINGS & ROOMS -->
       <section id="dash-building" class="dash-page hidden">
-        <div class="panel">
-          <div class="panel-header">
-            <h3>Buildings List (Demo Data — Phase 5 में Live होगा)</h3>
-            <div class="search-box">
-              <i class="fa-solid fa-search"></i>
-              <input type="text" placeholder="Search building..." oninput="filterTable(this, 'tbl-building')" />
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table id="tbl-building">
-              <thead><tr><th>Building Name</th><th>Location</th><th>Total Rooms</th><th>Unit Rate</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td>Shanti Niwas (Demo)</td><td>Sector 12, Patna</td><td>12</td><td>₹10 / unit</td><td><span class="badge badge-green">Active</span></td></tr>
-                <tr><td>Ganga Plaza (Demo)</td><td>Main Road, Gaya</td><td>8</td><td>₹9 / unit</td><td><span class="badge badge-green">Active</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- DASH 3: ROOM MANAGEMENT -->
-      <section id="dash-room" class="dash-page hidden">
-        <div class="panel">
-          <div class="panel-header">
-            <h3>Rooms & Vacancy Tracker (Demo Data — Phase 5)</h3>
-            <div class="search-box">
-              <i class="fa-solid fa-search"></i>
-              <input type="text" placeholder="Search room..." oninput="filterTable(this, 'tbl-room')" />
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table id="tbl-room">
-              <thead><tr><th>Room No</th><th>Building</th><th>Monthly Rent</th><th>Tenant</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td>Room 101</td><td>Shanti Niwas</td><td>₹5,500</td><td>Rahul Kumar (Demo)</td><td><span class="badge badge-green">Occupied</span></td></tr>
-                <tr><td>Room 102</td><td>Shanti Niwas</td><td>₹5,000</td><td>—</td><td><span class="badge badge-yellow">Vacant</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- DASH 4: TENANT MANAGEMENT -->
-      <section id="dash-tenant" class="dash-page hidden">
-        <div class="panel">
-          <div class="panel-header">
-            <h3>Tenant Records (Demo Data — Phase 5)</h3>
-            <div class="search-box">
-              <i class="fa-solid fa-search"></i>
-              <input type="text" placeholder="Search tenant..." oninput="filterTable(this, 'tbl-tenant')" />
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table id="tbl-tenant">
-              <thead><tr><th>Tenant Name</th><th>Room</th><th>Phone</th><th>Deposit</th><th>Rent Due</th></tr></thead>
-              <tbody>
-                <tr><td>Rahul Kumar (Demo)</td><td>Room 101</td><td>98765XXXXX</td><td>₹5,500</td><td><span class="badge badge-green">₹0 Paid</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- DASH 5: RESTAURANT MANAGEMENT -->
-      <section id="dash-restaurant" class="dash-page hidden">
         <div class="grid-2">
-          <div class="card">
-            <span class="badge badge-green" style="margin-bottom:8px;">Demo Preview — Phase 6</span>
-            <h3>Royal Spice Dhaba (Demo)</h3>
-            <p style="margin:8px 0;">12 Tables &bull; 45 Menu Items</p>
-            <button class="btn btn-primary btn-sm" onclick="openDashPage('dash-qrmenu', 'QR Menu')">Open QR Menu</button>
+          <div class="panel">
+            <h3 style="margin-bottom:12px;">Add New Building</h3>
+            <form onsubmit="addBuilding(event)">
+              <div class="form-group"><label>Building Name *</label><input type="text" id="b-name" class="form-control" placeholder="e.g. Shanti Niwas" required /></div>
+              <div class="form-group"><label>Address *</label><input type="text" id="b-addr" class="form-control" placeholder="Location" required /></div>
+              <div class="form-group"><label>Default Electricity Rate (₹/Unit) *</label><input type="number" id="b-rate" class="form-control" value="10" required /></div>
+              <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Save Building</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-bottom:12px;">Add Room to Building</h3>
+            <form onsubmit="addRoom(event)">
+              <div class="form-group"><label>Select Building *</label><select id="rm-building" class="form-control" required></select></div>
+              <div class="form-group"><label>Room No *</label><input type="text" id="rm-no" class="form-control" placeholder="e.g. 101" required /></div>
+              <div class="form-group"><label>Monthly Rent (₹) *</label><input type="number" id="rm-rent" class="form-control" placeholder="5000" required /></div>
+              <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-door-open"></i> Add Room</button>
+            </form>
           </div>
         </div>
-      </section>
 
-      <!-- DASH 6: QR MENU -->
-      <section id="dash-qrmenu" class="dash-page hidden">
-        <div class="panel">
-          <div class="panel-header"><h3>Table-Wise QR Menu (Demo — Live in Phase 6)</h3></div>
-          <div class="grid-3">
-            <div class="card" style="text-align:center;">
-              <i class="fa-solid fa-qrcode" style="font-size:56px; color:var(--navy-900); margin-bottom:10px;"></i>
-              <h3>Table 01 (Demo)</h3>
-            </div>
-            <div class="card" style="text-align:center;">
-              <i class="fa-solid fa-qrcode" style="font-size:56px; color:var(--navy-900); margin-bottom:10px;"></i>
-              <h3>Table 02 (Demo)</h3>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- DASH 7: FOOD MANAGEMENT -->
-      <section id="dash-food" class="dash-page hidden">
         <div class="panel">
           <div class="panel-header">
-            <h3>Food Menu Items (Demo Data — Phase 6)</h3>
-            <div class="search-box">
-              <i class="fa-solid fa-search"></i>
-              <input type="text" placeholder="Search dish..." oninput="filterTable(this, 'tbl-food')" />
-            </div>
+            <h3>Rooms & Vacancy Status (Live)</h3>
+            <div class="search-box"><i class="fa-solid fa-search"></i><input type="text" placeholder="Search room..." oninput="filterTable(this,'tbl-rooms')" /></div>
           </div>
           <div class="table-wrap">
-            <table id="tbl-food">
-              <thead><tr><th>Dish Name</th><th>Category</th><th>Price</th><th>Availability</th></tr></thead>
-              <tbody>
-                <tr><td>Paneer Butter Masala (Demo)</td><td>Main Course</td><td>₹220</td><td><span class="badge badge-green">Available</span></td></tr>
-              </tbody>
-            </table>
+            <table id="tbl-rooms"><thead><tr><th>Building</th><th>Room</th><th>Rent</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbody-rooms"></tbody></table>
           </div>
         </div>
       </section>
 
-      <!-- DASH 8: ORDER MANAGEMENT -->
+      <!-- MODULE A2: TENANTS, RENT & ELECTRICITY BILLING -->
+      <section id="dash-tenant" class="dash-page hidden">
+        <div class="grid-2">
+          <div class="panel">
+            <h3 style="margin-bottom:12px;">Assign Tenant to Room</h3>
+            <form onsubmit="addTenant(event)">
+              <div class="form-group"><label>Select Vacant Room *</label><select id="t-room" class="form-control" required></select></div>
+              <div class="form-group"><label>Tenant Full Name *</label><input type="text" id="t-name" class="form-control" required /></div>
+              <div class="form-group"><label>Mobile Number *</label><input type="tel" id="t-phone" class="form-control" required /></div>
+              <div class="form-group"><label>Advance / Security Deposit (₹)</label><input type="number" id="t-dep" class="form-control" value="0" /></div>
+              <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-user-plus"></i> Save Tenant</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-bottom:12px;">Generate Monthly Rent + Electricity Bill</h3>
+            <form onsubmit="addRentPayment(event)">
+              <div class="form-group"><label>Select Tenant *</label><select id="p-tenant" class="form-control" onchange="autoFillRent()" required></select></div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group"><label>Month *</label><input type="month" id="p-month" class="form-control" required /></div>
+                <div class="form-group"><label>Base Rent (₹)</label><input type="number" id="p-rent" class="form-control" value="0" oninput="calcRentTotal()" required /></div>
+                <div class="form-group"><label>Prev Meter Unit</label><input type="number" id="p-prev" class="form-control" value="0" oninput="calcRentTotal()" /></div>
+                <div class="form-group"><label>Curr Meter Unit</label><input type="number" id="p-curr" class="form-control" value="0" oninput="calcRentTotal()" /></div>
+                <div class="form-group"><label>Rate/Unit (₹)</label><input type="number" id="p-rate" class="form-control" value="10" oninput="calcRentTotal()" /></div>
+                <div class="form-group"><label>Prev Due (₹)</label><input type="number" id="p-due" class="form-control" value="0" oninput="calcRentTotal()" /></div>
+                <div class="form-group"><label>Total Payable (₹)</label><input type="number" id="p-total" class="form-control" readonly /></div>
+                <div class="form-group"><label>Amount Paid (₹)</label><input type="number" id="p-paid" class="form-control" value="0" oninput="calcRentTotal()" required /></div>
+              </div>
+              <p style="font-size:13px; margin-bottom:10px;"><strong>Remaining Balance: ₹<span id="p-bal-txt">0</span></strong></p>
+              <button type="submit" class="btn btn-success btn-sm"><i class="fa-solid fa-receipt"></i> Save Payment & Generate Receipt</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Rent Payment History & Receipts (PDF + WhatsApp)</h3></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Month</th><th>Tenant (Room)</th><th>Rent + Elec</th><th>Paid / Due</th><th>Actions</th></tr></thead><tbody id="tbody-payments"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE B: RESTAURANT MENU & TABLE QR -->
+      <section id="dash-food" class="dash-page hidden">
+        <div class="grid-2">
+          <div class="panel">
+            <h3 style="margin-bottom:12px;">Add Food Menu Item</h3>
+            <form onsubmit="addFoodItem(event)">
+              <div class="form-group"><label>Dish Name *</label><input type="text" id="f-name" class="form-control" placeholder="e.g. Paneer Butter Masala" required /></div>
+              <div class="form-group"><label>Category *</label><input type="text" id="f-cat" class="form-control" placeholder="Main Course / Breads / Snacks" required /></div>
+              <div class="form-group"><label>Price (₹) *</label><input type="number" id="f-price" class="form-control" required /></div>
+              <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add to Menu</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-bottom:12px;">Table-Wise Free QR Code Generator</h3>
+            <div class="form-group"><label>Table Number</label><input type="text" id="qr-table-no" class="form-control" value="T1" /></div>
+            <button class="btn btn-primary btn-sm" onclick="generateTableQR()"><i class="fa-solid fa-qrcode"></i> Generate Table QR</button>
+            <div id="qr-output" class="qr-card hidden" style="margin-top:12px;">
+              <h4 id="qr-title">Table T1</h4>
+              <div id="qr-canvas" class="qr-box"></div>
+              <a id="qr-link" target="_blank" style="font-size:12px; color:var(--blue-600); word-break:break-all;"></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Live Food Menu</h3></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Dish</th><th>Category</th><th>Price</th><th>Action</th></tr></thead><tbody id="tbody-food"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE B2: KITCHEN ORDERS -->
       <section id="dash-order" class="dash-page hidden">
         <div class="panel">
           <div class="panel-header">
-            <h3>Live Kitchen Orders (Demo Data — Phase 6)</h3>
-            <div class="search-box">
-              <i class="fa-solid fa-search"></i>
-              <input type="text" placeholder="Search order..." oninput="filterTable(this, 'tbl-order')" />
-            </div>
+            <h3>Live Kitchen Order Board</h3>
+            <button class="btn btn-outline btn-sm" onclick="loadOrders()"><i class="fa-solid fa-rotate"></i> Refresh Orders</button>
           </div>
           <div class="table-wrap">
-            <table id="tbl-order">
-              <thead><tr><th>Order ID</th><th>Table</th><th>Items</th><th>Amount</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td>#ORD-101</td><td>Table 01</td><td>2x Naan, 1x Paneer</td><td>₹300</td><td><span class="badge badge-yellow">Cooking</span></td></tr>
-              </tbody>
-            </table>
+            <table><thead><tr><th>Table</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Update</th></tr></thead><tbody id="tbody-orders"></tbody></table>
           </div>
         </div>
       </section>
 
-      <!-- DASH 9: SHOP MANAGEMENT -->
-      <section id="dash-shop" class="dash-page hidden">
-        <div class="panel">
-          <h3>Shop Management Overview (Demo — Live in Phase 7)</h3>
-          <p style="color:var(--text-muted); font-size:14px; margin:8px 0 16px;">Full Inventory, Billing, Purchase & P&L will connect to your isolated Tenant ID in Phase 7.</p>
-          <button class="btn btn-primary btn-sm" onclick="openDashPage('dash-inventory', 'Inventory')">Go to Inventory</button>
-        </div>
-      </section>
-
-      <!-- DASH 10: INVENTORY -->
+      <!-- MODULE C: SHOP INVENTORY -->
       <section id="dash-inventory" class="dash-page hidden">
         <div class="panel">
+          <h3 style="margin-bottom:12px;">Add Product to Inventory</h3>
+          <form onsubmit="addProduct(event)" class="grid-4">
+            <div class="form-group"><label>Product Name *</label><input type="text" id="pr-name" class="form-control" required /></div>
+            <div class="form-group"><label>Buy Price (₹) *</label><input type="number" id="pr-buy" class="form-control" required /></div>
+            <div class="form-group"><label>Sell Price (₹) *</label><input type="number" id="pr-sell" class="form-control" required /></div>
+            <div class="form-group"><label>Stock Qty *</label><input type="number" id="pr-qty" class="form-control" required /></div>
+            <div style="grid-column: 1 / -1;"><button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Save Product</button></div>
+          </form>
+        </div>
+
+        <div class="panel">
           <div class="panel-header">
-            <h3>Product Inventory (Demo Data — Phase 7)</h3>
-            <div class="search-box">
-              <i class="fa-solid fa-search"></i>
-              <input type="text" placeholder="Search product..." oninput="filterTable(this, 'tbl-inv')" />
-            </div>
+            <h3>Inventory Stock List</h3>
+            <div class="search-box"><i class="fa-solid fa-search"></i><input type="text" placeholder="Search product..." oninput="filterTable(this,'tbl-products')" /></div>
           </div>
           <div class="table-wrap">
-            <table id="tbl-inv">
-              <thead><tr><th>SKU</th><th>Product Name</th><th>Stock Qty</th><th>Sell Price</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td>PRD-001</td><td>Basmati Rice 5kg (Demo)</td><td>24 Packs</td><td>₹480</td><td><span class="badge badge-green">In Stock</span></td></tr>
-              </tbody>
-            </table>
+            <table id="tbl-products"><thead><tr><th>Product</th><th>Buy / Sell</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbody-products"></tbody></table>
           </div>
         </div>
       </section>
 
-      <!-- DASH 11: STAFF & ROLE MANAGEMENT (LIVE FIRESTORE) -->
+      <!-- MODULE C2: SHOP BILLING & P&L -->
+      <section id="dash-shop" class="dash-page hidden">
+        <div class="panel">
+          <h3 style="margin-bottom:12px;">New Sale / Invoice (Auto Stock Deduct & Profit)</h3>
+          <form onsubmit="addSale(event)" class="grid-4">
+            <div class="form-group"><label>Select Product *</label><select id="sl-prod" class="form-control" required></select></div>
+            <div class="form-group"><label>Quantity *</label><input type="number" id="sl-qty" class="form-control" value="1" min="1" required /></div>
+            <div class="form-group"><label>Customer Name</label><input type="text" id="sl-cust" class="form-control" placeholder="Walk-in Customer" /></div>
+            <div class="form-group"><label>Payment Mode</label><select id="sl-mode" class="form-control"><option>Cash</option><option>UPI</option><option>Udhar</option></select></div>
+            <div style="grid-column: 1 / -1;"><button type="submit" class="btn btn-success btn-sm"><i class="fa-solid fa-check"></i> Record Sale</button></div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Recent Sales & Profit</h3></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Customer</th><th>Product (Qty)</th><th>Total</th><th>Profit</th><th>Mode</th></tr></thead><tbody id="tbody-sales"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE D: STAFF, ATTENDANCE & SALARY -->
       <section id="dash-staff" class="dash-page hidden">
         <div id="owner-add-staff-panel" class="panel hidden">
-          <h3 style="margin-bottom:6px;">Create Staff / Manager Account (Live Multi-Tenant)</h3>
-          <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">
-            नया Staff सीधे आपके Business ID से जुड़ेगा और केवल चुने गए Modules ही देख पाएगा।
-          </p>
+          <h3 style="margin-bottom:10px;">Create Staff / Manager Account</h3>
           <div id="staff-alert" class="alert-box"></div>
-          <form id="add-staff-form" onsubmit="handleAddStaff(event)" novalidate>
-            <div class="grid-2">
-              <div class="form-group">
-                <label>Staff Full Name *</label>
-                <input type="text" id="st-name" class="form-control" placeholder="e.g. Suresh Yadav" required />
-              </div>
-              <div class="form-group">
-                <label>Mobile Number *</label>
-                <input type="tel" id="st-mobile" class="form-control" placeholder="10-digit number" required />
-              </div>
-              <div class="form-group">
-                <label>Login Email *</label>
-                <input type="email" id="st-email" class="form-control" placeholder="staff@business.com" required />
-              </div>
-              <div class="form-group">
-                <label>Temporary Password *</label>
-                <input type="password" id="st-pass" class="form-control" placeholder="Min 6 characters" required />
-              </div>
-              <div class="form-group">
-                <label>Role *</label>
-                <select id="st-role" class="form-control">
-                  <option value="staff">Staff (Limited Access)</option>
-                  <option value="manager">Manager (Assigned Modules)</option>
-                </select>
-              </div>
+          <form onsubmit="handleAddStaff(event)" novalidate>
+            <div class="grid-3">
+              <div class="form-group"><label>Full Name *</label><input type="text" id="st-name" class="form-control" required /></div>
+              <div class="form-group"><label>Mobile *</label><input type="tel" id="st-mobile" class="form-control" required /></div>
+              <div class="form-group"><label>Monthly Salary (₹)</label><input type="number" id="st-sal" class="form-control" value="10000" /></div>
+              <div class="form-group"><label>Login Email *</label><input type="email" id="st-email" class="form-control" required /></div>
+              <div class="form-group"><label>Password *</label><input type="password" id="st-pass" class="form-control" required /></div>
+              <div class="form-group"><label>Role</label><select id="st-role" class="form-control"><option value="staff">Staff</option><option value="manager">Manager</option></select></div>
             </div>
-
             <div class="form-group">
-              <label>Allowed Module Permissions *</label>
+              <label>Allowed Modules *</label>
               <div class="perm-grid">
                 <label class="perm-item"><input type="checkbox" class="st-perm" value="building" /> Building</label>
                 <label class="perm-item"><input type="checkbox" class="st-perm" value="restaurant" /> Restaurant</label>
@@ -975,101 +790,53 @@
                 <label class="perm-item"><input type="checkbox" class="st-perm" value="reports" /> Reports</label>
               </div>
             </div>
-
-            <button type="submit" id="btn-add-staff" class="btn btn-primary">
-              <i class="fa-solid fa-user-plus"></i> Create Staff Account
-            </button>
+            <button type="submit" id="btn-add-staff" class="btn btn-primary btn-sm">Create Staff Account</button>
           </form>
         </div>
 
         <div class="panel">
-          <div class="panel-header">
-            <h3>Your Business Members (Live Firestore)</h3>
-            <button class="btn btn-outline btn-sm" onclick="loadBusinessMembers()">
-              <i class="fa-solid fa-rotate"></i> Refresh
-            </button>
-          </div>
+          <div class="panel-header"><h3>Team Members & Today's Attendance</h3></div>
           <div class="table-wrap">
-            <table>
-              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Permissions</th><th>Status</th></tr></thead>
-              <tbody id="tbl-members-body">
-                <tr><td colspan="5">Loading team members...</td></tr>
-              </tbody>
-            </table>
+            <table><thead><tr><th>Name</th><th>Role</th><th>Salary</th><th>Permissions</th><th>Mark Today</th></tr></thead><tbody id="tbl-members-body"></tbody></table>
           </div>
         </div>
       </section>
 
-      <!-- DASH 12: REPORTS -->
+      <!-- REPORTS & BACKUP -->
       <section id="dash-reports" class="dash-page hidden">
         <div class="panel">
-          <div class="panel-header"><h3>Module-Wise Revenue Distribution (Demo Data — Phase 9)</h3></div>
+          <div class="panel-header">
+            <h3>Module-Wise Live Revenue</h3>
+            <button class="btn btn-primary btn-sm" onclick="exportFullBackupJSON()"><i class="fa-solid fa-download"></i> Download Full JSON Backup</button>
+          </div>
           <div class="chart-box"><canvas id="moduleChart"></canvas></div>
         </div>
       </section>
 
-      <!-- DASH 13: SETTINGS (LIVE FIRESTORE) -->
+      <!-- SETTINGS -->
       <section id="dash-settings" class="dash-page hidden">
-        <div class="panel" style="max-width:620px;">
-          <h3 style="margin-bottom:6px;">Business Profile Settings (Live Firestore)</h3>
-          <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Changes save directly to <code>businesses/{businessId}</code>.</p>
-          <form onsubmit="handleSettingsSubmit(event)" novalidate>
-            <div class="form-group">
-              <label>Business Name *</label>
-              <input type="text" id="s-biz" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label>Business Type</label>
-              <input type="text" id="s-type" class="form-control" />
-            </div>
-            <div class="form-group">
-              <label>Business Phone *</label>
-              <input type="tel" id="s-phone" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label>UPI ID (for Future Receipts)</label>
-              <input type="text" id="s-upi" class="form-control" placeholder="business@upi" />
-            </div>
-            <button type="submit" id="btn-save-settings" class="btn btn-primary">
-              <i class="fa-solid fa-floppy-disk"></i> Save Business Settings
-            </button>
+        <div class="panel" style="max-width:580px;">
+          <h3 style="margin-bottom:12px;">Business Settings</h3>
+          <form onsubmit="handleSettingsSubmit(event)">
+            <div class="form-group"><label>Business Name *</label><input type="text" id="s-biz" class="form-control" required /></div>
+            <div class="form-group"><label>Business Type</label><input type="text" id="s-type" class="form-control" /></div>
+            <div class="form-group"><label>Phone *</label><input type="tel" id="s-phone" class="form-control" required /></div>
+            <div class="form-group"><label>UPI ID</label><input type="text" id="s-upi" class="form-control" placeholder="business@upi" /></div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Settings</button>
           </form>
         </div>
       </section>
 
-      <!-- DASH 14: USER PROFILE & ACCOUNT INFO (LIVE FIRESTORE) -->
+      <!-- USER PROFILE -->
       <section id="dash-profile" class="dash-page hidden">
-        <div class="grid-2">
-          <div class="panel">
-            <h3 style="margin-bottom:14px;">Account Information (Live)</h3>
-            <div class="info-row"><span>Full Name</span><strong id="prof-name">—</strong></div>
-            <div class="info-row"><span>Email</span><strong id="prof-email">—</strong></div>
-            <div class="info-row"><span>Mobile</span><strong id="prof-mobile">—</strong></div>
-            <div class="info-row"><span>Assigned Role</span><strong id="prof-role">—</strong></div>
-            <div class="info-row"><span>Tenant / Business ID</span><strong id="prof-bizid" style="font-family:monospace;">—</strong></div>
-            <div class="info-row"><span>Permissions</span><strong id="prof-perms">—</strong></div>
-            <div style="margin-top:18px;">
-              <button class="btn btn-outline btn-sm" onclick="sendProfilePasswordReset()">
-                <i class="fa-solid fa-key"></i> Send Password Reset Email
-              </button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3 style="margin-bottom:14px;">Update Your Profile</h3>
-            <form onsubmit="handleProfileUpdate(event)">
-              <div class="form-group">
-                <label>Full Name *</label>
-                <input type="text" id="edit-prof-name" class="form-control" required />
-              </div>
-              <div class="form-group">
-                <label>Mobile Number *</label>
-                <input type="tel" id="edit-prof-mobile" class="form-control" required />
-              </div>
-              <button type="submit" id="btn-update-prof" class="btn btn-primary">
-                <i class="fa-solid fa-check"></i> Update Profile
-              </button>
-            </form>
+        <div class="panel" style="max-width:520px;">
+          <h3 style="margin-bottom:12px;">Account Information</h3>
+          <div class="info-row"><span>Name</span><strong id="prof-name">—</strong></div>
+          <div class="info-row"><span>Email</span><strong id="prof-email">—</strong></div>
+          <div class="info-row"><span>Role</span><strong id="prof-role">—</strong></div>
+          <div class="info-row"><span>Tenant ID</span><strong id="prof-bizid" style="font-family:monospace;">—</strong></div>
+          <div style="margin-top:14px;">
+            <button class="btn btn-outline btn-sm" onclick="sendProfilePasswordReset()">Send Password Reset Email</button>
           </div>
         </div>
       </section>
@@ -1078,37 +845,19 @@
   </div>
 </div>
 
-<!-- TOAST -->
 <div id="toast"></div>
 
-<!-- =========================================================
-     3. FIREBASE MODULAR SDK + MULTI-TENANT AUTH LOGIC
-========================================================= -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut,
-    sendPasswordResetEmail,
-    onAuthStateChanged
+    getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+    signOut, sendPasswordResetEmail, onAuthStateChanged
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
-    getFirestore,
-    doc,
-    setDoc,
-    getDoc,
-    updateDoc,
-    collection,
-    addDoc,
-    getDocs,
-    serverTimestamp
+    getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
+    collection, addDoc, getDocs, serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  /* =========================================================
-     FIREBASE CONFIGURATION (CONNECTED: smartbizindia-7ba45)
-  ========================================================= */
   const firebaseConfig = {
     apiKey: "AIzaSyC55vpaVFr76cAiV06ofioW_vYuxS3hmBk",
     authDomain: "smartbizindia-7ba45.firebaseapp.com",
@@ -1122,154 +871,143 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
-  // Secondary App: ताकि Owner नया Staff बनाते समय खुद Logout न हो
   const secondaryApp = initializeApp(firebaseConfig, "StaffCreatorApp");
   const secondaryAuth = getAuth(secondaryApp);
 
-  /* ================= GLOBAL APP STATE ================= */
-  let currentUser = null;
-  let currentUserDoc = null;
-  let currentBizDoc = null;
+  let currentUser = null, currentUserDoc = null, currentBizDoc = null;
+  let cache = { buildings: [], rooms: [], tenants: [], payments: [], food: [], orders: [], products: [], sales: [], members: [] };
+  let custCart = [];
 
-  /* ================= HELPERS ================= */
   const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
-  const setErr = (id, show) => {
-    const el = document.getElementById(id);
-    if (el) el.style.display = show ? "block" : "none";
+  let toastTimer;
+  window.showToast = (msg) => {
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
   };
-
   function showAlert(id, msg, type = "error") {
     const el = document.getElementById(id);
     if (!el) return;
     el.className = `alert-box ${type === "success" ? "alert-success" : "alert-error"}`;
-    el.textContent = msg;
-    el.style.display = "block";
-  }
-  function hideAlert(id) {
-    const el = document.getElementById(id);
-    if (el) el.style.display = "none";
+    el.textContent = msg; el.style.display = "block";
   }
 
-  let toastTimer;
-  window.showToast = function (msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 3500);
+  /* ================= CHECK CUSTOMER QR MODE FIRST ================= */
+  const params = new URLSearchParams(window.location.search);
+  const qrBizId = params.get("biz");
+  const qrTable = params.get("table");
+
+  if (qrBizId && qrTable) {
+    loadCustomerQRMenu(qrBizId, qrTable);
+  } else {
+    initAuthListener();
+  }
+
+  async function loadCustomerQRMenu(bizId, tableNo) {
+    document.getElementById("app-loader").classList.add("hidden");
+    document.getElementById("customer-qr-shell").classList.remove("hidden");
+    document.getElementById("cust-table-badge").textContent = `Table: ${tableNo}`;
+    try {
+      const snap = await getDocs(collection(db, "businesses", bizId, "foodItems"));
+      const list = document.getElementById("cust-menu-list");
+      if (snap.empty) { list.innerHTML = "<div class='panel'>No menu items available yet.</div>"; return; }
+      list.innerHTML = "";
+      snap.forEach(d => {
+        const f = d.data();
+        list.innerHTML += `
+          <div class="menu-item-row">
+            <div><strong>${f.name}</strong><br><small style="color:var(--text-muted);">${f.category} • ₹${f.price}</small></div>
+            <button class="btn btn-primary btn-sm" onclick="addToCart('${f.name}', ${f.price})">+ Add</button>
+          </div>`;
+      });
+    } catch (e) {
+      document.getElementById("cust-menu-list").innerHTML = `<div class="panel">Menu load error (Ensure public read rule on foodItems): ${e.message}</div>`;
+    }
+  }
+
+  window.addToCart = (name, price) => {
+    custCart.push({ name, price });
+    document.getElementById("cart-count").textContent = custCart.length;
+    document.getElementById("cart-total").textContent = custCart.reduce((s, i) => s + i.price, 0);
+    showToast(`${name} added to cart`);
   };
 
-  function friendlyAuthError(code) {
-    const map = {
-      "auth/invalid-credential": "गलत Email या Password। कृपया दोबारा जाँचें।",
-      "auth/wrong-password": "गलत Password। कृपया सही Password डालें।",
-      "auth/user-not-found": "इस Email से कोई Account रजिस्टर नहीं है।",
-      "auth/email-already-in-use": "यह Email पहले से रजिस्टर है। कृपया Login करें।",
-      "auth/weak-password": "Password कम से कम 6 अक्षरों का होना चाहिए।",
-      "auth/invalid-email": "कृपया सही Email पता दर्ज करें।",
-      "auth/too-many-requests": "बहुत अधिक असफल प्रयास। कृपया कुछ देर बाद प्रयास करें।",
-      "auth/network-request-failed": "इंटरनेट कनेक्शन नहीं है। कृपया नेटवर्क जाँचें।"
-    };
-    return map[code] || `Authentication Error: ${code}`;
-  }
-
-  function generateTenantId() {
-    const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
-    return `BIZ_${Date.now().toString(36).toUpperCase()}_${rand}`;
-  }
-
-  /* ================= AUTH SESSION LISTENER ================= */
-  onAuthStateChanged(auth, async (user) => {
-    if (!user) {
-      currentUser = null;
-      currentUserDoc = null;
-      currentBizDoc = null;
-      document.getElementById("dashboard-shell").classList.add("hidden");
-      document.getElementById("public-shell").classList.remove("hidden");
-      document.getElementById("app-loader").classList.add("hidden");
-      return;
-    }
-
+  window.placeCustomerOrder = async () => {
+    const custName = document.getElementById("cust-name").value.trim() || "Guest";
+    if (!custCart.length) return showToast("Cart is empty!");
+    const total = custCart.reduce((s, i) => s + i.price, 0);
     try {
-      const uSnap = await getDoc(doc(db, "users", user.uid));
-      if (!uSnap.exists()) {
-        await new Promise(r => setTimeout(r, 1200));
-        const retrySnap = await getDoc(doc(db, "users", user.uid));
-        if (!retrySnap.exists()) {
-          await signOut(auth);
-          showToast("User profile record नहीं मिला। कृपया Admin से संपर्क करें।");
-          return;
-        }
-        currentUserDoc = retrySnap.data();
-      } else {
-        currentUserDoc = uSnap.data();
-      }
+      await addDoc(collection(db, "businesses", qrBizId, "orders"), {
+        tableNo: qrTable, customerName: custName,
+        items: custCart.map(i => i.name).join(", "),
+        total, status: "new", createdAt: serverTimestamp()
+      });
+      custCart = [];
+      document.getElementById("cart-count").textContent = "0";
+      document.getElementById("cart-total").textContent = "0";
+      showToast("Order placed! Kitchen has received your order.");
+    } catch (e) { showToast("Order error: " + e.message); }
+  };
 
-      if (currentUserDoc.status === "blocked") {
-        await signOut(auth);
-        showToast("आपका अकाउंट Blocked है।");
+  /* ================= AUTH LISTENER ================= */
+  function initAuthListener() {
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        currentUser = null; currentUserDoc = null; currentBizDoc = null;
+        document.getElementById("dashboard-shell").classList.add("hidden");
+        document.getElementById("public-shell").classList.remove("hidden");
+        document.getElementById("app-loader").classList.add("hidden");
         return;
       }
-
-      currentUser = user;
-
-      if (currentUserDoc.businessId) {
-        const bSnap = await getDoc(doc(db, "businesses", currentUserDoc.businessId));
-        if (bSnap.exists()) {
-          currentBizDoc = bSnap.data();
-          if (currentBizDoc.status === "suspended" && currentUserDoc.role !== "super_admin") {
-            await signOut(auth);
-            showToast("यह Business Account Super Admin द्वारा Suspended है।");
-            return;
-          }
+      try {
+        let uSnap = await getDoc(doc(db, "users", user.uid));
+        if (!uSnap.exists()) {
+          await new Promise(r => setTimeout(r, 1200));
+          uSnap = await getDoc(doc(db, "users", user.uid));
         }
+        if (!uSnap.exists()) { await signOut(auth); showToast("User profile not found."); return; }
+        currentUser = user;
+        currentUserDoc = uSnap.data();
+
+        if (currentUserDoc.businessId) {
+          const bSnap = await getDoc(doc(db, "businesses", currentUserDoc.businessId));
+          if (bSnap.exists()) currentBizDoc = bSnap.data();
+        }
+
+        applyUI();
+        document.getElementById("public-shell").classList.add("hidden");
+        document.getElementById("dashboard-shell").classList.remove("hidden");
+        document.getElementById("app-loader").classList.add("hidden");
+        openDashPage("dash-main", "Main Dashboard");
+        await loadAllBusinessData();
+      } catch (e) {
+        document.getElementById("app-loader").classList.add("hidden");
+        showToast("Session error: " + e.message);
       }
+    });
+  }
 
-      applyUserSessionToUI();
-      document.getElementById("public-shell").classList.add("hidden");
-      document.getElementById("dashboard-shell").classList.remove("hidden");
-      document.getElementById("app-loader").classList.add("hidden");
-      openDashPage("dash-main", "Main Dashboard");
-      initCharts();
-      if (currentUserDoc.businessId) loadBusinessMembers();
-    } catch (err) {
-      console.error(err);
-      document.getElementById("app-loader").classList.add("hidden");
-      showToast("Session लोड करने में त्रुटि: " + err.message);
-    }
-  });
-
-  /* ================= APPLY ROLE & PERMISSIONS TO UI ================= */
-  function hasPermission(perm) {
+  function hasPerm(p) {
     if (!currentUserDoc) return false;
     if (currentUserDoc.role === "super_admin" || currentUserDoc.role === "owner") return true;
     const perms = currentUserDoc.permissions || [];
-    return perms.includes("all") || perms.includes(perm);
+    return perms.includes("all") || perms.includes(p);
   }
 
-  function applyUserSessionToUI() {
-    const u = currentUserDoc;
-    const b = currentBizDoc;
-
+  function applyUI() {
+    const u = currentUserDoc, b = currentBizDoc;
     document.getElementById("top-user-name").textContent = u.fullName || u.email;
-    document.getElementById("top-role-badge").textContent = (u.role || "user").toUpperCase();
-    document.getElementById("side-role-badge").textContent = (u.role || "user").toUpperCase();
-    document.getElementById("side-biz-name").textContent = b ? b.businessName : "Platform Super Admin";
-    document.getElementById("side-tenant-id").textContent = u.businessId ? `ID: ${u.businessId}` : "GLOBAL ACCESS";
-
+    document.getElementById("top-role-badge").textContent = (u.role || "").toUpperCase();
+    document.getElementById("side-role-badge").textContent = (u.role || "").toUpperCase();
+    document.getElementById("side-biz-name").textContent = b ? b.businessName : "Super Admin";
+    document.getElementById("side-tenant-id").textContent = u.businessId ? `ID: ${u.businessId}` : "GLOBAL";
     document.getElementById("welcome-heading").textContent = `Welcome, ${u.fullName}!`;
-    document.getElementById("welcome-sub").textContent = b
-      ? `Business: ${b.businessName} (${b.businessType}) • Tenant ID: ${u.businessId}`
-      : `Logged in as Platform Super Admin.`;
-    document.getElementById("kpi-status").textContent = b ? (b.status || "active").toUpperCase() : "SUPER ADMIN";
+    document.getElementById("welcome-sub").textContent = b ? `${b.businessName} (${b.businessType}) • ${u.businessId}` : "Platform Super Admin";
 
     document.getElementById("nav-superadmin-group").classList.toggle("hidden", u.role !== "super_admin");
     document.getElementById("owner-add-staff-panel").classList.toggle("hidden", u.role !== "owner");
-
-    document.querySelectorAll(".perm-link, .perm-group").forEach(el => {
-      const p = el.getAttribute("data-perm");
-      el.classList.toggle("hidden", !hasPermission(p));
-    });
+    document.querySelectorAll(".perm-link, .perm-group").forEach(el => el.classList.toggle("hidden", !hasPerm(el.getAttribute("data-perm"))));
 
     if (b) {
       document.getElementById("s-biz").value = b.businessName || "";
@@ -1277,22 +1015,15 @@
       document.getElementById("s-phone").value = b.phone || "";
       document.getElementById("s-upi").value = b.upiId || "";
     }
-
     document.getElementById("prof-name").textContent = u.fullName || "—";
     document.getElementById("prof-email").textContent = u.email || "—";
-    document.getElementById("prof-mobile").textContent = u.mobile || "—";
     document.getElementById("prof-role").textContent = (u.role || "").toUpperCase();
-    document.getElementById("prof-bizid").textContent = u.businessId || "N/A (Super Admin)";
-    document.getElementById("prof-perms").textContent = (u.permissions || []).join(", ");
-    document.getElementById("edit-prof-name").value = u.fullName || "";
-    document.getElementById("edit-prof-mobile").value = u.mobile || "";
+    document.getElementById("prof-bizid").textContent = u.businessId || "GLOBAL";
   }
 
   /* ================= AUTH HANDLERS ================= */
-  window.handleRegisterSubmit = async function (e) {
+  window.handleRegisterSubmit = async (e) => {
     e.preventDefault();
-    hideAlert("reg-alert");
-
     const fullName = document.getElementById("r-name").value.trim();
     const email = document.getElementById("r-email").value.trim();
     const mobile = document.getElementById("r-mobile").value.trim();
@@ -1300,400 +1031,459 @@
     const businessType = document.getElementById("r-type").value;
     const pass = document.getElementById("r-pass").value;
     const cpass = document.getElementById("r-cpass").value;
-
-    setErr("err-r-name", fullName.length < 2);
-    setErr("err-r-email", !isValidEmail(email));
-    setErr("err-r-mobile", !/^\d{10}$/.test(mobile));
-    setErr("err-r-biz", businessName.length < 2);
-    setErr("err-r-type", !businessType);
-    setErr("err-r-pass", pass.length < 6);
-    setErr("err-r-cpass", pass !== cpass);
-
-    if (fullName.length < 2 || !isValidEmail(email) || !/^\d{10}$/.test(mobile) || businessName.length < 2 || !businessType || pass.length < 6 || pass !== cpass) {
-      return;
+    if (!fullName || !isValidEmail(email) || mobile.length < 10 || !businessName || pass.length < 6 || pass !== cpass) {
+      return showAlert("reg-alert", "कृपया सभी फील्ड सही भरें और Password मैच करें।");
     }
-
-    const btn = document.getElementById("btn-register");
-    btn.disabled = true;
-    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Creating Business...`;
-
+    const btn = document.getElementById("btn-register"); btn.disabled = true;
     try {
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       const uid = cred.user.uid;
-      const businessId = generateTenantId();
-
-      await setDoc(doc(db, "users", uid), {
-        uid, fullName, email, mobile,
-        role: "owner", businessId,
-        permissions: ["all"], status: "active",
-        createdAt: serverTimestamp()
-      });
-
-      await setDoc(doc(db, "businesses", businessId), {
-        businessId, businessName, businessType,
-        ownerUid: uid, phone: mobile, upiId: "",
-        status: "active", createdAt: serverTimestamp()
-      });
-
-      await setDoc(doc(db, "businesses", businessId, "members", uid), {
-        uid, fullName, email, mobile,
-        role: "owner", permissions: ["all"],
-        status: "active", addedBy: uid,
-        createdAt: serverTimestamp()
-      });
-
-      showToast("Business Account सफलतापूर्वक बन गया!");
-      e.target.reset();
-    } catch (err) {
-      showAlert("reg-alert", friendlyAuthError(err.code));
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = `<i class="fa-solid fa-building-shield"></i> Register Business`;
-    }
+      const businessId = `BIZ_${Date.now().toString(36).toUpperCase()}`;
+      await setDoc(doc(db, "users", uid), { uid, fullName, email, mobile, role: "owner", businessId, permissions: ["all"], status: "active", createdAt: serverTimestamp() });
+      await setDoc(doc(db, "businesses", businessId), { businessId, businessName, businessType, ownerUid: uid, phone: mobile, upiId: "", status: "active", createdAt: serverTimestamp() });
+      await setDoc(doc(db, "businesses", businessId, "members", uid), { uid, fullName, email, mobile, role: "owner", salary: 0, permissions: ["all"], status: "active", createdAt: serverTimestamp() });
+      showToast("Business Account बन गया!");
+    } catch (err) { showAlert("reg-alert", err.message); }
+    finally { btn.disabled = false; }
   };
 
-  window.handleLoginSubmit = async function (e) {
+  window.handleLoginSubmit = async (e) => {
     e.preventDefault();
-    hideAlert("login-alert");
-
     const email = document.getElementById("l-email").value.trim();
     const pass = document.getElementById("l-pass").value;
-    setErr("err-l-email", !isValidEmail(email));
-    setErr("err-l-pass", pass.length < 6);
-    if (!isValidEmail(email) || pass.length < 6) return;
-
-    const btn = document.getElementById("btn-login");
-    btn.disabled = true;
-    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Logging in...`;
-
-    try {
-      await signInWithEmailAndPassword(auth, email, pass);
-      e.target.reset();
-      showToast("सफलतापूर्वक Login हो गया!");
-    } catch (err) {
-      showAlert("login-alert", friendlyAuthError(err.code));
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard`;
-    }
+    const btn = document.getElementById("btn-login"); btn.disabled = true;
+    try { await signInWithEmailAndPassword(auth, email, pass); showToast("Login सफल!"); }
+    catch (err) { showAlert("login-alert", "गलत Email या Password: " + err.code); }
+    finally { btn.disabled = false; }
   };
 
-  window.handleForgotSubmit = async function (e) {
+  window.handleForgotSubmit = async (e) => {
     e.preventDefault();
-    hideAlert("forgot-alert");
-
     const email = document.getElementById("f-email").value.trim();
-    setErr("err-f-email", !isValidEmail(email));
-    if (!isValidEmail(email)) return;
-
-    const btn = document.getElementById("btn-forgot");
-    btn.disabled = true;
-    try {
-      await sendPasswordResetEmail(auth, email);
-      showAlert("forgot-alert", "Password Reset Email भेज दिया गया है! कृपया अपना Inbox/Spam फोल्डर देखें।", "success");
-      e.target.reset();
-    } catch (err) {
-      showAlert("forgot-alert", friendlyAuthError(err.code));
-    } finally {
-      btn.disabled = false;
-    }
+    try { await sendPasswordResetEmail(auth, email); showAlert("forgot-alert", "Reset Email भेज दिया गया है!", "success"); }
+    catch (err) { showAlert("forgot-alert", err.message); }
   };
 
-  window.handleLogout = async function () {
-    await signOut(auth);
-    openPublicPage("pub-login");
-    showToast("आप सुरक्षित रूप से Logout हो गए हैं।");
-  };
+  window.handleLogout = async () => { await signOut(auth); openPublicPage("pub-login"); showToast("Logged out"); };
 
-  /* ================= CONTACT FORM ================= */
-  window.handleContactSubmit = async function (e) {
+  window.handleContactSubmit = async (e) => {
     e.preventDefault();
-    hideAlert("contact-alert");
-
-    const name = document.getElementById("c-name").value.trim();
-    const email = document.getElementById("c-email").value.trim();
-    const message = document.getElementById("c-msg").value.trim();
-    setErr("err-c-name", name.length < 2);
-    setErr("err-c-email", !isValidEmail(email));
-    setErr("err-c-msg", message.length < 10);
-    if (name.length < 2 || !isValidEmail(email) || message.length < 10) return;
-
-    const btn = document.getElementById("btn-contact");
-    btn.disabled = true;
     try {
-      await addDoc(collection(db, "contactMessages"), { name, email, message, createdAt: serverTimestamp() });
-      showAlert("contact-alert", "आपका संदेश सफलतापूर्वक भेज दिया गया है!", "success");
-      e.target.reset();
-    } catch (err) {
-      showAlert("contact-alert", "संदेश भेजने में त्रुटि: " + err.message);
-    } finally {
-      btn.disabled = false;
-    }
+      await addDoc(collection(db, "contactMessages"), {
+        name: document.getElementById("c-name").value.trim(),
+        email: document.getElementById("c-email").value.trim(),
+        message: document.getElementById("c-msg").value.trim(),
+        createdAt: serverTimestamp()
+      });
+      showAlert("contact-alert", "Message sent!", "success"); e.target.reset();
+    } catch (err) { showAlert("contact-alert", err.message); }
   };
 
-  /* ================= OWNER: CREATE STAFF / MANAGER ================= */
-  window.handleAddStaff = async function (e) {
-    e.preventDefault();
-    hideAlert("staff-alert");
-    if (!currentUserDoc || currentUserDoc.role !== "owner") {
-      return showAlert("staff-alert", "केवल Business Owner ही नया Staff बना सकता है।");
-    }
+  /* ================= LOAD ALL LIVE DATA ================= */
+  window.loadAllBusinessData = async () => {
+    if (!currentUserDoc || !currentUserDoc.businessId) return;
+    const biz = currentUserDoc.businessId;
+    const fetchCol = async (name) => {
+      try {
+        const snap = await getDocs(collection(db, "businesses", biz, name));
+        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch { return []; }
+    };
 
+    cache.buildings = await fetchCol("buildings");
+    cache.rooms = await fetchCol("rooms");
+    cache.tenants = await fetchCol("tenants");
+    cache.payments = await fetchCol("payments");
+    cache.food = await fetchCol("foodItems");
+    cache.orders = await fetchCol("orders");
+    cache.products = await fetchCol("products");
+    cache.sales = await fetchCol("sales");
+    cache.members = await fetchCol("members");
+
+    renderBuildingsAndRooms();
+    renderTenantsAndPayments();
+    renderFoodAndOrders();
+    renderShop();
+    renderMembers();
+    updateDashboardKPIsAndCharts();
+  };
+
+  /* ================= MODULE A: BUILDING ================= */
+  window.addBuilding = async (e) => {
+    e.preventDefault();
+    const biz = currentUserDoc.businessId;
+    await addDoc(collection(db, "businesses", biz, "buildings"), {
+      name: document.getElementById("b-name").value.trim(),
+      address: document.getElementById("b-addr").value.trim(),
+      unitRate: Number(document.getElementById("b-rate").value) || 10,
+      createdAt: serverTimestamp()
+    });
+    e.target.reset(); showToast("Building Added!"); loadAllBusinessData();
+  };
+
+  window.addRoom = async (e) => {
+    e.preventDefault();
+    const biz = currentUserDoc.businessId;
+    await addDoc(collection(db, "businesses", biz, "rooms"), {
+      buildingName: document.getElementById("rm-building").value,
+      roomNo: document.getElementById("rm-no").value.trim(),
+      rent: Number(document.getElementById("rm-rent").value) || 0,
+      status: "vacant", createdAt: serverTimestamp()
+    });
+    e.target.reset(); showToast("Room Added!"); loadAllBusinessData();
+  };
+
+  window.addTenant = async (e) => {
+    e.preventDefault();
+    const biz = currentUserDoc.businessId;
+    const roomId = document.getElementById("t-room").value;
+    const room = cache.rooms.find(r => r.id === roomId);
+    if (!room) return showToast("Select a room");
+    await addDoc(collection(db, "businesses", biz, "tenants"), {
+      roomId, roomNo: room.roomNo, buildingName: room.buildingName, rent: room.rent,
+      name: document.getElementById("t-name").value.trim(),
+      phone: document.getElementById("t-phone").value.trim(),
+      deposit: Number(document.getElementById("t-dep").value) || 0,
+      createdAt: serverTimestamp()
+    });
+    await updateDoc(doc(db, "businesses", biz, "rooms", roomId), { status: "occupied" });
+    e.target.reset(); showToast("Tenant Assigned!"); loadAllBusinessData();
+  };
+
+  window.autoFillRent = () => {
+    const t = cache.tenants.find(x => x.id === document.getElementById("p-tenant").value);
+    if (t) { document.getElementById("p-rent").value = t.rent || 0; calcRentTotal(); }
+  };
+
+  window.calcRentTotal = () => {
+    const rent = Number(document.getElementById("p-rent").value) || 0;
+    const prev = Number(document.getElementById("p-prev").value) || 0;
+    const curr = Number(document.getElementById("p-curr").value) || 0;
+    const rate = Number(document.getElementById("p-rate").value) || 0;
+    const due = Number(document.getElementById("p-due").value) || 0;
+    const paid = Number(document.getElementById("p-paid").value) || 0;
+    const units = Math.max(0, curr - prev);
+    const total = rent + (units * rate) + due;
+    document.getElementById("p-total").value = total;
+    document.getElementById("p-bal-txt").textContent = Math.max(0, total - paid);
+  };
+
+  window.addRentPayment = async (e) => {
+    e.preventDefault();
+    const biz = currentUserDoc.businessId;
+    const t = cache.tenants.find(x => x.id === document.getElementById("p-tenant").value);
+    if (!t) return showToast("Select tenant");
+    const rent = Number(document.getElementById("p-rent").value) || 0;
+    const prev = Number(document.getElementById("p-prev").value) || 0;
+    const curr = Number(document.getElementById("p-curr").value) || 0;
+    const rate = Number(document.getElementById("p-rate").value) || 0;
+    const units = Math.max(0, curr - prev);
+    const elec = units * rate;
+    const total = Number(document.getElementById("p-total").value) || 0;
+    const paid = Number(document.getElementById("p-paid").value) || 0;
+    const balance = Math.max(0, total - paid);
+    await addDoc(collection(db, "businesses", biz, "payments"), {
+      tenantName: t.name, tenantPhone: t.phone, roomNo: t.roomNo,
+      month: document.getElementById("p-month").value,
+      rent, elec, units, total, paid, balance, createdAt: serverTimestamp()
+    });
+    e.target.reset(); showToast("Payment Saved!"); loadAllBusinessData();
+  };
+
+  window.downloadRentPDF = (id) => {
+    const p = cache.payments.find(x => x.id === id);
+    if (!p || !window.jspdf) return;
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF();
+    pdf.setFontSize(18); pdf.text(currentBizDoc?.businessName || "SmartBiz India", 20, 22);
+    pdf.setFontSize(12); pdf.text("RENT & ELECTRICITY RECEIPT", 20, 32);
+    pdf.line(20, 36, 190, 36);
+    pdf.text(`Tenant: ${p.tenantName} (Room ${p.roomNo})`, 20, 48);
+    pdf.text(`Month: ${p.month}`, 20, 58);
+    pdf.text(`Base Rent: Rs. ${p.rent}`, 20, 68);
+    pdf.text(`Electricity (${p.units} units): Rs. ${p.elec}`, 20, 78);
+    pdf.text(`Total Payable: Rs. ${p.total}`, 20, 88);
+    pdf.text(`Paid Amount: Rs. ${p.paid}`, 20, 98);
+    pdf.text(`Balance Due: Rs. ${p.balance}`, 20, 108);
+    pdf.save(`Receipt_${p.tenantName}_${p.month}.pdf`);
+  };
+
+  window.shareRentWhatsApp = (id) => {
+    const p = cache.payments.find(x => x.id === id);
+    if (!p) return;
+    const txt = `Rent Receipt - ${currentBizDoc?.businessName || "SmartBiz"}\nTenant: ${p.tenantName} (Room ${p.roomNo})\nMonth: ${p.month}\nRent: ₹${p.rent} | Elec: ₹${p.elec}\nTotal: ₹${p.total} | Paid: ₹${p.paid} | Due: ₹${p.balance}`;
+    window.open(`https://wa.me/91${p.tenantPhone}?text=${encodeURIComponent(txt)}`, "_blank");
+  };
+
+  function renderBuildingsAndRooms() {
+    const bSel = document.getElementById("rm-building");
+    bSel.innerHTML = cache.buildings.map(b => `<option value="${b.name}">${b.name}</option>`).join("") || `<option value="">Add Building First</option>`;
+    document.getElementById("tbody-rooms").innerHTML = cache.rooms.map(r => `
+      <tr>
+        <td>${r.buildingName}</td><td><strong>${r.roomNo}</strong></td><td>₹${r.rent}</td>
+        <td><span class="badge ${r.status === "vacant" ? "badge-yellow" : "badge-green"}">${r.status}</span></td>
+        <td><button class="btn btn-danger btn-sm" onclick="delDoc('rooms','${r.id}')">Delete</button></td>
+      </tr>`).join("") || `<tr><td colspan="5">No rooms added yet.</td></tr>`;
+  }
+
+  function renderTenantsAndPayments() {
+    document.getElementById("t-room").innerHTML = cache.rooms.filter(r => r.status === "vacant").map(r => `<option value="${r.id}">${r.buildingName} - Room ${r.roomNo} (₹${r.rent})</option>`).join("") || `<option value="">No vacant rooms</option>`;
+    document.getElementById("p-tenant").innerHTML = `<option value="">-- Select Tenant --</option>` + cache.tenants.map(t => `<option value="${t.id}">${t.name} (Room ${t.roomNo})</option>`).join("");
+    document.getElementById("tbody-payments").innerHTML = cache.payments.map(p => `
+      <tr>
+        <td>${p.month}</td><td><strong>${p.tenantName}</strong> (${p.roomNo})</td>
+        <td>₹${p.rent} + ₹${p.elec}</td>
+        <td><span class="badge badge-green">₹${p.paid}</span> / <span class="badge ${p.balance > 0 ? "badge-red" : "badge-blue"}">₹${p.balance}</span></td>
+        <td>
+          <button class="btn btn-primary btn-sm" onclick="downloadRentPDF('${p.id}')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+          <button class="btn btn-success btn-sm" onclick="shareRentWhatsApp('${p.id}')"><i class="fa-brands fa-whatsapp"></i></button>
+        </td>
+      </tr>`).join("") || `<tr><td colspan="5">No payments recorded yet.</td></tr>`;
+  }
+
+  /* ================= MODULE B: RESTAURANT ================= */
+  window.addFoodItem = async (e) => {
+    e.preventDefault();
+    await addDoc(collection(db, "businesses", currentUserDoc.businessId, "foodItems"), {
+      name: document.getElementById("f-name").value.trim(),
+      category: document.getElementById("f-cat").value.trim(),
+      price: Number(document.getElementById("f-price").value) || 0,
+      createdAt: serverTimestamp()
+    });
+    e.target.reset(); showToast("Dish Added!"); loadAllBusinessData();
+  };
+
+  window.generateTableQR = () => {
+    const tbl = document.getElementById("qr-table-no").value.trim() || "T1";
+    const baseUrl = window.location.origin + window.location.pathname;
+    const url = `${baseUrl}?biz=${currentUserDoc.businessId}&table=${encodeURIComponent(tbl)}`;
+    document.getElementById("qr-output").classList.remove("hidden");
+    document.getElementById("qr-title").textContent = `Table ${tbl} QR Menu`;
+    document.getElementById("qr-link").href = url;
+    document.getElementById("qr-link").textContent = url;
+    const box = document.getElementById("qr-canvas");
+    box.innerHTML = "";
+    new QRCode(box, { text: url, width: 150, height: 150 });
+  };
+
+  window.loadOrders = () => loadAllBusinessData();
+
+  window.updateOrderStatus = async (id, status) => {
+    await updateDoc(doc(db, "businesses", currentUserDoc.businessId, "orders", id), { status });
+    showToast(`Order marked ${status}`); loadAllBusinessData();
+  };
+
+  function renderFoodAndOrders() {
+    document.getElementById("tbody-food").innerHTML = cache.food.map(f => `
+      <tr><td><strong>${f.name}</strong></td><td>${f.category}</td><td>₹${f.price}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="delDoc('foodItems','${f.id}')">Delete</button></td></tr>`).join("") || `<tr><td colspan="4">No menu items yet.</td></tr>`;
+
+    document.getElementById("tbody-orders").innerHTML = cache.orders.map(o => `
+      <tr>
+        <td><strong>${o.tableNo}</strong></td><td>${o.customerName}</td><td>${o.items}</td><td>₹${o.total}</td>
+        <td><span class="badge badge-blue">${o.status}</span></td>
+        <td>
+          <button class="btn btn-outline btn-sm" onclick="updateOrderStatus('${o.id}','cooking')">Cook</button>
+          <button class="btn btn-success btn-sm" onclick="updateOrderStatus('${o.id}','paid')">Paid</button>
+        </td>
+      </tr>`).join("") || `<tr><td colspan="6">No kitchen orders yet.</td></tr>`;
+  }
+
+  /* ================= MODULE C: SHOP ================= */
+  window.addProduct = async (e) => {
+    e.preventDefault();
+    await addDoc(collection(db, "businesses", currentUserDoc.businessId, "products"), {
+      name: document.getElementById("pr-name").value.trim(),
+      buyPrice: Number(document.getElementById("pr-buy").value) || 0,
+      sellPrice: Number(document.getElementById("pr-sell").value) || 0,
+      stock: Number(document.getElementById("pr-qty").value) || 0,
+      createdAt: serverTimestamp()
+    });
+    e.target.reset(); showToast("Product Saved!"); loadAllBusinessData();
+  };
+
+  window.addSale = async (e) => {
+    e.preventDefault();
+    const biz = currentUserDoc.businessId;
+    const prod = cache.products.find(p => p.id === document.getElementById("sl-prod").value);
+    const qty = Number(document.getElementById("sl-qty").value) || 1;
+    if (!prod || prod.stock < qty) return showToast("Insufficient stock!");
+    const total = prod.sellPrice * qty;
+    const profit = (prod.sellPrice - prod.buyPrice) * qty;
+    await addDoc(collection(db, "businesses", biz, "sales"), {
+      productName: prod.name, qty, total, profit,
+      customer: document.getElementById("sl-cust").value.trim() || "Walk-in",
+      mode: document.getElementById("sl-mode").value,
+      createdAt: serverTimestamp()
+    });
+    await updateDoc(doc(db, "businesses", biz, "products", prod.id), { stock: prod.stock - qty });
+    e.target.reset(); showToast(`Sale Recorded! Profit: ₹${profit}`); loadAllBusinessData();
+  };
+
+  function renderShop() {
+    document.getElementById("sl-prod").innerHTML = cache.products.map(p => `<option value="${p.id}">${p.name} (Stock: ${p.stock}, ₹${p.sellPrice})</option>`).join("") || `<option value="">Add Products First</option>`;
+    document.getElementById("tbody-products").innerHTML = cache.products.map(p => `
+      <tr>
+        <td><strong>${p.name}</strong></td><td>₹${p.buyPrice} / ₹${p.sellPrice}</td><td>${p.stock}</td>
+        <td><span class="badge ${p.stock <= 5 ? "badge-red" : "badge-green"}">${p.stock <= 5 ? "Low Stock" : "In Stock"}</span></td>
+        <td><button class="btn btn-danger btn-sm" onclick="delDoc('products','${p.id}')">Delete</button></td>
+      </tr>`).join("") || `<tr><td colspan="5">No products yet.</td></tr>`;
+
+    document.getElementById("tbody-sales").innerHTML = cache.sales.map(s => `
+      <tr><td>${s.customer}</td><td>${s.productName} (x${s.qty})</td><td>₹${s.total}</td>
+      <td><span class="badge badge-green">₹${s.profit}</span></td><td>${s.mode}</td></tr>`).join("") || `<tr><td colspan="5">No sales yet.</td></tr>`;
+  }
+
+  /* ================= MODULE D: STAFF ================= */
+  window.handleAddStaff = async (e) => {
+    e.preventDefault();
     const fullName = document.getElementById("st-name").value.trim();
     const mobile = document.getElementById("st-mobile").value.trim();
+    const salary = Number(document.getElementById("st-sal").value) || 0;
     const email = document.getElementById("st-email").value.trim();
     const pass = document.getElementById("st-pass").value;
     const role = document.getElementById("st-role").value;
     const permissions = Array.from(document.querySelectorAll(".st-perm:checked")).map(c => c.value);
-
-    if (fullName.length < 2 || !/^\d{10}$/.test(mobile) || !isValidEmail(email) || pass.length < 6) {
-      return showAlert("staff-alert", "कृपया सभी जानकारी सही भरें (10-digit मोबाइल, वैध Email, 6+ अक्षर Password)।");
+    if (!fullName || !isValidEmail(email) || pass.length < 6 || !permissions.length) {
+      return showAlert("staff-alert", "सभी जानकारी भरें और कम से कम 1 परमिशन चुनें।");
     }
-    if (permissions.length === 0) {
-      return showAlert("staff-alert", "कृपया कम से कम 1 Module Permission चुनें।");
-    }
-
-    const btn = document.getElementById("btn-add-staff");
-    btn.disabled = true;
-    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Creating...`;
-
     try {
-      const staffCred = await createUserWithEmailAndPassword(secondaryAuth, email, pass);
-      const staffUid = staffCred.user.uid;
+      const cred = await createUserWithEmailAndPassword(secondaryAuth, email, pass);
+      const uid = cred.user.uid;
       await signOut(secondaryAuth);
-
-      const bizId = currentUserDoc.businessId;
-      const memberData = {
-        uid: staffUid, fullName, email, mobile, role,
-        businessId: bizId, permissions, status: "active",
-        addedBy: currentUser.uid, createdAt: serverTimestamp()
-      };
-
-      await setDoc(doc(db, "users", staffUid), memberData);
-      await setDoc(doc(db, "businesses", bizId, "members", staffUid), memberData);
-
-      showAlert("staff-alert", `${fullName} (${role}) का अकाउंट सफलतापूर्वक बन गया!`, "success");
-      e.target.reset();
-      loadBusinessMembers();
-    } catch (err) {
-      showAlert("staff-alert", friendlyAuthError(err.code));
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = `<i class="fa-solid fa-user-plus"></i> Create Staff Account`;
-    }
+      const biz = currentUserDoc.businessId;
+      const data = { uid, fullName, email, mobile, salary, role, businessId: biz, permissions, status: "active", createdAt: serverTimestamp() };
+      await setDoc(doc(db, "users", uid), data);
+      await setDoc(doc(db, "businesses", biz, "members", uid), data);
+      showAlert("staff-alert", "Staff Account Created!", "success"); e.target.reset(); loadAllBusinessData();
+    } catch (err) { showAlert("staff-alert", err.message); }
   };
 
-  window.loadBusinessMembers = async function () {
-    if (!currentUserDoc || !currentUserDoc.businessId) return;
-    const tbody = document.getElementById("tbl-members-body");
+  window.markAttendance = async (uid, status) => {
+    const today = new Date().toISOString().split("T")[0];
+    await setDoc(doc(db, "businesses", currentUserDoc.businessId, "attendance", `${today}_${uid}`), {
+      uid, date: today, status, markedAt: serverTimestamp()
+    });
+    showToast(`Marked ${status} for today!`);
+  };
+
+  function renderMembers() {
+    document.getElementById("tbl-members-body").innerHTML = cache.members.map(m => `
+      <tr>
+        <td><strong>${m.fullName}</strong><br><small>${m.email}</small></td>
+        <td><span class="badge badge-blue">${m.role}</span></td>
+        <td>₹${m.salary || 0}</td>
+        <td>${(m.permissions || []).join(", ")}</td>
+        <td>
+          <button class="btn btn-success btn-sm" onclick="markAttendance('${m.uid}','present')">P</button>
+          <button class="btn btn-danger btn-sm" onclick="markAttendance('${m.uid}','absent')">A</button>
+        </td>
+      </tr>`).join("") || `<tr><td colspan="5">No members found.</td></tr>`;
+  }
+
+  /* ================= COMMON DELETE, SETTINGS, BACKUP, CHARTS ================= */
+  window.delDoc = async (col, id) => {
+    if (!confirm("Delete this record?")) return;
     try {
-      const snap = await getDocs(collection(db, "businesses", currentUserDoc.businessId, "members"));
-      document.getElementById("kpi-members").textContent = snap.size;
-      if (snap.empty) {
-        tbody.innerHTML = `<tr><td colspan="5">No members found.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = "";
-      snap.forEach(d => {
-        const m = d.data();
-        tbody.innerHTML += `
-          <tr>
-            <td><strong>${m.fullName}</strong></td>
-            <td>${m.email}</td>
-            <td><span class="badge badge-blue">${m.role}</span></td>
-            <td>${(m.permissions || []).join(", ")}</td>
-            <td><span class="badge badge-green">${m.status || "active"}</span></td>
-          </tr>`;
-      });
-    } catch (err) {
-      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--danger);">Access Restricted or Error: ${err.message}</td></tr>`;
-    }
+      await deleteDoc(doc(db, "businesses", currentUserDoc.businessId, col, id));
+      showToast("Deleted!"); loadAllBusinessData();
+    } catch (e) { showToast("Only Owner can delete: " + e.message); }
   };
 
-  /* ================= SETTINGS & PROFILE UPDATE ================= */
-  window.handleSettingsSubmit = async function (e) {
+  window.handleSettingsSubmit = async (e) => {
     e.preventDefault();
-    if (!currentUserDoc || !currentUserDoc.businessId) return;
-    const businessName = document.getElementById("s-biz").value.trim();
-    const businessType = document.getElementById("s-type").value.trim();
-    const phone = document.getElementById("s-phone").value.trim();
-    const upiId = document.getElementById("s-upi").value.trim();
-
-    if (businessName.length < 2 || phone.length < 10) {
-      return showToast("कृपया सही Business Name और Phone डालें।");
-    }
-
-    try {
-      await updateDoc(doc(db, "businesses", currentUserDoc.businessId), {
-        businessName, businessType, phone, upiId
-      });
-      currentBizDoc = { ...currentBizDoc, businessName, businessType, phone, upiId };
-      applyUserSessionToUI();
-      showToast("Business Settings Firestore में सेव हो गईं!");
-    } catch (err) {
-      showToast("Permission Error: " + err.message);
-    }
+    await updateDoc(doc(db, "businesses", currentUserDoc.businessId), {
+      businessName: document.getElementById("s-biz").value.trim(),
+      businessType: document.getElementById("s-type").value.trim(),
+      phone: document.getElementById("s-phone").value.trim(),
+      upiId: document.getElementById("s-upi").value.trim()
+    });
+    showToast("Settings Updated!");
   };
 
-  window.handleProfileUpdate = async function (e) {
-    e.preventDefault();
-    if (!currentUser) return;
-    const fullName = document.getElementById("edit-prof-name").value.trim();
-    const mobile = document.getElementById("edit-prof-mobile").value.trim();
-    if (fullName.length < 2 || !/^\d{10}$/.test(mobile)) {
-      return showToast("कृपया सही नाम और 10-digit मोबाइल नंबर डालें।");
-    }
-    try {
-      await updateDoc(doc(db, "users", currentUser.uid), { fullName, mobile });
-      currentUserDoc = { ...currentUserDoc, fullName, mobile };
-      applyUserSessionToUI();
-      showToast("आपकी Profile अपडेट हो गई!");
-    } catch (err) {
-      showToast("Update Error: " + err.message);
-    }
+  window.sendProfilePasswordReset = async () => {
+    await sendPasswordResetEmail(auth, currentUser.email);
+    showToast("Password reset email sent!");
   };
 
-  window.sendProfilePasswordReset = async function () {
-    if (!currentUser || !currentUser.email) return;
-    try {
-      await sendPasswordResetEmail(auth, currentUser.email);
-      showToast(`Password Reset Email ${currentUser.email} पर भेजा गया!`);
-    } catch (err) {
-      showToast(friendlyAuthError(err.code));
-    }
+  window.exportFullBackupJSON = () => {
+    const blob = new Blob([JSON.stringify({ business: currentBizDoc, data: cache }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `SmartBiz_Backup_${new Date().toISOString().split("T")[0]}.json`;
+    a.click();
+    showToast("Backup Downloaded!");
   };
 
-  /* ================= SUPER ADMIN PANEL ================= */
-  window.loadSuperAdminData = async function () {
-    if (!currentUserDoc || currentUserDoc.role !== "super_admin") return;
-    const bizBody = document.getElementById("sa-biz-body");
-    const usrBody = document.getElementById("sa-users-body");
-    try {
-      const bizSnap = await getDocs(collection(db, "businesses"));
-      bizBody.innerHTML = "";
-      bizSnap.forEach(d => {
-        const b = d.data();
-        const nextStatus = b.status === "active" ? "suspended" : "active";
-        bizBody.innerHTML += `
-          <tr>
-            <td style="font-family:monospace;">${d.id}</td>
-            <td><strong>${b.businessName}</strong></td>
-            <td>${b.businessType || "—"}</td>
-            <td><span class="badge ${b.status === "active" ? "badge-green" : "badge-red"}">${b.status}</span></td>
-            <td>
-              <button class="btn btn-outline btn-sm" onclick="toggleBusinessStatus('${d.id}', '${nextStatus}')">
-                Set ${nextStatus}
-              </button>
-            </td>
-          </tr>`;
-      });
-
-      const usrSnap = await getDocs(collection(db, "users"));
-      usrBody.innerHTML = "";
-      usrSnap.forEach(d => {
-        const u = d.data();
-        usrBody.innerHTML += `
-          <tr>
-            <td>${u.fullName}</td>
-            <td>${u.email}</td>
-            <td><span class="badge badge-blue">${u.role}</span></td>
-            <td style="font-family:monospace;">${u.businessId || "GLOBAL"}</td>
-            <td><span class="badge ${u.status === "active" ? "badge-green" : "badge-red"}">${u.status}</span></td>
-          </tr>`;
-      });
-    } catch (err) {
-      showToast("Super Admin Load Error: " + err.message);
-    }
+  window.loadSuperAdminData = async () => {
+    if (currentUserDoc?.role !== "super_admin") return;
+    const snap = await getDocs(collection(db, "businesses"));
+    document.getElementById("sa-biz-body").innerHTML = snap.docs.map(d => {
+      const b = d.data(); const next = b.status === "active" ? "suspended" : "active";
+      return `<tr><td style="font-family:monospace;">${d.id}</td><td>${b.businessName}</td><td>${b.businessType}</td>
+      <td><span class="badge ${b.status === "active" ? "badge-green" : "badge-red"}">${b.status}</span></td>
+      <td><button class="btn btn-outline btn-sm" onclick="toggleBiz('${d.id}','${next}')">Set ${next}</button></td></tr>`;
+    }).join("");
   };
+  window.toggleBiz = async (id, st) => { await updateDoc(doc(db, "businesses", id), { status: st }); loadSuperAdminData(); };
 
-  window.toggleBusinessStatus = async function (bizId, newStatus) {
-    if (!currentUserDoc || currentUserDoc.role !== "super_admin") return;
-    try {
-      await updateDoc(doc(db, "businesses", bizId), { status: newStatus });
-      showToast(`Business ${bizId} अब ${newStatus} है।`);
-      loadSuperAdminData();
-    } catch (err) {
-      showToast("Error: " + err.message);
-    }
-  };
+  let revChart = null, modChart = null;
+  function updateDashboardKPIsAndCharts() {
+    const rentSum = cache.payments.reduce((s, p) => s + (p.paid || 0), 0);
+    const restSum = cache.orders.reduce((s, o) => s + (o.total || 0), 0);
+    const shopSum = cache.sales.reduce((s, x) => s + (x.total || 0), 0);
+    const shopProfit = cache.sales.reduce((s, x) => s + (x.profit || 0), 0);
 
-  /* ================= NAVIGATION & UI HELPERS ================= */
-  window.openPublicPage = function (pageId) {
+    document.getElementById("kpi-rent").textContent = `₹${rentSum}`;
+    document.getElementById("kpi-rest").textContent = `₹${restSum}`;
+    document.getElementById("kpi-shop").textContent = `₹${shopSum} (P: ₹${shopProfit})`;
+    document.getElementById("kpi-count").textContent = `${cache.rooms.length} / ${cache.members.length}`;
+
+    if (typeof Chart === "undefined") return;
+    if (revChart) revChart.destroy();
+    revChart = new Chart(document.getElementById("revenueChart"), {
+      type: "bar",
+      data: {
+        labels: ["Building Rent", "Restaurant Orders", "Shop Sales", "Shop Profit"],
+        datasets: [{ label: "Live Amount (₹)", data: [rentSum, restSum, shopSum, shopProfit], backgroundColor: ["#0b192c", "#1e3a8a", "#2563eb", "#16a34a"], borderRadius: 6 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    if (modChart) modChart.destroy();
+    modChart = new Chart(document.getElementById("moduleChart"), {
+      type: "doughnut",
+      data: {
+        labels: ["Building", "Restaurant", "Shop"],
+        datasets: [{ data: [rentSum || 1, restSum || 1, shopSum || 1], backgroundColor: ["#0b192c", "#2563eb", "#60a5fa"] }]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+  }
+
+  /* ================= NAVIGATION ================= */
+  window.openPublicPage = (id) => {
     document.querySelectorAll(".pub-page").forEach(p => p.classList.add("hidden"));
-    document.getElementById(pageId).classList.remove("hidden");
-    document.querySelectorAll(".pub-links a").forEach(a => {
-      a.classList.toggle("active", a.getAttribute("data-pub") === pageId);
-    });
+    document.getElementById(id).classList.remove("hidden");
     document.getElementById("pub-nav-links").classList.remove("open");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  window.togglePublicMenu = function () {
-    document.getElementById("pub-nav-links").classList.toggle("open");
-  };
-
-  window.openDashPage = function (pageId, title) {
-    if (!currentUser || !currentUserDoc) {
-      openPublicPage("pub-login");
-      return showToast("कृपया पहले Login करें।");
-    }
-    if (pageId === "dash-superadmin" && currentUserDoc.role !== "super_admin") {
-      return showToast("Access Denied: केवल Super Admin के लिए।");
-    }
-
+  window.togglePublicMenu = () => document.getElementById("pub-nav-links").classList.toggle("open");
+  window.openDashPage = (id, title) => {
     document.querySelectorAll(".dash-page").forEach(p => p.classList.add("hidden"));
-    document.getElementById(pageId).classList.remove("hidden");
+    document.getElementById(id).classList.remove("hidden");
     document.getElementById("dash-page-title").textContent = title;
-
-    document.querySelectorAll(".side-link").forEach(link => {
-      link.classList.toggle("active", link.getAttribute("data-dash") === pageId);
-    });
+    document.querySelectorAll(".side-link").forEach(l => l.classList.toggle("active", l.getAttribute("data-dash") === id));
     toggleSidebar(false);
-
-    if (pageId === "dash-reports" || pageId === "dash-main") initCharts();
-    if (pageId === "dash-superadmin") loadSuperAdminData();
-    if (pageId === "dash-staff") loadBusinessMembers();
+    if (id === "dash-superadmin") loadSuperAdminData();
   };
-
-  window.toggleSidebar = function (open) {
+  window.toggleSidebar = (open) => {
     document.getElementById("sidebar").classList.toggle("open", open);
     document.getElementById("sidebar-overlay").classList.toggle("show", open);
   };
-
-  window.filterTable = function (input, tableId) {
-    const query = input.value.toLowerCase();
-    document.querySelectorAll(`#${tableId} tbody tr`).forEach(row => {
-      row.style.display = row.textContent.toLowerCase().includes(query) ? "" : "none";
-    });
+  window.filterTable = (inp, id) => {
+    const q = inp.value.toLowerCase();
+    document.querySelectorAll(`#${id} tbody tr`).forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? "" : "none");
   };
-
-  /* ================= CHARTS ================= */
-  let revChartInstance = null, modChartInstance = null;
-  function initCharts() {
-    if (typeof Chart === "undefined") return;
-    const revCtx = document.getElementById("revenueChart");
-    if (revCtx && !revChartInstance) {
-      revChartInstance = new Chart(revCtx, {
-        type: "bar",
-        data: {
-          labels: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-          datasets: [{ label: "Demo Revenue (₹)", data: [120000, 145000, 138000, 162000, 175000, 198000], backgroundColor: "#1e3a8a", borderRadius: 6 }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-    }
-    const modCtx = document.getElementById("moduleChart");
-    if (modCtx && !modChartInstance) {
-      modChartInstance = new Chart(modCtx, {
-        type: "doughnut",
-        data: {
-          labels: ["Building Rent", "Restaurant", "Shop Sales"],
-          datasets: [{ data: [142000, 58000, 94000], backgroundColor: ["#0b192c", "#2563eb", "#60a5fa"] }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-    }
-  }
 </script>
 </body>
 </html>

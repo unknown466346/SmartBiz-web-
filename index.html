@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="royal">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#1e40af" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>RentFlow Pro — Smart Rent, Bijli & Multi-Building Manager</title>
+<link rel="manifest" href="./manifest.json" />
+<style>
+:root{
+  --bg:#f1f5f9;--bg2:#e2e8f0;--card:rgba(255,255,255,.88);--card-solid:#ffffff;--glass:rgba(255,255,255,.72);
+  --text:#0f172a;--muted:#64748b;--border:rgba(15,23,42,.09);--primary:#1d4ed8;--primary-soft:#dbeafe;
+  --accent:#0284c7;--ok:#16a34a;--ok-soft:#dcfce7;--warn:#d97706;--warn-soft:#fef3c7;--bad:#dc2626;--bad-soft:#fee2e2;
+  --shadow:0 8px 24px -10px rgba(15,23,42,.14);--radius:16px;--font:14px;
+}
+[data-theme="dark"]{
+  --bg:#090d16;--bg2:#111827;--card:rgba(23,31,46,.9);--card-solid:#171f2e;--glass:rgba(15,23,42,.82);
+  --text:#f8fafc;--muted:#94a3b8;--border:rgba(248,250,252,.1);--primary:#3b82f6;--primary-soft:rgba(59,130,246,.2);
+  --accent:#38bdf8;--ok:#22c55e;--ok-soft:rgba(34,197,94,.18);--warn:#f59e0b;--warn-soft:rgba(245,158,11,.18);--bad:#ef4444;--bad-soft:rgba(239,68,68,.18);
+  --shadow:0 10px 30px -12px rgba(0,0,0,.6);
+}
+[data-theme="violet"]{
+  --bg:#f5f3ff;--bg2:#ede9fe;--card:rgba(255,255,255,.9);--card-solid:#ffffff;--glass:rgba(255,255,255,.76);
+  --text:#1e1b4b;--muted:#6d28d9;--border:rgba(109,40,217,.12);--primary:#6d28d9;--primary-soft:#ede9fe;
+  --accent:#10b981;--ok:#059669;--ok-soft:#d1fae5;--warn:#d97706;--warn-soft:#fef3c7;--bad:#e11d48;--bad-soft:#ffe4e6;
+}
+[data-theme="teal"]{
+  --bg:#f0fdfa;--bg2:#ccfbf1;--card:rgba(255,255,255,.9);--card-solid:#ffffff;--glass:rgba(255,255,255,.78);
+  --text:#042f2e;--muted:#0f766e;--border:rgba(15,118,110,.13);--primary:#0f766e;--primary-soft:#ccfbf1;
+  --accent:#ca8a04;--ok:#15803d;--ok-soft:#dcfce7;--warn:#b45309;--warn-soft:#fef3c7;--bad:#dc2626;--bad-soft:#fee2e2;
+}
+[data-theme="emerald"]{
+  --bg:#f0fdf4;--bg2:#dcfce7;--card:rgba(255,255,255,.92);--card-solid:#ffffff;--glass:rgba(255,255,255,.8);
+  --text:#052e16;--muted:#166534;--border:rgba(22,101,52,.12);--primary:#15803d;--primary-soft:#dcfce7;
+  --accent:#0ea5e9;--ok:#16a34a;--ok-soft:#bbf7d0;--warn:#d97706;--warn-soft:#fef3c7;--bad:#dc2626;--bad-soft:#fee2e2;
+}
+[data-theme="rose"]{
+  --bg:#fff1f2;--bg2:#ffe4e6;--card:rgba(255,255,255,.92);--card-solid:#ffffff;--glass:rgba(255,255,255,.8);
+  --text:#271019;--muted:#9f1239;--border:rgba(159,18,57,.12);--primary:#be123c;--primary-soft:#ffe4e6;
+  --accent:#f59e0b;--ok:#16a34a;--ok-soft:#dcfce7;--warn:#d97706;--warn-soft:#fef3c7;--bad:#b91c1c;--bad-soft:#fee2e2;
+}
+body.big-text{--font:16.5px}
+body.simple-mode .pro-only{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:var(--font);line-height:1.4;min-height:100vh}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.app-shell{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:84px;position:relative}
+.topbar{position:sticky;top:0;z-index:40;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:8px 12px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex-shrink:0;box-shadow:0 4px 12px rgba(29,78,216,.28)}
+.brand-title{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.sync-dot.off{background:var(--warn)}
+.sync-dot.err{background:var(--bad)}
+.icon-btn{border:1px solid var(--border);background:var(--card-solid);color:var(--text);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:transform .12s}
+.icon-btn:active{transform:scale(.92)}
+.month-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;background:var(--card-solid);border:1px solid var(--border);border-radius:12px;padding:4px 6px}
+.month-btn{border:none;background:var(--primary-soft);color:var(--primary);width:30px;height:28px;border-radius:8px;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.month-label{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.bldg-strip{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.bldg-strip::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--border);background:var(--card-solid);color:var(--text);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:all .15s}
+.chip.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 10px rgba(29,78,216,.24)}
+.chip.add{border-style:dashed;color:var(--primary)}
+.main{padding:10px 12px 16px;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);margin-bottom:10px}
+.card-title{font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.bento-3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.kpi{background:var(--card-solid);border:1px solid var(--border);border-radius:14px;padding:10px;position:relative;overflow:hidden}
+.kpi .lbl{font-size:11px;color:var(--muted);font-weight:600}
+.kpi .val{font-size:18px;font-weight:800;margin-top:2px}
+.kpi.ok .val{color:var(--ok)}.kpi.bad .val{color:var(--bad)}.kpi.pri .val{color:var(--primary)}.kpi.warn .val{color:var(--warn)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.pri{background:var(--primary-soft);color:var(--primary)}
+.badge.mut{background:var(--bg2);color:var(--muted)}
+.btn{border:none;border-radius:11px;padding:9px 12px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,opacity .15s;color:#fff;background:var(--primary)}
+.btn:active{transform:scale(.96)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:9px}
+.btn.xs{padding:4px 8px;font-size:11px;border-radius:8px}
+.btn.sec{background:var(--card-solid);color:var(--text);border:1px solid var(--border)}
+.btn.soft{background:var(--primary-soft);color:var(--primary)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.warn{background:var(--warn);color:#fff}
+.btn.bad{background:var(--bad);color:#fff}
+.btn.full{width:100%}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row.wrap{flex-wrap:wrap}
+.gap6{gap:6px}.gap8{gap:8px}.mt6{margin-top:6px}.mt10{margin-top:10px}.mb6{margin-bottom:6px}
+.input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--card-solid);color:var(--text);font-size:13.5px;outline:none}
+.input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.field{margin-bottom:9px}
+.field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
+.qbtn{background:var(--card-solid);border:1px solid var(--border);border-radius:13px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--text);cursor:pointer}
+.qbtn:active{transform:scale(.95)}
+.qbtn svg{width:18px;height:18px;color:var(--primary)}
+.room-card{background:var(--card-solid);border:1px solid var(--border);border-radius:15px;padding:11px;margin-bottom:9px;box-shadow:0 4px 14px -8px rgba(15,23,42,.15)}
+.room-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.room-num{font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px}
+.room-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.room-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0;background:var(--bg);border-radius:10px;padding:6px;text-align:center}
+.room-stats span{display:block;font-size:10px;color:var(--muted)}
+.room-stats b{font-size:12.5px}
+.room-actions{display:flex;gap:5px;flex-wrap:wrap}
+.alert-banner{background:var(--warn-soft);border:1px solid rgba(217,119,6,.3);color:var(--text);border-radius:13px;padding:9px 11px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:50}
+.bnav-item{border:none;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;cursor:pointer;padding:4px 2px}
+.bnav-item.active{color:var(--primary)}
+.bnav-item svg{width:20px;height:20px}
+.scan-fab{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:4px solid var(--bg);display:grid;place-items:center;margin:-24px auto 2px;box-shadow:0 8px 20px rgba(29,78,216,.38);cursor:pointer;transition:transform .14s}
+.scan-fab:active{transform:scale(.92)}
+.sheet-bg{position:fixed;inset:0;background:rgba(2,6,23,.55);backdrop-filter:blur(4px);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.open{display:flex}
+.sheet{width:100%;max-width:480px;max-height:92vh;background:var(--card-solid);border-radius:22px 22px 0 0;padding:12px 14px 20px;overflow-y:auto;animation:slideUp .2s ease;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+@keyframes slideUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-handle{width:40px;height:4px;border-radius:99px;background:var(--bg2);margin:0 auto 10px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.sheet-head h3{margin:0;font-size:16px}
+.tabs-pill{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
+.tabs-pill::-webkit-scrollbar{display:none}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);gap:10px}
+.switch{position:relative;width:42px;height:24px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:var(--bg2);border-radius:99px;cursor:pointer;transition:.2s}
+.slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.switch input:checked+.slider{background:var(--primary)}
+.switch input:checked+.slider:before{transform:translateX(18px)}
+.auth-screen,.pin-screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.auth-screen.open,.pin-screen.open{display:flex}
+.auth-box{width:100%;max-width:400px;background:var(--card-solid);border:1px solid var(--border);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;z-index:150;display:none;box-shadow:0 8px 20px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{display:block;animation:fadeUp .18s ease}
+.tbl-wrap{overflow-x:auto}
+table.grid{width:100%;border-collapse:collapse;font-size:12px}
+table.grid th,table.grid td{border:1px solid var(--border);padding:6px;text-align:left;white-space:nowrap}
+table.grid th{background:var(--bg);font-weight:700}
+.avatar{width:46px;height:46px;border-radius:14px;object-fit:cover;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:17px;flex-shrink:0}
+.stamp{display:inline-block;padding:4px 12px;border:2.5px solid currentColor;border-radius:8px;font-weight:900;letter-spacing:1px;transform:rotate(-5deg);text-transform:uppercase;font-size:13px}
+.video-box{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.video-box video{width:100%;height:100%;object-fit:cover}
+.scan-line{position:absolute;left:10%;right:10%;top:50%;height:2px;background:#22c55e;box-shadow:0 0 10px #22c55e}
+.divider{height:1px;background:var(--border);margin:10px 0}
+.muted{color:var(--muted);font-size:12px}
+#printArea{display:none}
+@media print{
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{display:block!important;position:absolute;left:0;top:0;width:100%;background:#fff;color:#000;padding:12px;font-size:12px}
+  .no-print{display:none!important}
+  .page-break{page-break-before:always}
+  table.ptbl{width:100%;border-collapse:collapse;margin:8px 0}
+  table.ptbl th,table.ptbl td{border:1px solid #cbd5e1;padding:5px 6px;text-align:left}
+  table.ptbl th{background:#f1f5f9}
+}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<!-- AUTH SCREEN -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-box">
+    <div class="row mb6">
+      <div class="brand">
+        <div class="brand-logo">RF</div>
+        <div><div class="brand-title" id="authAppName">RentFlow Pro</div><div class="muted">Multi-Building Smart Rent & Bijli</div></div>
+      </div>
+      <span class="badge pri">v2.0 PWA</span>
+    </div>
+    <div class="tabs-pill mt10">
+      <button class="chip active" id="authModeLogin" onclick="App.setAuthMode('login')">Login</button>
+      <button class="chip" id="authModeSignup" onclick="App.setAuthMode('signup')">Create Account</button>
+    </div>
+    <div class="field">
+      <label>Username or Email</label>
+      <input id="authUser" class="input" placeholder="e.g. aditya or name@gmail.com" autocomplete="username" />
+      <div class="muted" style="margin-top:3px">Username auto-maps to <b>username@rentflow.app</b></div>
+    </div>
+    <div class="field">
+      <label>Password (min 6 chars)</label>
+      <div style="position:relative">
+        <input id="authPass" type="password" class="input" placeholder="Enter password" style="padding-right:42px" autocomplete="current-password" />
+        <button type="button" onclick="App.togglePassVis('authPass')" style="position:absolute;right:8px;top:6px;border:none;background:none;color:var(--muted);cursor:pointer;padding:4px" title="Show/Hide">👁</button>
+      </div>
+    </div>
+    <button class="btn full" id="authSubmitBtn" onclick="App.doAuth()">Login to Cloud</button>
+    <div class="row mt6">
+      <button class="btn xs sec" onclick="App.doForgotPass()">Forgot Password?</button>
+      <button class="btn xs soft" onclick="App.useOffline()">Continue Offline Mode</button>
+    </div>
+    <div class="divider"></div>
+    <details>
+      <summary class="muted" style="cursor:pointer;font-weight:700">⚙ Firebase Config (Editable JSON)</summary>
+      <div class="field mt6">
+        <textarea id="fbConfigBox" rows="5" class="input" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+        <div class="row mt6">
+          <button class="btn xs ok" onclick="App.saveFbConfig()">Save Config</button>
+          <button class="btn xs sec" onclick="App.clearFbConfig()">Clear</button>
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- PIN LOCK SCREEN -->
+<div id="pinScreen" class="pin-screen">
+  <div class="auth-box" style="text-align:center">
+    <div class="brand-logo" style="margin:0 auto 10px;width:48px;height:48px;font-size:20px">🔒</div>
+    <h3 style="margin:0 0 6px">App Locked</h3>
+    <div class="muted mb6">Enter 4-Digit Security PIN</div>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" class="input" style="text-align:center;font-size:22px;letter-spacing:10px" placeholder="••••" oninput="if(this.value.length===4)App.checkPin()" />
+    <button class="btn full mt10" onclick="App.checkPin()">Unlock</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app-shell" id="appShell">
+  <header class="topbar">
+    <div class="top-row">
+      <div class="brand" onclick="App.nav('home')" style="cursor:pointer">
+        <div class="brand-logo" id="hdrLogo">RF</div>
+        <div style="min-width:0">
+          <div class="brand-title" id="hdrName">RentFlow Pro</div>
+          <div class="brand-sub"><span id="syncDot" class="sync-dot off"></span><span id="syncLabel">Offline Ready</span></div>
+        </div>
+      </div>
+      <div class="row gap6">
+        <button class="icon-btn" onclick="App.syncNow()" title="Cloud Sync" id="btnSync"></button>
+        <button class="icon-btn" onclick="App.nav('payments')" title="Payments" id="btnPayTop"></button>
+        <button class="icon-btn" onclick="App.nav('people')" title="People" id="btnPplTop"></button>
+        <button class="icon-btn" onclick="App.nav('settings')" title="Settings" id="btnSetTop"></button>
+      </div>
+    </div>
+    <div class="month-bar">
+      <button class="month-btn" onclick="App.shiftMonth(-1)">◀</button>
+      <div class="month-label"><span id="monthDisplay">January 2027</span><span class="badge pri" id="monthRoomCnt">0</span></div>
+      <button class="month-btn" onclick="App.shiftMonth(1)">▶</button>
+    </div>
+    <div class="bldg-strip" id="bldgStrip"></div>
+  </header>
+
+  <main class="main" id="mainView"></main>
+
+  <nav class="bnav">
+    <button class="bnav-item active" data-tab="home" onclick="App.nav('home')"><span id="icoHome"></span><span data-i="home">Home</span></button>
+    <button class="bnav-item" data-tab="rooms" onclick="App.nav('rooms')"><span id="icoRooms"></span><span data-i="rooms">Rooms</span></button>
+    <div><button class="scan-fab" onclick="App.openScanner()" title="Scan Barcode"><span id="icoScan"></span></button></div>
+    <button class="bnav-item" data-tab="bijli" onclick="App.nav('bijli')"><span id="icoBijli"></span><span data-i="bijli">Bijli</span></button>
+    <button class="bnav-item" data-tab="hisab" onclick="App.nav('hisab')"><span id="icoHisab"></span><span data-i="hisab">Hisab</span></button>
+  </nav>
+</div>
+
+<!-- BOTTOM SHEET MODAL -->
+<div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)App.closeSheet()">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3 id="sheetTitle">Modal</h3><button class="icon-btn" onclick="App.closeSheet()">✕</button></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- PRINTABLE CONTAINER -->
+<div id="printArea"></div>
+
+<script type="module">
+/* ============================================================================
+   RENTFLOW PRO — PRODUCTION SINGLE-FILE ARCHITECTURE
+   Offline-First (LocalStorage + IndexedDB) + Firebase v10 Multi-Tenant Sync
+   ============================================================================ */
+const STORAGE_KEY = 'rfp_state_v2';
+const FB_CFG_KEY = 'rfp_fb_config_v2';
+const AUTH_OFFLINE_KEY = 'rfp_offline_mode';
+const DB_NAME = 'RentFlowProIDB';
+const DB_VER = 1;
+
+/* ---------- INLINE SVG ICONS ---------- */
+const ICONS = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  rooms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M3 12h18"/></svg>',
+  scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M4 12h16"/></svg>',
+  bijli:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  hisab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+  sync:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-15.5-6.3L3 8m0-5v5h5M3 12a9 9 0 0 0 15.5 6.3L21 16m0 5v-5h-5"/></svg>',
+  pay:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+  people:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  settings:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
+  arch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>'
+};
+
+/* ---------- 3 LANGUAGES DICTIONARY ---------- */
+const LANG = {
+  hinglish:{home:'Home',rooms:'Rooms',bijli:'Bijli',hisab:'Malik Hisab',payments:'Payments',people:'People',archive:'Archive',settings:'Settings',vasuli:'Vasuli',baki:'Baki',gross:'Total Bill',addRoom:'+ Room',collect:'Vasuli Lo',receipt:'Receipt',paid:'PAID',partial:'PARTIAL',unpaid:'BAKI',allBldg:'All Buildings'},
+  hindi:{home:'होम',rooms:'कमरे',bijli:'बिजली',hisab:'मालिक हिसाब',payments:'भुगतान',people:'लोग',archive:'पुराने किराएदार',settings:'सेटिंग्स',vasuli:'वसूली',baki:'बाकी',gross:'कुल बिल',addRoom:'+ कमरा',collect:'पैसे लें',receipt:'रसीद',paid:'जमा',partial:'आंशिक',unpaid:'बाकी',allBldg:'सभी बिल्डिंग'},
+  english:{home:'Home',rooms:'Rooms',bijli:'Electricity',hisab:'Landlord',payments:'Payments',people:'Directory',archive:'Archive',settings:'Settings',vasuli:'Collected',baki:'Pending',gross:'Gross Bill',addRoom:'+ Room',collect:'Collect',receipt:'Receipt',paid:'PAID',partial:'PARTIAL',unpaid:'DUE',allBldg:'All Buildings'}
+};
+
+/* ---------- 20 FEATURE TOGGLES ---------- */
+const DEFAULT_TOGGLES = {
+  lateFine:false, maskPhone:true, soundBeeps:true, haptics:true, autoBackup:true,
+  bigText:false, simpleMode:false, kycAlerts:true, barcodeMode:true, bijliAutoFetch:true,
+  meterResetGuard:true, overpayGuard:true, malikModule:true, voiceStudio:true, trustScore:true,
+  peopleDir:true, waAutoMsg:true, compactCards:false, showAdvance:true, cloudAutoSync:true
+};
+const TOGGLE_LABELS = {
+  lateFine:'Auto Late Fine after Due Day', maskPhone:'Mask Phone on Receipts/Cards', soundBeeps:'Web Audio Beeps',
+  haptics:'Haptic Vibration Feedback', autoBackup:'7-Snapshot Auto Backup', bigText:'Big Text (A+) Mode',
+  simpleMode:'Simple Mode (Hide Advanced)', kycAlerts:'KYC & Missing Phone Alerts', barcodeMode:'Barcode Generator & Stickers',
+  bijliAutoFetch:'Auto Previous Meter Fetch', meterResetGuard:'Meter Reset / Rollover Guard', overpayGuard:'Overpayment Typo Guard',
+  malikModule:'Makan Malik Hisab Module', voiceStudio:'WhatsApp Voice Studio', trustScore:'Tenant Trust Score (0-100)',
+  peopleDir:'People & Roommates Directory', waAutoMsg:'WhatsApp Quick Reminders', compactCards:'Compact Room Cards',
+  showAdvance:'Show Advance/Deposit Badges', cloudAutoSync:'Auto Cloud Sync on Changes'
+};
+
+/* ---------- DEFAULT STATE ---------- */
+function curMonthStr(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;}
+function uid(p='id'){return p+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function rs(n){return '₹'+Math.round(Number(n)||0).toLocaleString('en-IN');}
+
+function makeDefaultState(){
+  const m = curMonthStr();
+  return {
+    ver:2, updatedAt:Date.now(), zeroResetAt:0,
+    settings:{
+      appName:'RentFlow Pro', theme:'royal', lang:'hinglish', upiId:'', ownerName:'Property Manager',
+      defaultBijliRate:10, dueDay:5, lateFineAmt:100, pin:'', reminderTone:'polite',
+      toggles:{...DEFAULT_TOGGLES}
+    },
+    buildings:['Main Building'],
+    landlords:{'Main Building':{name:'Makan Malik',phone:''}},
+    rooms:[],          // {id,building,roomNo,barcode,tenantName,phone,moveInDate,startMonth,rent,bijliRate,initMeter,openingDue,depositRule,securityDeposit,advanceRent,advanceUsed,people:[{id,name,phone,relation,idNo}],kycIds:[],photoId:'',updatedAt,restoredAt}
+    readings:{},       // key: `${roomId}_${month}` -> {id,roomId,month,prev,curr,rate,resetMode,extra,rentOverride,updatedAt}
+    payments:[],       // {id,roomId,building,month,date,amount,mode,oldPart,currPart,allocMode,note,updatedAt}
+    expenses:[],       // {id,building,month,date,title,amount,paidBy:'rent'|'malik',note,updatedAt}
+    payouts:[],        // {id,building,month,date,amount,mode,utr,note,updatedAt}
+    boardBills:{},     // key: `${building}_${month}` -> {mainPrev,mainCurr,boardAmt,updatedAt}
+    archive:[],        // past moved-out tenants with final settlement & kycIds
+    trash:[],          // soft-deleted rooms
+    deletedIds:{}      // tombstones {id: deletedAtMs}
+  };
+}
+
+/* ---------- INDEXEDDB HELPER (DOCS, AUDIO, 7-SNAPSHOT TIME MACHINE) ---------- */
+const IDB = {
+  db:null,
+  open(){
+    if(this.db) return Promise.resolve(this.db);
+    return new Promise((res,rej)=>{
+      const req = indexedDB.open(DB_NAME, DB_VER);
+      req.onupgradeneeded = e=>{
+        const d=e.target.result;
+        if(!d.objectStoreNames.contains('docs')) d.createObjectStore('docs',{keyPath:'id'});
+        if(!d.objectStoreNames.contains('audio')) d.createObjectStore('audio',{keyPath:'id'});
+        if(!d.objectStoreNames.contains('snapshots')) d.createObjectStore('snapshots',{keyPath:'id'});
+      };
+      req.onsuccess=()=>{this.db=req.result;res(this.db);};
+      req.onerror=()=>rej(req.error);
+    });
+  },
+  async put(store,obj){const d=await this.open();return new Promise((res,rej)=>{const tx=d.transaction(store,'readwrite');tx.objectStore(store).put(obj);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error);});},
+  async get(store,id){const d=await this.open();return new Promise((res,rej)=>{const tx=d.transaction(store,'readonly');const r=tx.objectStore(store).get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error);});},
+  async del(store,id){const d=await this.open();return new Promise((res,rej)=>{const tx=d.transaction(store,'readwrite');tx.objectStore(store).delete(id);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error);});},
+  async all(store){const d=await this.open();return new Promise((res,rej)=>{const tx=d.transaction(store,'readonly');const r=tx.objectStore(store).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error);});},
+  async clearAll(){const d=await this.open();for(const s of ['docs','audio','snapshots']){await new Promise(res=>{const tx=d.transaction(s,'readwrite');tx.objectStore(s).clear();tx.oncomplete=res;});}}
+};
+
+/* ---------- WEB AUDIO BEEPS + HAPTICS ---------- */
+let audioCtx = null;
+function playTone(type='ok'){
+  if(App.state.settings.toggles.haptics && navigator.vibrate){
+    navigator.vibrate(type==='err'?[70,40,70]:type==='scan'?35:25);
+  }
+  if(!App.state.settings.toggles.soundBeeps) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if(type==='scan'){o.type='sine';o.frequency.setValueAtTime(1180,now);g.gain.setValueAtTime(.16,now);g.gain.exponentialRampToValueAtTime(.001,now+.11);o.start(now);o.stop(now+.12);}
+    else if(type==='pay'){o.type='triangle';o.frequency.setValueAtTime(660,now);o.frequency.setValueAtTime(990,now+.08);g.gain.setValueAtTime(.18,now);g.gain.exponentialRampToValueAtTime(.001,now+.22);o.start(now);o.stop(now+.24);}
+    else if(type==='err'){o.type='sawtooth';o.frequency.setValueAtTime(220,now);o.frequency.linearRampToValueAtTime(150,now+.18);g.gain.setValueAtTime(.15,now);g.gain.exponentialRampToValueAtTime(.001,now+.22);o.start(now);o.stop(now+.24);}
+    else{o.type='sine';o.frequency.setValueAtTime(840,now);g.gain.setValueAtTime(.12,now);g.gain.exponentialRampToValueAtTime(.001,now+.09);o.start(now);o.stop(now+.1);}
+  }catch(e){}
+}
+
+/* ---------- REAL CODE 128B BARCODE SVG GENERATOR ---------- */
+const C128 = [
+"212222","222122","222221","121223","121322","131222","122213","122312","132212","221213",
+"221312","231212","112232","122132","122231","113222","123122","123221","223211","221132",
+"221231","213212","223112","312131","311222","321122","321221","312212","322112","322211",
+"212123","212321","232121","111323","131123","131321","112313","132113","132311","211313",
+"231113","231311","112133","112331","132131","113123","113321","133121","313121","211331",
+"231131","213113","213311","213131","311123","311321","331121","312113","312311","332111",
+"314111","221411","431111","111224","111422","121124","121421","141122","141221","112214",
+"112412","122114","122411","142112","142211","241211","221114","413111","241112","134111",
+"111242","121142","121241","114212","124112","124211","411212","421112","421211","212141",
+"214121","412121","111143","111341","131141","114113","114311","411113","411311","113141",
+"114131","311141","411131","211412","211214","211232","2331112"
+];
+function renderCode128SVG(text, height=44){
+  const clean = String(text||'RF001').replace(/[^\x20-\x7E]/g,'');
+  let codes = [104], sum = 104;
+  for(let i=0;i<clean.length;i++){const c=clean.charCodeAt(i)-32;codes.push(c);sum+=c*(i+1);}
+  codes.push(sum%103, 106);
+  let x=10, rects='';
+  for(const c of codes){
+    const pat=C128[c]||C128[0];
+    for(let i=0;i<pat.length;i++){
+      const w=+pat[i]*1.5;
+      if(i%2===0) rects+=`<rect x="${x}" y="2" width="${w}" height="${height}" fill="#000"/>`;
+      x+=w;
+    }
+  }
+  const tw = x+10;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tw} ${height+16}" width="100%" height="${height+16}" style="background:#fff;border-radius:6px;max-width:240px">${rects}<text x="${tw/2}" y="${height+13}" text-anchor="middle" font-family="monospace" font-size="11" fill="#000">${esc(clean)}</text></svg>`;
+}
+
+/* ---------- IMAGE COMPRESSOR (<650 KB) & MONO WAV CONVERTER (<650 KB) ---------- */
+async function compressImageFile(file, maxKB=620){
+  if(file.type==='application/pdf'){
+    if(file.size > maxKB*1024) throw new Error(`PDF exceeds ${maxKB} KB limit`);
+    return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({dataUrl:r.result,mime:'application/pdf',size:file.size});r.onerror=rej;r.readAsDataURL(file);});
+  }
+  const bmp = await createImageBitmap(file);
+  const maxDim = 1100;
+  let w=bmp.width, h=bmp.height;
+  if(w>maxDim || h>maxDim){const sc=maxDim/Math.max(w,h);w=Math.round(w*sc);h=Math.round(h*sc);}
+  const cvs=document.createElement('canvas');cvs.width=w;cvs.height=h;
+  cvs.getContext('2d').drawImage(bmp,0,0,w,h);
+  let q=0.82, dataUrl=cvs.toDataURL('image/jpeg',q);
+  while(dataUrl.length*0.75 > maxKB*1024 && q>0.25){q-=0.12;dataUrl=cvs.toDataURL('image/jpeg',q);}
+  return {dataUrl, mime:'image/jpeg', size:Math.round(dataUrl.length*0.75)};
+}
+
+async function blobToMonoWavUnder650KB(blob){
+  const ab = await blob.arrayBuffer();
+  const ctx = new (window.AudioContext||window.webkitAudioContext)();
+  const decoded = await ctx.decodeAudioData(ab);
+  let targetRate = 16000;
+  const maxSamples = Math.floor((640*1024 - 44)/2);
+  let dur = decoded.duration;
+  if(dur*targetRate > maxSamples) targetRate = Math.max(8000, Math.floor(maxSamples/dur));
+  const len = Math.min(maxSamples, Math.ceil(dur*targetRate));
+  const off = new OfflineAudioContext(1, len, targetRate);
+  const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start(0);
+  const rendered = await off.startRendering();
+  const ch = rendered.getChannelData(0);
+  const buf = new ArrayBuffer(44 + ch.length*2), view = new DataView(buf);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)view.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');view.setUint32(4,36+ch.length*2,true);ws(8,'WAVE');ws(12,'fmt ');
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+  view.setUint32(24,targetRate,true);view.setUint32(28,targetRate*2,true);
+  view.setUint16(32,2,true);view.setUint16(34,16,true);ws(36,'data');view.setUint32(40,ch.length*2,true);
+  let offB=44;
+  for(let i=0;i<ch.length;i++){let s=Math.max(-1,Math.min(1,ch[i]));view.setInt16(offB,s<0?s*0x8000:s*0x7FFF,true);offB+=2;}
+  const wavBlob = new Blob([buf],{type:'audio/wav'});
+  const dataUrl = await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(wavBlob);});
+  return {dataUrl, size:wavBlob.size, duration:Math.round(ch.length/targetRate)};
+}
+
+/* ---------- DATE & MONTH HELPERS ---------- */
+function prevMonth(m){let[y,mo]=m.split('-').map(Number);mo--;if(mo<1){mo=12;y--;}return `${y}-${String(mo).padStart(2,'0')}`;}
+function nextMonth(m){let[y,mo]=m.split('-').map(Number);mo++;if(mo>12){mo=1;y++;}return `${y}-${String(mo).padStart(2,'0')}`;}
+function monthRange(startM, endM){
+  const out=[]; let cur=startM, guard=0;
+  while(cur<=endM && guard++<120){out.push(cur);cur=nextMonth(cur);}
+  return out;
+}
+function fmtMonth(m){
+  const[y,mo]=m.split('-').map(Number);
+  return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][mo-1]+' '+y;
+}
+function stayDuration(dateStr){
+  if(!dateStr) return 'New';
+  const d=new Date(dateStr), now=new Date();
+  let mos=(now.getFullYear()-d.getFullYear())*12+(now.getMonth()-d.getMonth());
+  if(mos<0) return 'Upcoming';
+  const y=Math.floor(mos/12), m=mos%12;
+  return y?`${y}y ${m}m`:`${m}m`;
+}
+
+/* ---------- FIREBASE v10 MODULAR CLOUD ENGINE ---------- */
+const Cloud = {
+  fb:null, auth:null, db:null, user:null, ready:false, syncing:false,
+  getConfig(){try{return JSON.parse(localStorage.getItem(FB_CFG_KEY)||'null');}catch{return null;}},
+  async init(){
+    const cfg = this.getConfig();
+    if(!cfg || !cfg.apiKey || !cfg.projectId){this.ready=false;return false;}
+    try{
+      const [appMod,authMod,fsMod] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+      ]);
+      const fbApp = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
+      this.auth = authMod.getAuth(fbApp);
+      this.db = fsMod.getFirestore(fbApp);
+      this.fb = {authMod, fsMod};
+      this.ready = true;
+      authMod.onAuthStateChanged(this.auth, u=>{
+        this.user = u;
+        App.updateSyncUI();
+        if(u){
+          document.getElementById('authScreen').classList.remove('open');
+          App.syncNow(true);
+        } else if(!localStorage.getItem(AUTH_OFFLINE_KEY)){
+          document.getElementById('authScreen').classList.add('open');
+        }
+      });
+      return true;
+    }catch(e){
+      this.ready=false;
+      App.toast('Offline mode (Firebase unavailable)');
+      return false;
+    }
+  },
+  mapEmail(u){u=u.trim();return u.includes('@')?u:`${u.toLowerCase().replace(/[^a-z0-9._-]/g,'')}@rentflow.app`;},
+  async login(u,p){
+    if(!this.ready && !(await this.init())) throw new Error('Save valid Firebase Config first or use Offline Mode');
+    return this.fb.authMod.signInWithEmailAndPassword(this.auth, this.mapEmail(u), p);
+  },
+  async signup(u,p){
+    if(!this.ready && !(await this.init())) throw new Error('Save valid Firebase Config first or use Offline Mode');
+    return this.fb.authMod.createUserWithEmailAndPassword(this.auth, this.mapEmail(u), p);
+  },
+  async forgot(u){
+    if(!this.ready && !(await this.init())) throw new Error('Firebase Config required');
+    return this.fb.authMod.sendPasswordResetEmail(this.auth, this.mapEmail(u));
+  },
+  async changePass(newPass){
+    if(!this.user) throw new Error('Not logged into Cloud');
+    return this.fb.authMod.updatePassword(this.user, newPass);
+  },
+  async pullCloudState(){
+    if(!this.user || !this.db) return null;
+    const {doc,getDoc,collection,getDocs} = this.fb.fsMod;
+    const uidStr = this.user.uid;
+    const metaSnap = await getDoc(doc(this.db,'users',uidStr,'app','meta'));
+    if(!metaSnap.exists()) return null;
+    const meta = metaSnap.data();
+    const parts = [];
+    for(let i=0;i<(meta.chunks||0);i++){
+      const pSnap = await getDoc(doc(this.db,'users',uidStr,'state','p'+i));
+      if(pSnap.exists()) parts.push(pSnap.data().d||'');
+    }
+    const raw = parts.join('');
+    return raw ? JSON.parse(raw) : null;
+  },
+  async pushCloudState(st){
+    if(!this.user || !this.db) return false;
+    const {doc,setDoc} = this.fb.fsMod;
+    const uidStr = this.user.uid;
+    const str = JSON.stringify(st);
+    const CHUNK = 650000;
+    const chunks = Math.max(1, Math.ceil(str.length/CHUNK));
+    for(let i=0;i<chunks;i++){
+      await setDoc(doc(this.db,'users',uidStr,'state','p'+i), {d:str.slice(i*CHUNK,(i+1)*CHUNK), updatedAt:Date.now()});
+    }
+    await setDoc(doc(this.db,'users',uidStr,'app','meta'), {
+      chunks, updatedAt:st.updatedAt||Date.now(), rooms:st.rooms.length, payments:st.payments.length, ver:st.ver
+    });
+    // Sync KYC docs metadata/payloads under 650KB
+    const docs = await IDB.all('docs');
+    for(const d of docs){
+      if(!d.synced && d.size < 680000){
+        await setDoc(doc(this.db,'users',uidStr,'docs',d.id), d);
+        d.synced=true; await IDB.put('docs',d);
+      }
+    }
+    return true;
+  },
+  async pullMissingDocs(st){
+    if(!this.user || !this.db) return;
+    const {doc,getDoc} = this.fb.fsMod;
+    const ids = new Set();
+    st.rooms.forEach(r=>{if(r.photoId)ids.add(r.photoId);(r.kycIds||[]).forEach(k=>ids.add(k));});
+    st.archive.forEach(a=>{(a.kycIds||[]).forEach(k=>ids.add(k));});
+    for(const id of ids){
+      if(!(await IDB.get('docs',id))){
+        const snap = await getDoc(doc(this.db,'users',this.user.uid,'docs',id));
+        if(snap.exists()) await IDB.put('docs', snap.data());
+      }
+    }
+  }
+};
+
+/* ---------- SMART NON-DESTRUCTIVE MERGE ENGINE ---------- */
+function mergeById(localArr=[], cloudArr=[], deletedIds={}){
+  const map = new Map();
+  const ingest = (item)=>{
+    if(!item || !item.id) return;
+    const delAt = deletedIds[item.id] || 0;
+    const restAt = item.restoredAt || 0;
+    if(delAt && delAt > restAt && delAt >= (item.updatedAt||0)) return;
+    const prev = map.get(item.id);
+    if(!prev || (item.updatedAt||0) >= (prev.updatedAt||0)) map.set(item.id, item);
+  };
+  cloudArr.forEach(ingest);
+  localArr.forEach(ingest);
+  return [...map.values()];
+}
+function smartMergeStates(local, cloud){
+  const deletedIds = {...(cloud.deletedIds||{}), ...(local.deletedIds||{})};
+  Object.keys(deletedIds).forEach(k=>{
+    deletedIds[k] = Math.max(local.deletedIds?.[k]||0, cloud.deletedIds?.[k]||0);
+  });
+  const buildings = [...new Set([...(cloud.buildings||[]), ...(local.buildings||[])])];
+  const landlords = {...(cloud.landlords||{}), ...(local.landlords||{})};
+  const readings = {...(cloud.readings||{})};
+  Object.entries(local.readings||{}).forEach(([k,v])=>{
+    if(!readings[k] || (v.updatedAt||0)>=(readings[k].updatedAt||0)) readings[k]=v;
+  });
+  const boardBills = {...(cloud.boardBills||{})};
+  Object.entries(local.boardBills||{}).forEach(([k,v])=>{
+    if(!boardBills[k] || (v.updatedAt||0)>=(boardBills[k].updatedAt||0)) boardBills[k]=v;
+  });
+  return {
+    ...cloud, ...local,
+    updatedAt: Math.max(local.updatedAt||0, cloud.updatedAt||0, Date.now()),
+    settings: (local.updatedAt||0)>=(cloud.updatedAt||0) ? local.settings : cloud.settings,
+    buildings: buildings.length ? buildings : ['Main Building'],
+    landlords, readings, boardBills, deletedIds,
+    rooms: mergeById(local.rooms, cloud.rooms, deletedIds),
+    payments: mergeById(local.payments, cloud.payments, deletedIds),
+    expenses: mergeById(local.expenses, cloud.expenses, deletedIds),
+    payouts: mergeById(local.payouts, cloud.payouts, deletedIds),
+    archive: mergeById(local.archive, cloud.archive, deletedIds),
+    trash: mergeById(local.trash, cloud.trash, deletedIds)
+  };
+}
+
+/* ---------- CORE APPLICATION OBJECT ---------- */
+const App = {
+  state: makeDefaultState(),
+  tab: 'home',
+  month: curMonthStr(),
+  bldg: 'ALL',
+  search: '',
+  authMode: 'login',
+  lastPayTs: 0,
+  unmaskedIds: new Set(),
+  scannerStream: null,
+  scannerTimer: null,
+  mediaRec: null,
+  recChunks: [],
+  pendingCloud: null,
+
+  t(k){return (LANG[this.state.settings.lang]||LANG.hinglish)[k]||k;},
+
+  async init(){
+    this.mountStaticIcons();
+    this.loadLocal();
+    this.applyAppearance();
+    const savedCfg = Cloud.getConfig();
+    if(savedCfg) document.getElementById('fbConfigBox').value = JSON.stringify(savedCfg,null,2);
+    if(this.state.settings.pin) document.getElementById('pinScreen').classList.add('open');
+    await Cloud.init();
+    if(!Cloud.user && !localStorage.getItem(AUTH_OFFLINE_KEY) && savedCfg){
+      document.getElementById('authScreen').classList.add('open');
+    } else if(!savedCfg && !localStorage.getItem(AUTH_OFFLINE_KEY) && this.state.rooms.length===0){
+      document.getElementById('authScreen').classList.add('open');
+    }
+    this.render();
+    if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+  },
+
+  mountStaticIcons(){
+    const m={icoHome:'home',icoRooms:'rooms',icoScan:'scan',icoBijli:'bijli',icoHisab:'hisab',btnSync:'sync',btnPayTop:'pay',btnPplTop:'people',btnSetTop:'settings'};
+    Object.entries(m).forEach(([id,ic])=>{const el=document.getElementById(id);if(el)el.innerHTML=ICONS[ic];});
+  },
+
+  loadLocal(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        this.state = {...makeDefaultState(), ...parsed, settings:{...makeDefaultState().settings, ...(parsed.settings||{}), toggles:{...DEFAULT_TOGGLES, ...(parsed.settings?.toggles||{})}}};
+      }
+    }catch(e){this.state = makeDefaultState();}
+  },
+
+  async saveLocal(skipAutoSync=false){
+    this.state.updatedAt = Date.now();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+    if(this.state.settings.toggles.autoBackup) this.takeTimeMachineSnapshot();
+    if(!skipAutoSync && this.state.settings.toggles.cloudAutoSync && Cloud.user) this.syncNow(true);
+  },
+
+  async takeTimeMachineSnapshot(){
+    try{
+      const snaps = (await IDB.all('snapshots')).filter(s=>!s.conflict).sort((a,b)=>b.ts-a.ts);
+      if(snaps[0] && Date.now()-snaps[0].ts < 60000) return;
+      await IDB.put('snapshots',{id:'snap_'+Date.now(), ts:Date.now(), rooms:this.state.rooms.length, data:JSON.stringify(this.state)});
+      const fresh = (await IDB.all('snapshots')).filter(s=>!s.conflict).sort((a,b)=>b.ts-a.ts);
+      for(const old of fresh.slice(7)) await IDB.del('snapshots',old.id);
+    }catch(e){}
+  },
+
+  applyAppearance(){
+    const s = this.state.settings;
+    document.documentElement.setAttribute('data-theme', s.theme||'royal');
+    document.body.classList.toggle('big-text', !!s.toggles.bigText);
+    document.body.classList.toggle('simple-mode', !!s.toggles.simpleMode);
+    document.getElementById('hdrName').textContent = s.appName || 'RentFlow Pro';
+    document.getElementById('authAppName').textContent = s.appName || 'RentFlow Pro';
+    document.getElementById('hdrLogo').textContent = (s.appName||'RF').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    document.querySelectorAll('[data-i]').forEach(el=>el.textContent=this.t(el.dataset.i));
+  },
+
+  toast(msg){
+    const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
+    clearTimeout(this._tTimer);this._tTimer=setTimeout(()=>el.classList.remove('show'),2600);
+  },
+
+  /* ---------- AUTH & PIN ---------- */
+  setAuthMode(m){
+    this.authMode=m;
+    document.getElementById('authModeLogin').classList.toggle('active',m==='login');
+    document.getElementById('authModeSignup').classList.toggle('active',m==='signup');
+    document.getElementById('authSubmitBtn').textContent=m==='login'?'Login to Cloud':'Create Cloud Account';
+  },
+  togglePassVis(id){const el=document.getElementById(id);el.type=el.type==='password'?'text':'password';},
+  async doAuth(){
+    const u=document.getElementById('authUser').value.trim(), p=document.getElementById('authPass').value;
+    if(!u || p.length<6) return this.toast('Enter username/email & min 6-char password');
+    try{
+      if(this.authMode==='login') await Cloud.login(u,p);
+      else await Cloud.signup(u,p);
+      localStorage.removeItem(AUTH_OFFLINE_KEY);
+      playTone('pay'); this.toast('Signed in successfully');
+      document.getElementById('authScreen').classList.remove('open');
+    }catch(e){playTone('err');this.toast(e.message||'Auth failed');}
+  },
+  async doForgotPass(){
+    const u=document.getElementById('authUser').value.trim();
+    if(!u) return this.toast('Enter your email first');
+    try{await Cloud.forgot(u);this.toast('Reset email sent');}catch(e){this.toast(e.message);}
+  },
+  useOffline(){
+    localStorage.setItem(AUTH_OFFLINE_KEY,'1');
+    document.getElementById('authScreen').classList.remove('open');
+    this.updateSyncUI(); this.toast('Running in Offline Mode');
+  },
+  saveFbConfig(){
+    try{
+      const cfg=JSON.parse(document.getElementById('fbConfigBox').value.trim());
+      if(!cfg.apiKey||!cfg.projectId) throw new Error('Missing apiKey/projectId');
+      localStorage.setItem(FB_CFG_KEY,JSON.stringify(cfg));
+      Cloud.init().then(()=>this.toast('Firebase Config saved'));
+    }catch(e){this.toast('Invalid JSON config');}
+  },
+  clearFbConfig(){localStorage.removeItem(FB_CFG_KEY);document.getElementById('fbConfigBox').value='';this.toast('Config cleared');},
+  checkPin(){
+    const v=document.getElementById('pinInput').value;
+    if(v===this.state.settings.pin){document.getElementById('pinScreen').classList.remove('open');document.getElementById('pinInput').value='';playTone('ok');}
+    else{playTone('err');this.toast('Wrong PIN');document.getElementById('pinInput').value='';}
+  },
+
+  /* ---------- CLOUD SYNC + SAFETY GUARDS + CONFLICT MODAL ---------- */
+  updateSyncUI(){
+    const dot=document.getElementById('syncDot'), lbl=document.getElementById('syncLabel');
+    if(Cloud.syncing){dot.className='sync-dot off';lbl.textContent='Syncing...';}
+    else if(Cloud.user){dot.className='sync-dot';lbl.textContent=Cloud.user.email.split('@')[0]+' • Cloud';}
+    else{dot.className='sync-dot off';lbl.textContent='Offline Mode';}
+  },
+  async syncNow(silent=false){
+    if(!Cloud.user){if(!silent){document.getElementById('authScreen').classList.add('open');}return;}
+    Cloud.syncing=true; this.updateSyncUI();
+    try{
+      const cloud = await Cloud.pullCloudState();
+      if(!cloud){
+        await Cloud.pushCloudState(this.state);
+        if(!silent) this.toast('Initial cloud backup pushed');
+      } else {
+        // Anti-Zero Room Guard
+        const zeroBlocked = this.state.rooms.length===0 && cloud.rooms.length>0 && !(this.state.zeroResetAt > (cloud.updatedAt||0));
+        // Anti-Payment-Loss Guard
+        const localPayAmt = this.state.payments.reduce((a,p)=>a+(+p.amount||0),0);
+        const cloudPayAmt = cloud.payments.reduce((a,p)=>a+(+p.amount||0),0);
+        const payLossRisk = (localPayAmt < cloudPayAmt && this.state.payments.length < cloud.payments.length);
+        const diverged = (cloud.updatedAt||0) !== (this.state.updatedAt||0) && (cloud.rooms.length !== this.state.rooms.length || cloud.payments.length !== this.state.payments.length);
+
+        if(zeroBlocked || payLossRisk || (!silent && diverged)){
+          this.pendingCloud = cloud;
+          this.openConflictModal(cloud, zeroBlocked?'Anti-Zero Room Guard triggered':payLossRisk?'Anti-Payment-Loss Guard triggered':'Data differs between Local & Cloud');
+        } else {
+          const merged = smartMergeStates(this.state, cloud);
+          this.state = merged;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+          await Cloud.pushCloudState(this.state);
+          await Cloud.pullMissingDocs(this.state);
+          this.applyAppearance(); this.render();
+          if(!silent){playTone('ok');this.toast('Synced & Merged cleanly');}
+        }
+      }
+    }catch(e){
+      if(!silent){playTone('err');this.toast('Sync error: '+e.message);}
+    }finally{Cloud.syncing=false;this.updateSyncUI();}
+  },
+  openConflictModal(cloud, reason){
+    const locVas = this.state.payments.filter(p=>p.month===this.month).reduce((a,p)=>a+(+p.amount||0),0);
+    const cldVas = (cloud.payments||[]).filter(p=>p.month===this.month).reduce((a,p)=>a+(+p.amount||0),0);
+    this.openSheet('Cloud Sync Conflict Guard', `
+      <div class="alert-banner"><b>⚠ ${esc(reason)}</b></div>
+      <div class="grid2">
+        <div class="kpi"><div class="lbl">THIS PHONE (Local)</div><div class="val num">${this.state.rooms.length} Rooms</div><div class="muted">${this.state.payments.length} Pays • ${rs(locVas)}</div></div>
+        <div class="kpi pri"><div class="lbl">CLOUD (Firebase)</div><div class="val num">${(cloud.rooms||[]).length} Rooms</div><div class="muted">${(cloud.payments||[]).length} Pays • ${rs(cldVas)}</div></div>
+      </div>
+      <div class="muted mt6 mb6">A Conflict Backup of your local data will be saved automatically before applying your choice.</div>
+      <div class="row wrap gap6">
+        <button class="btn ok full" onclick="App.resolveConflict('merge')">1. Smart Non-Destructive Merge (Recommended)</button>
+        <button class="btn soft full" onclick="App.resolveConflict('cloud')">2. Use Cloud Data</button>
+        <button class="btn bad full" onclick="App.resolveConflict('local')">3. Force Push Local to Cloud</button>
+      </div>
+    `);
+  },
+  async resolveConflict(mode){
+    const cloud = this.pendingCloud; if(!cloud) return;
+    await IDB.put('snapshots',{id:'conflict_backup', conflict:true, ts:Date.now(), rooms:this.state.rooms.length, data:JSON.stringify(this.state)});
+    if(mode==='merge') this.state = smartMergeStates(this.state, cloud);
+    else if(mode==='cloud') this.state = {...makeDefaultState(), ...cloud};
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+    await Cloud.pushCloudState(this.state);
+    await Cloud.pullMissingDocs(this.state);
+    this.pendingCloud = null;
+    this.closeSheet(); this.applyAppearance(); this.render();
+    playTone('pay'); this.toast('Conflict resolved & Conflict Backup saved');
+  },
+  async safeLogout(){
+    if(Cloud.user){
+      this.toast('Syncing before logout...');
+      try{await Cloud.pushCloudState(this.state);}catch(e){}
+      await Cloud.fb.authMod.signOut(Cloud.auth);
+    }
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(AUTH_OFFLINE_KEY);
+    await IDB.clearAll();
+    this.state = makeDefaultState();
+    this.render();
+    document.getElementById('authScreen').classList.add('open');
+    this.toast('Synced & logged out safely');
+  },
+
+  /* ---------- EXACT ACCOUNTING ENGINE ---------- */
+  getFilteredRooms(){
+    return this.state.rooms.filter(r=>this.bldg==='ALL'||r.building===this.bldg)
+      .sort((a,b)=>String(a.roomNo).localeCompare(String(b.roomNo),undefined,{numeric:true}));
+  },
+  getReading(room, m){
+    const key = `${room.id}_${m}`;
+    const rec = this.state.readings[key];
+    if(rec) return rec;
+    let prev = Number(room.initMeter)||0;
+    if(this.state.settings.toggles.bijliAutoFetch){
+      // Find latest prior month reading
+      const pm = prevMonth(m);
+      const pRec = this.state.readings[`${room.id}_${pm}`];
+      if(pRec && pRec.curr!=null && pRec.curr!=='') prev = Number(pRec.curr);
+      else {
+        const priorKeys = Object.keys(this.state.readings).filter(k=>k.startsWith(room.id+'_') && k.slice(room.id.length+1)<m).sort();
+        if(priorKeys.length){const lr=this.state.readings[priorKeys[priorKeys.length-1]]; if(lr.curr!=null && lr.curr!=='') prev=Number(lr.curr);}
+      }
+    }
+    return {id:key, roomId:room.id, month:m, prev, curr:null, rate:Number(room.bijliRate||this.state.settings.defaultBijliRate||10), resetMode:false, extra:0, rentOverride:null};
+  },
+  calcSingleMonthCharges(room, m){
+    const rd = this.getReading(room, m);
+    const rent = rd.rentOverride!=null && rd.rentOverride!=='' ? Number(rd.rentOverride) : Number(room.rent||0);
+    let units = 0;
+    if(rd.curr!=null && rd.curr!==''){
+      const p=Number(rd.prev||0), c=Number(rd.curr||0);
+      units = rd.resetMode ? Math.max(0, c) : Math.max(0, c - p);
+    }
+    const rate = Number(rd.rate || room.bijliRate || this.state.settings.defaultBijliRate || 10);
+    const bijli = Math.round(units * rate);
+    const extra = Number(rd.extra||0);
+    const pays = this.state.payments.filter(p=>p.roomId===room.id && p.month===m);
+    const paid = pays.reduce((a,p)=>a+(+p.amount||0),0);
+    let lateFine = 0;
+    if(this.state.settings.toggles.lateFine && m<=curMonthStr()){
+      const now=new Date(), dueDay=Number(this.state.settings.dueDay||5);
+      const pastDue = (m < curMonthStr()) || (m===curMonthStr() && now.getDate()>dueDay);
+      if(pastDue && paid < (rent+bijli+extra)) lateFine = Number(this.state.settings.lateFineAmt||0);
+    }
+    return {rd, rent, units, rate, bijli, extra, lateFine, currTotal:rent+bijli+extra+lateFine, paid, pays};
+  },
+  // Auto carry-forward of previous unpaid rent & electricity dues, kept separate from base openingDue
+  calcPrevCarryDue(room, targetMonth){
+    const startM = room.startMonth || (room.moveInDate?room.moveInDate.slice(0,7):targetMonth);
+    let openingRem = Number(room.openingDue||0);
+    let prevMonthsUnpaid = 0;
+    if(targetMonth > startM){
+      const months = monthRange(startM, prevMonth(targetMonth));
+      for(const m of months){
+        const c = this.calcSingleMonthCharges(room, m);
+        let oldPaid = 0, currPaid = 0;
+        for(const p of c.pays){
+          if(p.allocMode==='manual'){oldPaid+=(+p.oldPart||0);currPaid+=(+p.currPart||0);}
+          else if(p.allocMode==='month_first'){
+            const toC=Math.min(+p.amount||0, Math.max(0, c.currTotal - currPaid));
+            currPaid+=toC; oldPaid+=((+p.amount||0)-toC);
+          } else { // old_first default
+            const pichla = openingRem + prevMonthsUnpaid;
+            const toO=Math.min(+p.amount||0, Math.max(0, pichla - oldPaid));
+            oldPaid+=toO; currPaid+=((+p.amount||0)-toO);
+          }
+        }
+        // Apply oldPaid against openingRem first, then prevMonthsUnpaid
+        const decOpen = Math.min(openingRem, oldPaid);
+        openingRem -= decOpen;
+        prevMonthsUnpaid = Math.max(0, prevMonthsUnpaid - (oldPaid - decOpen));
+        const currDiff = c.currTotal - currPaid;
+        if(currDiff > 0) prevMonthsUnpaid += currDiff;
+        else if(currDiff < 0){
+          let excess = -currDiff;
+          const d1 = Math.min(openingRem, excess); openingRem -= d1; excess -= d1;
+          prevMonthsUnpaid = Math.max(0, prevMonthsUnpaid - excess);
+        }
+      }
+    }
+    return {openingUnpaid:Math.round(openingRem), prevUnpaid:Math.round(prevMonthsUnpaid), totalPichla:Math.round(openingRem+prevMonthsUnpaid)};
+  },
+  getRoomBill(room, m=this.month){
+    const startM = room.startMonth || (room.moveInDate?room.moveInDate.slice(0,7):m);
+    if(m < startM) return {active:false,rent:0,units:0,rate:0,bijli:0,extra:0,lateFine:0,openingUnpaid:0,prevUnpaid:0,pichlaBaki:0,gross:0,paid:0,baki:0,advanceCredit:0,bijliPaid:0,bijliBaki:0,pays:[],rd:this.getReading(room,m)};
+    const c = this.calcSingleMonthCharges(room, m);
+    const carry = this.calcPrevCarryDue(room, m);
+    const gross = c.currTotal + carry.totalPichla;
+    const baki = Math.max(0, gross - c.paid);
+    const advanceCredit = Math.max(0, c.paid - gross);
+    // Bijli Paid/Baki split (after Pichla & Rent or proportional to current bill)
+    const currApplied = Math.max(0, c.paid - carry.totalPichla);
+    const bijliPaid = c.currTotal>0 ? Math.min(c.bijli, Math.round(currApplied * (c.bijli/c.currTotal))) : 0;
+    const bijliBaki = Math.max(0, c.bijli - bijliPaid);
+    return {
+      active:true, ...c, ...carry, pichlaBaki:carry.totalPichla, gross, baki, advanceCredit, bijliPaid, bijliBaki,
+      status: baki===0 && gross>0 ? 'paid' : (c.paid>0 && baki>0 ? 'partial' : (gross===0?'paid':'unpaid'))
+    };
+  },
+  calcTrustScore(room){
+    let score = 70;
+    const b = this.getRoomBill(room, this.month);
+    if(b.gross>0){
+      const ratio = Math.min(1, b.paid/b.gross);
+      score = Math.round(35 + ratio*45);
+    }
+    if((room.kycIds||[]).length>0) score += 10;
+    if(room.phone) score += 5;
+    if(b.pichlaBaki===0) score += 5; else score -= Math.min(25, Math.round(b.pichlaBaki/500));
+    return Math.max(0, Math.min(100, score));
+  },
+  maskPhone(ph, roomId){
+    if(!ph) return 'No phone';
+    if(!this.state.settings.toggles.maskPhone || this.unmaskedIds.has(roomId)) return ph;
+    const s=String(ph).replace(/\s+/g,'');
+    return s.length>=6 ? s.slice(0,2)+'••••'+s.slice(-4) : ph;
+  },
+  toggleMask(roomId){
+    if(this.unmaskedIds.has(roomId)) this.unmaskedIds.delete(roomId); else this.unmaskedIds.add(roomId);
+    this.render();
+  },
+
+  /* ---------- NAVIGATION & HEADER RENDER ---------- */
+  nav(tab){
+    this.tab = tab;
+    document.querySelectorAll('.bnav-item').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+    this.render();
+    window.scrollTo({top:0,behavior:'smooth'});
+  },
+  shiftMonth(delta){
+    this.month = delta>0 ? nextMonth(this.month) : prevMonth(this.month);
+    this.render();
+  },
+  setBuilding(b){this.bldg=b;this.render();},
+  addBuildingPrompt(){
+    this.openSheet('Add New Building',`
+      <div class="field"><label>Building Name</label><input id="nbName" class="input" placeholder="e.g. Block B / Annex"></div>
+      <div class="field"><label>Makan Malik (Landlord) Name</label><input id="nbMalik" class="input" placeholder="Landlord name"></div>
+      <div class="field"><label>Landlord Phone</label><input id="nbPhone" class="input" inputmode="tel" placeholder="10-digit mobile"></div>
+      <button class="btn full" onclick="App.saveBuilding()">Add Building</button>
+    `);
+  },
+  saveBuilding(){
+    const name=document.getElementById('nbName').value.trim();
+    if(!name) return this.toast('Enter building name');
+    if(!this.state.buildings.includes(name)) this.state.buildings.push(name);
+    this.state.landlords[name]={name:document.getElementById('nbMalik').value.trim()||'Makan Malik', phone:document.getElementById('nbPhone').value.trim()};
+    this.bldg=name; this.saveLocal(); this.closeSheet(); this.render(); playTone('ok');
+  },
+
+  renderHeader(){
+    document.getElementById('monthDisplay').textContent = fmtMonth(this.month);
+    document.getElementById('monthRoomCnt').textContent = this.getFilteredRooms().length+' Rooms';
+    const strip = document.getElementById('bldgStrip');
+    strip.innerHTML = `<button class="chip ${this.bldg==='ALL'?'active':''}" onclick="App.setBuilding('ALL')">${esc(this.t('allBldg'))}</button>` +
+      this.state.buildings.map(b=>`<button class="chip ${this.bldg===b?'active':''}" onclick="App.setBuilding('${esc(b)}')">${esc(b)}</button>`).join('') +
+      `<button class="chip add" onclick="App.addBuildingPrompt()">+ Building</button>`;
+  },
+
+  render(){
+    this.renderHeader();
+    this.updateSyncUI();
+    const mv = document.getElementById('mainView');
+    const views = {
+      home:()=>this.viewHome(), rooms:()=>this.viewRooms(), bijli:()=>this.viewBijli(),
+      hisab:()=>this.viewHisab(), payments:()=>this.viewPayments(), people:()=>this.viewPeople(),
+      archive:()=>this.viewArchive(), settings:()=>this.viewSettings(), reminders:()=>this.viewReminders()
+    };
+    mv.innerHTML = (views[this.tab]||views.home)();
+  },
+
+  /* ---------- OFFLINE SVG GRAPHS ---------- */
+  svgDonut(pct, label){
+    const p=Math.max(0,Math.min(100,Math.round(pct)));
+    const r=34, c=2*Math.PI*r, dash=(p/100)*c;
+    return `<svg viewBox="0 0 90 90" width="84" height="84">
+      <circle cx="45" cy="45" r="${r}" fill="none" stroke="var(--bg2)" stroke-width="9"/>
+      <circle cx="45" cy="45" r="${r}" fill="none" stroke="var(--ok)" stroke-width="9" stroke-dasharray="${dash} ${c}" stroke-linecap="round" transform="rotate(-90 45 45)"/>
+      <text x="45" y="47" text-anchor="middle" font-size="16" font-weight="800" fill="var(--text)">${p}%</text>
+      <text x="45" y="61" text-anchor="middle" font-size="8.5" fill="var(--muted)">${esc(label)}</text>
+    </svg>`;
+  },
+  svg6MonthBars(data){ // [{m,gross,paid}]
+    const maxV = Math.max(100, ...data.map(d=>Math.max(d.gross,d.paid)));
+    const w=300, h=110, bw=14;
+    let bars='';
+    data.forEach((d,i)=>{
+      const x=16+i*46;
+      const hg=Math.round((d.gross/maxV)*72), hp=Math.round((d.paid/maxV)*72);
+      bars+=`<rect x="${x}" y="${86-hg}" width="${bw}" height="${hg}" rx="3" fill="var(--primary-soft)"/>`;
+      bars+=`<rect x="${x+bw+2}" y="${86-hp}" width="${bw}" height="${hp}" rx="3" fill="var(--ok)"/>`;
+      bars+=`<text x="${x+bw}" y="102" text-anchor="middle" font-size="9" fill="var(--muted)">${d.m.slice(5)}</text>`;
+    });
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="110">${bars}</svg>`;
+  },
+
+  /* ---------- VIEW 1: HOME DASHBOARD ---------- */
+  viewHome(){
+    const rooms = this.getFilteredRooms();
+    let gross=0, paid=0, baki=0, pichla=0, paidCnt=0, partCnt=0, unpCnt=0, missingKyc=0, missingPh=0, peopleCnt=0;
+    rooms.forEach(r=>{
+      const b=this.getRoomBill(r,this.month);
+      gross+=b.gross; paid+=b.paid; baki+=b.baki; pichla+=b.pichlaBaki;
+      if(b.status==='paid') paidCnt++; else if(b.status==='partial') partCnt++; else unpCnt++;
+      if(!(r.kycIds||[]).length) missingKyc++;
+      if(!r.phone) missingPh++;
+      peopleCnt += 1 + (r.people||[]).length;
+    });
+    const pct = gross>0 ? (paid/gross)*100 : 100;
+    // 6-month chart data
+    const hist=[]; let cm=this.month;
+    for(let i=0;i<6;i++){
+      let g=0,p=0;
+      rooms.forEach(r=>{const b=this.getRoomBill(r,cm);g+=b.gross;p+=b.paid;});
+      hist.unshift({m:cm,gross:g,paid:p});
+      cm=prevMonth(cm);
+    }
+    const totalR = Math.max(1, rooms.length);
+    const alertHtml = (this.state.settings.toggles.kycAlerts && (missingKyc||missingPh)) ? `
+      <div class="alert-banner">
+        <div><b>⚠ Alerts:</b> ${missingKyc} missing KYC • ${missingPh} missing Phone</div>
+        <button class="btn xs warn" onclick="App.openAlertQueue()">View</button>
+      </div>` : '';
+
+    return `
+      ${alertHtml}
+      <div class="bento">
+        <div class="kpi pri"><div class="lbl">${this.t('gross')}</div><div class="val num">${rs(gross)}</div><div class="muted">Pichla: ${rs(pichla)}</div></div>
+        <div class="kpi ok"><div class="lbl">${this.t('vasuli')}</div><div class="val num">${rs(paid)}</div><div class="muted">${paidCnt}/${rooms.length} Paid</div></div>
+        <div class="kpi bad"><div class="lbl">${this.t('baki')}</div><div class="val num">${rs(baki)}</div><div class="muted">${partCnt} Part • ${unpCnt} Due</div></div>
+        <div class="kpi"><div class="lbl">Occupancy & People</div><div class="val num">${rooms.length} <span class="muted">(${peopleCnt} ppl)</span></div><div class="muted">${this.state.archive.length} Archived</div></div>
+      </div>
+
+      <div class="quick-grid">
+        <button class="qbtn" onclick="App.openRoomForm()">${ICONS.rooms}<span>${this.t('addRoom')}</span></button>
+        <button class="qbtn" onclick="App.printProBillPack()">${ICONS.pdf}<span>Bill Pack</span></button>
+        <button class="qbtn" onclick="App.nav('reminders')">${ICONS.bell}<span>Reminders</span></button>
+        <button class="qbtn" onclick="App.nav('archive')">${ICONS.arch}<span>Archive</span></button>
+      </div>
+
+      <div class="card pro-only">
+        <div class="card-title"><span>Payment Health & Collection</span><span class="badge ok">${Math.round(pct)}%</span></div>
+        <div class="row">
+          <div>${this.svgDonut(pct,'Collected')}</div>
+          <div style="flex:1">
+            <div style="height:12px;border-radius:99px;overflow:hidden;display:flex;background:var(--bg2);margin-bottom:8px">
+              <div style="width:${(paidCnt/totalR)*100}%;background:var(--ok)"></div>
+              <div style="width:${(partCnt/totalR)*100}%;background:var(--warn)"></div>
+              <div style="width:${(unpCnt/totalR)*100}%;background:var(--bad)"></div>
+            </div>
+            <div class="row muted"><span>🟢 Paid: ${paidCnt}</span><span>🟡 Part: ${partCnt}</span><span>🔴 Due: ${unpCnt}</span></div>
+            <div class="row mt6 gap6">
+              <button class="btn xs soft" onclick="App.openBookGrid()">Book Entry Grid</button>
+              <button class="btn xs sec" onclick="App.openVoiceStudio()">🎙 Voice Studio</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pro-only">
+        <div class="card-title"><span>6-Month Bill vs Collected</span><span class="muted">Light: Bill • Green: Paid</span></div>
+        ${this.svg6MonthBars(hist)}
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Quick Tools</span><span class="badge mut">${this.bldg==='ALL'?'All':esc(this.bldg)}</span></div>
+        <div class="row wrap gap6">
+          <button class="btn sm soft" onclick="App.openBulkMeter()">⚡ Bulk Meter</button>
+          <button class="btn sm sec" onclick="App.printBarcodeSheet()">🏷 Barcode Stickers</button>
+          <button class="btn sm sec" onclick="App.nav('payments')">💳 Payments</button>
+          <button class="btn sm sec" onclick="App.nav('people')">👥 People (${peopleCnt})</button>
+        </div>
+      </div>
+    `;
+  },
+
+  /* ---------- VIEW 2: ROOMS ---------- */
+  viewRooms(){
+    const q = this.search.toLowerCase();
+    const rooms = this.getFilteredRooms().filter(r=>!q || String(r.roomNo).toLowerCase().includes(q) || (r.tenantName||'').toLowerCase().includes(q) || (r.phone||'').includes(q) || (r.barcode||'').toLowerCase().includes(q));
+    return `
+      <div class="row gap6 mb6">
+        <input class="input" placeholder="Search room, tenant, phone, barcode..." value="${esc(this.search)}" oninput="App.search=this.value;App.render()" />
+        <button class="btn" onclick="App.openRoomForm()">+ Room</button>
+      </div>
+      ${rooms.length===0 ? `<div class="card" style="text-align:center;padding:28px"><div class="muted mb6">No rooms found in this filter.</div><button class="btn" onclick="App.openRoomForm()">Add First Room</button></div>` :
+        rooms.map(r=>{
+          const b=this.getRoomBill(r,this.month);
+          const score=this.calcTrustScore(r);
+          const stCls=b.status==='paid'?'ok':b.status==='partial'?'warn':'bad';
+          const stTxt=b.status==='paid'?this.t('paid'):b.status==='partial'?this.t('partial'):this.t('unpaid');
+          const masked=this.maskPhone(r.phone,r.id);
+          return `<div class="room-card">
+            <div class="room-top">
+              <div onclick="App.openTenantProfile('${r.id}')" style="cursor:pointer">
+                <div class="room-num">Room ${esc(r.roomNo)} <span class="badge ${stCls}">${stTxt}</span> ${this.state.settings.toggles.trustScore?`<span class="badge mut pro-only">★ ${score}</span>`:''}</div>
+                <div class="room-meta"><b>${esc(r.tenantName||'Vacant')}</b> • ${esc(r.building)} • ${esc(masked)}</div>
+              </div>
+              <div class="row gap6">
+                ${r.phone?`<button class="btn xs sec" onclick="App.toggleMask('${r.id}')" title="Show/Hide Phone">👁</button>
+                <a class="btn xs sec" href="tel:${esc(r.phone)}" title="Call">📞</a>
+                <button class="btn xs ok" onclick="App.sendWhatsApp('${r.id}')" title="WhatsApp">WA</button>`:''}
+              </div>
+            </div>
+            <div class="room-stats num">
+              <div><span>Rent+Extra</span><b>${rs(b.rent+b.extra+b.lateFine)}</b></div>
+              <div><span>Bijli (${b.units}u)</span><b>${rs(b.bijli)}</b></div>
+              <div><span>Pichla</span><b>${rs(b.pichlaBaki)}</b></div>
+              <div><span>Baki</span><b style="color:${b.baki>0?'var(--bad)':'var(--ok)'}">${rs(b.baki)}</b></div>
+            </div>
+            <div class="room-actions">
+              <button class="btn xs ok" onclick="App.openPayModal('${r.id}')">₹ ${this.t('collect')}</button>
+              <button class="btn xs soft" onclick="App.openReceipt('${r.id}')">🧾 ${this.t('receipt')}</button>
+              <button class="btn xs sec" onclick="App.openTenantProfile('${r.id}')">👤 Profile</button>
+              <button class="btn xs sec pro-only" onclick="App.openTenantGraphs('${r.id}')">📊 Graph</button>
+              <button class="btn xs sec" onclick="App.openRoomForm('${r.id}')">✏</button>
+            </div>
+          </div>`;
+        }).join('')
+      }
+    `;
+  },
+
+  /* ---------- ROOM ADD/EDIT + BARCODE GENERATOR + INLINE SCANNER ---------- */
+  nextRoomNo(bldg){
+    const nums = this.state.rooms.filter(r=>r.building===bldg).map(r=>parseInt(String(r.roomNo).replace(/\D/g,''),10)).filter(n=>!isNaN(n));
+    return nums.length ? String(Math.max(...nums)+1) : '101';
+  },
+  genUniqueBarcode(bldg, roomNo){
+    const existing = new Set(this.state.rooms.map(r=>r.barcode));
+    const pref = (bldg||'B').replace(/[^A-Za-z0-9]/g,'').slice(0,3).toUpperCase();
+    let code = `RF-${pref}-${roomNo}`;
+    while(existing.has(code)) code = `RF-${pref}-${roomNo}-${Math.floor(10+Math.random()*89)}`;
+    return code;
+  },
+  openRoomForm(roomId=null, prefillBarcode=''){
+    const r = roomId ? this.state.rooms.find(x=>x.id===roomId) : null;
+    const defBldg = r ? r.building : (this.bldg==='ALL'?this.state.buildings[0]:this.bldg);
+    const defRoomNo = r ? r.roomNo : this.nextRoomNo(defBldg);
+    const defBc = r ? r.barcode : (prefillBarcode || this.genUniqueBarcode(defBldg, defRoomNo));
+    this.openSheet(r?`Edit Room ${r.roomNo}`:'Add New Room', `
+      <div class="grid2">
+        <div class="field"><label>Building</label>
+          <select id="rfBldg">${this.state.buildings.map(b=>`<option ${b===defBldg?'selected':''}>${esc(b)}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Room No.</label><input id="rfNo" class="input" value="${esc(defRoomNo)}" /></div>
+      </div>
+      <div class="field">
+        <label>Unique Barcode (Code 128B)</label>
+        <div class="row gap6">
+          <input id="rfBc" class="input" value="${esc(defBc)}" />
+          <button class="btn sm soft" type="button" onclick="App.openInlineScanner('rfBc')">📷 Scan</button>
+          <button class="btn sm sec" type="button" onclick="document.getElementById('rfBc').value=App.genUniqueBarcode(document.getElementById('rfBldg').value,document.getElementById('rfNo').value)">↻</button>
+        </div>
+        <div id="inlineScanBox" style="display:none;margin-top:6px"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Tenant Name</label><input id="rfTenant" class="input" value="${esc(r?.tenantName||'')}" placeholder="Full name" /></div>
+        <div class="field"><label>Phone</label><input id="rfPhone" class="input" inputmode="tel" value="${esc(r?.phone||'')}" placeholder="10-digit mobile" /></div>
+      </div>
+      <div class="grid3">
+        <div class="field"><label>Monthly Rent ₹</label><input id="rfRent" type="number" class="input" value="${r?.rent??3000}" /></div>
+        <div class="field"><label>Bijli ₹/Unit</label><input id="rfRate" type="number" class="input" value="${r?.bijliRate??this.state.settings.defaultBijliRate}" /></div>
+        <div class="field"><label>Init Meter</label><input id="rfMeter" type="number" class="input" value="${r?.initMeter??0}" /></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Move-In Date</label><input id="rfDate" type="date" class="input" value="${r?.moveInDate||new Date().toISOString().slice(0,10)}" /></div>
+        <div class="field"><label>Base Opening Due ₹</label><input id="rfOpenDue" type="number" class="input" value="${r?.openingDue??0}" /></div>
+      </div>
+      <div class="field"><label>Advance / Deposit Rule</label>
+        <select id="rfDepRule">
+          <option value="security" ${r?.depositRule==='security'?'selected':''}>1. Security Deposit (Refundable)</option>
+          <option value="advance_rent" ${r?.depositRule==='advance_rent'?'selected':''}>2. 1st Month Advance Rent</option>
+          <option value="both" ${r?.depositRule==='both'?'selected':''}>3. Security + 1st Month Advance Rent</option>
+        </select>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Security Deposit ₹</label><input id="rfSec" type="number" class="input" value="${r?.securityDeposit??0}" /></div>
+        <div class="field"><label>Advance Rent ₹</label><input id="rfAdv" type="number" class="input" value="${r?.advanceRent??0}" /></div>
+      </div>
+      <div class="row gap6 mt10">
+        <button class="btn ok full" onclick="App.saveRoom('${r?.id||''}')">Save Room</button>
+        ${r?`<button class="btn bad" onclick="App.softDeleteRoom('${r.id}')">Trash</button>`:''}
+      </div>
+    `);
+  },
+  saveRoom(roomId){
+    const bldg=document.getElementById('rfBldg').value;
+    const roomNo=document.getElementById('rfNo').value.trim();
+    const barcode=document.getElementById('rfBc').value.trim() || this.genUniqueBarcode(bldg,roomNo);
+    if(!roomNo) return this.toast('Room No. required');
+    if(this.state.rooms.some(x=>x.barcode===barcode && x.id!==roomId)) return this.toast('Barcode already assigned to another room');
+    const moveInDate=document.getElementById('rfDate').value || new Date().toISOString().slice(0,10);
+    const data = {
+      building:bldg, roomNo, barcode,
+      tenantName:document.getElementById('rfTenant').value.trim(),
+      phone:document.getElementById('rfPhone').value.trim(),
+      rent:Number(document.getElementById('rfRent').value)||0,
+      bijliRate:Number(document.getElementById('rfRate').value)||10,
+      initMeter:Number(document.getElementById('rfMeter').value)||0,
+      moveInDate, startMonth:moveInDate.slice(0,7),
+      openingDue:Number(document.getElementById('rfOpenDue').value)||0,
+      depositRule:document.getElementById('rfDepRule').value,
+      securityDeposit:Number(document.getElementById('rfSec').value)||0,
+      advanceRent:Number(document.getElementById('rfAdv').value)||0,
+      updatedAt:Date.now()
+    };
+    if(roomId){
+      const idx=this.state.rooms.findIndex(x=>x.id===roomId);
+      if(idx>=0) this.state.rooms[idx]={...this.state.rooms[idx], ...data};
+    } else {
+      this.state.rooms.push({id:uid('rm'), advanceUsed:0, people:[], kycIds:[], photoId:'', ...data});
+    }
+    this.stopScanner(); this.saveLocal(); this.closeSheet(); this.render(); playTone('ok'); this.toast('Room saved');
+  },
+  softDeleteRoom(roomId){
+    const idx=this.state.rooms.findIndex(x=>x.id===roomId);
+    if(idx<0) return;
+    const [rm] = this.state.rooms.splice(idx,1);
+    rm.deletedAt = Date.now();
+    this.state.trash.unshift(rm);
+    this.state.deletedIds[rm.id] = Date.now();
+    this.saveLocal(); this.closeSheet(); this.render(); this.toast('Moved to Trash');
+  },
+
+  /* ---------- TENANT PROFILE, KYC VAULT, ADVANCE-TO-RENT & MOVE-OUT ---------- */
+  async openTenantProfile(roomId){
+    const r = this.state.rooms.find(x=>x.id===roomId); if(!r) return;
+    const b = this.getRoomBill(r, this.month);
+    const photo = r.photoId ? await IDB.get('docs', r.photoId) : null;
+    const kycs = [];
+    for(const kid of (r.kycIds||[])){const d=await IDB.get('docs',kid); if(d) kycs.push(d);}
+    const availDep = Math.max(0, (Number(r.securityDeposit||0)+Number(r.advanceRent||0)) - Number(r.advanceUsed||0));
+    const histPays = this.state.payments.filter(p=>p.roomId===r.id).sort((a,b)=>b.date.localeCompare(a.date));
+    this.openSheet(`Room ${r.roomNo} • Profile`, `
+      <div class="row mb6">
+        <div class="row gap8">
+          ${photo?`<img src="${photo.dataUrl}" class="avatar">`:`<div class="avatar">${esc((r.tenantName||'T')[0].toUpperCase())}</div>`}
+          <div>
+            <div style="font-weight:800;font-size:15px">${esc(r.tenantName||'Vacant')}</div>
+            <div class="muted">${esc(r.building)} • Stay: ${stayDuration(r.moveInDate)} (from ${esc(r.moveInDate||'-')})</div>
+            <div class="muted">${esc(this.maskPhone(r.phone,r.id))} ${r.phone?`<button class="btn xs sec" onclick="App.toggleMask('${r.id}');App.openTenantProfile('${r.id}')">👁</button>`:''}</div>
+          </div>
+        </div>
+        <label class="btn xs soft" style="cursor:pointer">📷 Photo<input type="file" accept="image/*" hidden onchange="App.uploadTenantPhoto('${r.id}',this.files[0])"></label>
+      </div>
+      <div class="row wrap gap6 mb6">
+        ${r.phone?`<a class="btn xs sec" href="tel:${esc(r.phone)}">📞 Call</a>
+        <button class="btn xs ok" onclick="App.sendWhatsApp('${r.id}')">💬 WhatsApp</button>
+        <button class="btn xs sec" onclick="navigator.clipboard?.writeText('${esc(r.phone)}');App.toast('Phone copied')">📋 Copy</button>`:''}
+        <button class="btn xs soft" onclick="App.openTenantGraphs('${r.id}')">📊 Graphs</button>
+        <button class="btn xs warn" onclick="App.openMoveOut('${r.id}')">🚪 Move-Out</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Advance & Deposit Vault</span><span class="badge pri">Rule: ${esc(r.depositRule||'security')}</span></div>
+        <div class="grid3 num" style="text-align:center">
+          <div><div class="muted">Security</div><b>${rs(r.securityDeposit)}</b></div>
+          <div><div class="muted">Adv Rent</div><b>${rs(r.advanceRent)}</b></div>
+          <div><div class="muted">Available</div><b style="color:var(--ok)">${rs(availDep)}</b></div>
+        </div>
+        ${availDep>0?`<button class="btn xs soft full mt6" onclick="App.adjustAdvanceToRent('${r.id}')">Adjust Deposit/Advance to ${fmtMonth(this.month)} Rent</button>`:''}
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Code 128B Barcode</span><span class="muted">${esc(r.barcode)}</span></div>
+        <div style="text-align:center">${renderCode128SVG(r.barcode)}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>KYC Vault (${kycs.length}) • Auto &lt;650 KB</span>
+          <div class="row gap6">
+            <label class="btn xs soft" style="cursor:pointer">📷 Cam<input type="file" accept="image/*" capture="environment" hidden onchange="App.uploadKyc('${r.id}',this.files[0])"></label>
+            <label class="btn xs sec" style="cursor:pointer">📁 File/PDF<input type="file" accept="image/*,application/pdf" hidden onchange="App.uploadKyc('${r.id}',this.files[0])"></label>
+          </div>
+        </div>
+        ${kycs.length===0?'<div class="muted">No KYC documents uploaded yet.</div>':kycs.map(k=>`
+          <div class="row mb6" style="background:var(--bg);padding:6px 8px;border-radius:9px">
+            <div style="min-width:0"><b style="font-size:12px">${esc(k.name)}</b><div class="muted">${Math.round((k.size||0)/1024)} KB</div></div>
+            <div class="row gap6">
+              <button class="btn xs soft" onclick="App.viewDoc('${k.id}')">View</button>
+              <button class="btn xs bad" onclick="App.deleteKyc('${r.id}','${k.id}')">✕</button>
+            </div>
+          </div>`).join('')}
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Roommates / Family (${(r.people||[]).length})</span><button class="btn xs soft" onclick="App.openAddPerson('${r.id}')">+ Person</button></div>
+        ${(r.people||[]).map(p=>`<div class="row mb6"><span><b>${esc(p.name)}</b> (${esc(p.relation||'Member')}) • ${esc(p.phone||'-')}</span><button class="btn xs bad" onclick="App.delPerson('${r.id}','${p.id}')">✕</button></div>`).join('')||'<div class="muted">No additional members added.</div>'}
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Payment History (${histPays.length})</span><span class="badge ok">${rs(histPays.reduce((a,p)=>a+(+p.amount||0),0))}</span></div>
+        ${histPays.slice(0,12).map(p=>`<div class="row mb6 num" style="font-size:12px"><span>${esc(p.date)} • ${fmtMonth(p.month)} <span class="badge mut">${esc(p.mode)}</span></span><b>${rs(p.amount)}</b></div>`).join('')||'<div class="muted">No payments yet.</div>'}
+      </div>
+    `);
+  },
+  async uploadTenantPhoto(roomId, file){
+    if(!file) return;
+    try{
+      const comp = await compressImageFile(file, 300);
+      const id = uid('pho');
+      await IDB.put('docs',{id, name:'Tenant Photo', ...comp, synced:false, ts:Date.now()});
+      const r=this.state.rooms.find(x=>x.id===roomId); r.photoId=id; r.updatedAt=Date.now();
+      this.saveLocal(); this.openTenantProfile(roomId); this.toast('Photo saved');
+    }catch(e){this.toast(e.message);}
+  },
+  async uploadKyc(roomId, file){
+    if(!file) return;
+    try{
+      const comp = await compressImageFile(file, 620);
+      const id = uid('kyc');
+      await IDB.put('docs',{id, name:file.name||'KYC Doc', ...comp, synced:false, ts:Date.now()});
+      const r=this.state.rooms.find(x=>x.id===roomId);
+      r.kycIds = r.kycIds||[]; r.kycIds.push(id); r.updatedAt=Date.now();
+      this.saveLocal(); this.openTenantProfile(roomId); playTone('ok'); this.toast(`KYC saved (${Math.round(comp.size/1024)} KB)`);
+    }catch(e){playTone('err');this.toast(e.message);}
+  },
+  async deleteKyc(roomId, kycId){
+    const r=this.state.rooms.find(x=>x.id===roomId);
+    if(r){r.kycIds=(r.kycIds||[]).filter(k=>k!==kycId);r.updatedAt=Date.now();}
+    await IDB.del('docs',kycId); this.saveLocal(); this.openTenantProfile(roomId);
+  },
+  async viewDoc(docId){
+    const d = await IDB.get('docs', docId); if(!d) return this.toast('Document not found');
+    this.openSheet(d.name||'Document', d.mime==='application/pdf'
+      ? `<iframe src="${d.dataUrl}" style="width:100%;height:65vh;border:none;border-radius:10px"></iframe><a class="btn full mt6" download="${esc(d.name)}" href="${d.dataUrl}">Download PDF</a>`
+      : `<img src="${d.dataUrl}" style="width:100%;border-radius:12px"><a class="btn full mt6" download="${esc(d.name)}.jpg" href="${d.dataUrl}">Download Image</a>`
+    );
+  },
+  adjustAdvanceToRent(roomId){
+    const r=this.state.rooms.find(x=>x.id===roomId); if(!r) return;
+    const avail = Math.max(0, (+r.securityDeposit||0)+(+r.advanceRent||0)-(+r.advanceUsed||0));
+    const b = this.getRoomBill(r, this.month);
+    const amt = Math.min(avail, b.baki || b.rent);
+    if(amt<=0) return this.toast('No balance or advance available');
+    r.advanceUsed = (+r.advanceUsed||0) + amt; r.updatedAt=Date.now();
+    this.state.payments.push({id:uid('pay'), roomId:r.id, building:r.building, month:this.month, date:new Date().toISOString().slice(0,10), amount:amt, mode:'Deposit Adj', allocMode:'old_first', oldPart:0, currPart:amt, note:'Adjusted from Advance/Deposit', updatedAt:Date.now()});
+    this.saveLocal(); playTone('pay'); this.toast(`Adjusted ${rs(amt)} via Deposit Adj`); this.openTenantProfile(roomId); this.render();
+  },
+
+  /* ---------- PAYMENT COLLECTION ENGINE ---------- */
+  openPayModal(roomId){
+    const r=this.state.rooms.find(x=>x.id===roomId); if(!r) return;
+    const b=this.getRoomBill(r,this.month);
+    this.openSheet(`Collect • Room ${r.roomNo} (${r.tenantName||'Tenant'})`, `
+      <div class="bento-3 num" style="text-align:center">
+        <div class="kpi"><div class="lbl">Gross</div><div class="val" style="font-size:15px">${rs(b.gross)}</div></div>
+        <div class="kpi ok"><div class="lbl">Paid</div><div class="val" style="font-size:15px">${rs(b.paid)}</div></div>
+        <div class="kpi bad"><div class="lbl">Baki</div><div class="val" style="font-size:15px">${rs(b.baki)}</div></div>
+      </div>
+      <div class="muted mb6">Breakup: Rent ${rs(b.rent)} + Bijli ${rs(b.bijli)} + Extra/Fine ${rs(b.extra+b.lateFine)} + Pichla ${rs(b.pichlaBaki)} (Opening: ${rs(b.openingUnpaid)}, Prior: ${rs(b.prevUnpaid)})</div>
+      <div class="grid2">
+        <div class="field"><label>Amount ₹</label><input id="pmAmt" type="number" class="input" value="${b.baki||''}" placeholder="Enter ₹" /></div>
+        <div class="field"><label>Mode</label>
+          <select id="pmMode"><option>UPI</option><option>Cash</option><option>Bank</option><option>Deposit Adj</option></select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Date</label><input id="pmDate" type="date" class="input" value="${new Date().toISOString().slice(0,10)}" /></div>
+        <div class="field"><label>Pichla Baki Allocation</label>
+          <select id="pmAlloc" onchange="document.getElementById('pmManBox').style.display=this.value==='manual'?'grid':'none'">
+            <option value="old_first">Old First (Pichla pehle)</option>
+            <option value="month_first">Month First (Current pehle)</option>
+            <option value="manual">Manual Split</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2" id="pmManBox" style="display:none">
+        <div class="field"><label>To Pichla ₹</label><input id="pmOld" type="number" class="input" value="${b.pichlaBaki}" /></div>
+        <div class="field"><label>To Current ₹</label><input id="pmCurr" type="number" class="input" value="${Math.max(0,b.baki-b.pichlaBaki)}" /></div>
+      </div>
+      <div class="field"><label>Note / UTR</label><input id="pmNote" class="input" placeholder="Optional reference" /></div>
+      <button class="btn ok full" onclick="App.submitPayment('${r.id}')">Save Payment</button>
+      <div class="row gap6 mt10">
+        <button class="btn xs soft full" onclick="App.exactPaidFix('${r.id}')">Exact Paid Fix (${rs(b.gross)})</button>
+        <button class="btn xs bad full" onclick="App.resetRoomPaid('${r.id}')">Reset Month to ₹0</button>
+      </div>
+      ${b.pays.length?`<div class="divider"></div><div class="muted mb6"><b>This Month Entries:</b></div>`+b.pays.map(p=>`
+        <div class="row mb6" style="background:var(--bg);padding:6px 8px;border-radius:9px">
+          <span class="num"><b>${rs(p.amount)}</b> • ${esc(p.mode)} • ${esc(p.date)}</span>
+          <button class="btn xs bad" onclick="App.deletePayment('${p.id}','${r.id}')">Del</button>
+        </div>`).join(''):''}
+    `);
+  },
+  submitPayment(roomId, bypassGuard=false){
+    // 600ms Double-Tap Lock
+    if(Date.now() - this.lastPayTs < 600) return;
+    this.lastPayTs = Date.now();
+    const r = this.state.rooms.find(x=>x.id===roomId); if(!r) return;
+    const b = this.getRoomBill(r, this.month);
+    const amt = Number(document.getElementById('pmAmt').value)||0;
+    if(amt<=0) return this.toast('Enter valid amount');
+    // Overpayment Typo Guard
+    if(!bypassGuard && this.state.settings.toggles.overpayGuard && (amt > Math.max(b.baki, b.gross)*1.25 || amt > Math.max(1000, b.rent*3))){
+      if(!confirm(`⚠ Overpayment Typo Guard:\nYou entered ${rs(amt)}, while due is ${rs(b.baki)}. Continue?`)) return;
+    }
+    const mode = document.getElementById('pmMode').value;
+    const allocMode = document.getElementById('pmAlloc').value;
+    let oldPart = 0, currPart = amt;
+    if(allocMode==='manual'){oldPart=Number(document.getElementById('pmOld').value)||0; currPart=Number(document.getElementById('pmCurr').value)||0;}
+    if(mode==='Deposit Adj'){r.advanceUsed=(+r.advanceUsed||0)+amt; r.updatedAt=Date.now();}
+    this.state.payments.push({
+      id:uid('pay'), roomId:r.id, building:r.building, month:this.month,
+      date:document.getElementById('pmDate').value||new Date().toISOString().slice(0,10),
+      amount:amt, mode, allocMode, oldPart, currPart,
+      note:document.getElementById('pmNote').value.trim(), updatedAt:Date.now()
+    });
+    this.saveLocal(); this.closeSheet(); this.render(); playTone('pay'); this.toast(`Collected ${rs(amt)} (${mode})`);
+  },
+  exactPaidFix(roomId){
+    const r=this.state.rooms.find(x=>x.id===roomId); if(!r) return;
+    const b=this.getRoomBill(r,this.month);
+    if(b.baki<=0) return this.toast('Already fully paid');
+    this.state.payments.push({id:uid('pay'), roomId:r.id, building:r.building, month:this.month, date:new Date().toISOString().slice(0,10), amount:b.baki, mode:'Cash', allocMode:'old_first', oldPart:0, currPart:b.baki, note:'Exact Paid Fix', updatedAt:Date.now()});
+    this.saveLocal(); this.closeSheet(); this.render(); playTone('pay'); this.toast('Balanced to exact paid');
+  },
+  resetRoomPaid(roomId){
+    if(!confirm('Reset all payments for this room in '+fmtMonth(this.month)+' to ₹0?')) return;
+    this.state.payments.filter(p=>p.roomId===roomId && p.month===this.month).forEach(p=>this.state.deletedIds[p.id]=Date.now());
+    this.state.payments = this.state.payments.filter(p=>!(p.roomId===roomId && p.month===this.month));
+    this.saveLocal(); this.closeSheet(); this.render(); this.toast('Reset to ₹0');
+  },
+  deletePayment(payId, reopenRoomId=null){
+    this.state.payments = this.state.payments.filter(p=>p.id!==payId);
+    this.state.deletedIds[payId] = Date.now();
+    this.saveLocal(); this.render();
+    if(reopenRoomId) this.openPayModal(reopenRoomId);
+    this.toast('Payment deleted');
+  },
+
+  /* ---------- VIEW 3: BIJLI (ELECTRICITY) MODULE ---------- */
+  viewBijli(){
+    const rooms = this.getFilteredRooms();
+    let subUnits=0, subAmt=0, bPaid=0, bBaki=0;
+    const rows = rooms.map(r=>{
+      const b=this.getRoomBill(r,this.month);
+      subUnits+=b.units; subAmt+=b.bijli; bPaid+=b.bijliPaid; bBaki+=b.bijliBaki;
+      return {r,b};
+    });
+    const bbKey = `${this.bldg}_${this.month}`;
+    const bb = this.state.boardBills[bbKey] || {mainPrev:0,mainCurr:0,boardAmt:0};
+    const mainUnits = Math.max(0, (+bb.mainCurr||0)-(+bb.mainPrev||0));
+    const commonLoss = mainUnits - subUnits;
+    const surplus = subAmt - (+bb.boardAmt||0);
+    return `
+      <div class="bento">
+        <div class="kpi pri"><div class="lbl">Sub-Meter Units</div><div class="val num">${subUnits} u</div><div class="muted">Bill: ${rs(subAmt)}</div></div>
+        <div class="kpi ok"><div class="lbl">Bijli Paid / Baki</div><div class="val num">${rs(bPaid)}</div><div class="muted" style="color:var(--bad)">Baki: ${rs(bBaki)}</div></div>
+      </div>
+      <div class="row gap6 mb6">
+        <button class="btn full" onclick="App.openBulkMeter()">⚡ Bulk Meter Entry</button>
+        <button class="btn sec" onclick="App.exportBijliCSV()">CSV</button>
+      </div>
+      <div class="card pro-only">
+        <div class="card-title"><span>Main vs Sub-Meter Board Audit</span><span class="badge ${surplus>=0?'ok':'bad'}">${surplus>=0?'Surplus':'Shortage'} ${rs(Math.abs(surplus))}</span></div>
+        <div class="grid3">
+          <div class="field"><label>Main Prev</label><input id="bbPrev" type="number" class="input" value="${bb.mainPrev||0}" /></div>
+          <div class="field"><label>Main Curr</label><input id="bbCurr" type="number" class="input" value="${bb.mainCurr||0}" /></div>
+          <div class="field"><label>Board Bill ₹</label><input id="bbAmt" type="number" class="input" value="${bb.boardAmt||0}" /></div>
+        </div>
+        <div class="row">
+          <span class="muted">Main: <b>${mainUnits}u</b> • Common Loss: <b>${commonLoss}u</b></span>
+          <button class="btn xs soft" onclick="App.saveBoardBill()">Save Audit</button>
+        </div>
+      </div>
+      ${rows.map(({r,b})=>`
+        <div class="room-card">
+          <div class="row">
+            <div><b>Room ${esc(r.roomNo)}</b> <span class="muted">${esc(r.tenantName||'')}</span></div>
+            <button class="btn xs soft" onclick="App.openSingleMeter('${r.id}')">Edit Meter</button>
+          </div>
+          <div class="row mt6 num" style="font-size:12.5px">
+            <span>Prev: <b>${b.rd.prev}</b> → Curr: <b>${b.rd.curr??'-'}</b></span>
+            <span><b>${b.units}u</b> × ₹${b.rate} = <b>${rs(b.bijli)}</b></span>
+          </div>
+        </div>
+      `).join('')}
+    `;
+  },
+  saveBoardBill(){
+    const key = `${this.bldg}_${this.month}`;
+    this.state.boardBills[key] = {
+      mainPrev:Number(document.getElementById('bbPrev').value)||0,
+      mainCurr:Number(document.getElementById('bbCurr').value)||0,
+      boardAmt:Number(document.getElementById('bbAmt').value)||0,
+      updatedAt:Date.now()
+    };
+    this.saveLocal(); this.render(); playTone('ok'); this.toast('Board audit saved');
+  },
+  openSingleMeter(roomId){
+    const r=this.state.rooms.find(x=>x.id===roomId); if(!r) return;
+    const rd=this.getReading(r,this.month);
+    this.openSheet(`Meter • Room ${r.roomNo} (${fmtMonth(this.month)})`, `
+      <div class="grid3">
+        <div class="field"><label>Prev Reading</label><input id="smPrev" type="number" class="input" value="${rd.prev}" /></div>
+        <div class="field"><label>Curr Reading</label><input id="smCurr" type="number" class="input" value="${rd.curr??''}" placeholder="Enter" /></div>
+        <div class="field"><label>Rate ₹/u</label><input id="smRate" type="number" class="input" value="${rd.rate}" /></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Extra Charge ₹</label><input id="smExtra" type="number" class="input" value="${rd.extra||0}" /></div>
+        <div class="field"><label>Rent Override ₹</label><input id="smRent" type="number" class="input" value="${rd.rentOverride??''}" placeholder="${r.rent}" /></div>
+      </div>
+      <label class="row mb6" style="justify-content:flex-start"><input id="smReset" type="checkbox" ${rd.resetMode?'checked':''} /> <span class="muted">Meter Reset / Replaced (Curr &lt; Prev)</span></label>
+      <button class="btn ok full" onclick="App.saveSingleMeter('${r.id}')">Save Meter & Bill</button>
+    `);
+  },
+  saveSingleMeter(roomId){
+    const prev=Number(document.getElementById('smPrev').value)||0;
+    const currRaw=document.getElementById('smCurr').value;
+    const curr=currRaw===''?null:Number(currRaw);
+    let resetMode=document.getElementById('smReset').checked;
+    if(curr!==null && curr < prev && !resetMode && this.state.settings.toggles.meterResetGuard){
+      if(!confirm(`⚠ Meter Reset Guard: Current (${curr}) is less than Previous (${prev}). Treat as Meter Reset/Replaced?`)) return;
+      resetMode=true;
+    }
+    const key=`${roomId}_${this.month}`;
+    const ro=document.getElementById('smRent').value;
+    this.state.readings[key]={
+      id:key, roomId, month:this.month, prev, curr,
+      rate:Number(document.getElementById('smRate').value)||10,
+      extra:Number(document.getElementById('smExtra').value)||0,
+      rentOverride:ro===''?null:Number(ro), resetMode, updatedAt:Date.now()
+    };
+    this.saveLocal(); this.closeSheet(); this.render(); playTone('ok'); this.toast('Meter updated');
+  },
+  openBulkMeter(){
+    const rooms=this.getFilteredRooms();
+    this.openSheet(`Bulk Meter • ${fmtMonth(this.month)}`, `
+      <div class="muted mb6">Only modified rooms will be saved.</div>
+      ${rooms.map(r=>{
+        const rd=this.getReading(r,this.month);
+        return `<div class="row mb6" style="background:var(--bg);padding:7px;border-radius:10px">
+          <div style="width:92px"><b>R-${esc(r.roomNo)}</b><div class="muted">Prev: ${rd.prev}</div></div>
+          <input type="number" class="input bm-inp" data-rid="${r.id}" data-prev="${rd.prev}" data-orig="${rd.curr??''}" value="${rd.curr??''}" placeholder="Curr reading" />
+        </div>`;
+      }).join('')}
+      <button class="btn ok full mt10" onclick="App.saveBulkMeter()">Save Modified Rooms</button>
+    `);
+  },
+  saveBulkMeter(){
+    let saved=0;
+    document.querySelectorAll('.bm-inp').forEach(inp=>{
+      const v=inp.value.trim();
+      if(v===inp.dataset.orig) return;
+      const rid=inp.dataset.rid, prev=Number(inp.dataset.prev)||0, curr=v===''?null:Number(v);
+      const r=this.state.rooms.find(x=>x.id===rid);
+      const rd=this.getReading(r,this.month);
+      let resetMode=rd.resetMode||false;
+      if(curr!==null && curr<prev) resetMode=true;
+      this.state.readings[`${rid}_${this.month}`]={...rd, prev, curr, resetMode, updatedAt:Date.now()};
+      saved++;
+    });
+    this.saveLocal(); this.closeSheet(); this.render(); playTone('ok'); this.toast(`Saved ${saved} modified meter(s)`);
+  },
+  exportBijliCSV(){
+    const lines=['Building,Room,Tenant,Prev,Curr,Units,Rate,BijliBill,BijliPaid,BijliBaki'];
+    this.getFilteredRooms().forEach(r=>{
+      const b=this.getRoomBill(r,this.month);
+      lines.push(`"${r.building}","${r.roomNo}","${r.tenantName}",${b.rd.prev},${b.rd.curr??''},${b.units},${b.rate},${b.bijli},${b.bijliPaid},${b.bijliBaki}`);
+    });
+    this.downloadFile(`Bijli_${this.month}.csv`,lines.join('\n'),'text/csv');
+  },
+
+  /* ---------- VIEW 4: MAKAN MALIK HISAB & REPAIR COST ---------- */
+  calcMalikHisab(){
+    const fPay = this.state.payments.filter(p=>p.month===this.month && (this.bldg==='ALL'||p.building===this.bldg));
+    // STRICT FORMULA: Fresh Cash/UPI/Bank Vasuli EXCLUDING Deposit Adj
+    const freshVasuli = fPay.filter(p=>p.mode!=='Deposit Adj').reduce((a,p)=>a+(+p.amount||0),0);
+    const depAdj = fPay.filter(p=>p.mode==='Deposit Adj').reduce((a,p)=>a+(+p.amount||0),0);
+    const exps = this.state.expenses.filter(e=>e.month===this.month && (this.bldg==='ALL'||e.building===this.bldg));
+    const repairDeducted = exps.filter(e=>e.paidBy==='rent').reduce((a,e)=>a+(+e.amount||0),0);
+    const repairMalik = exps.filter(e=>e.paidBy==='malik').reduce((a,e)=>a+(+e.amount||0),0);
+    const payouts = this.state.payouts.filter(p=>p.month===this.month && (this.bldg==='ALL'||p.building===this.bldg));
+    const sentToMalik = payouts.reduce((a,p)=>a+(+p.amount||0),0);
+    const balance = freshVasuli - repairDeducted - sentToMalik;
+    return {freshVasuli, depAdj, repairDeducted, repairMalik, sentToMalik, balance, exps, payouts};
+  },
+  viewHisab(){
+    const h = this.calcMalikHisab();
+    const ll = this.bldg==='ALL' ? {name:'All Landlords',phone:''} : (this.state.landlords[this.bldg]||{name:'Makan Malik',phone:''});
+    return `
+      <div class="card">
+        <div class="card-title"><span>🏠 ${esc(ll.name)} (${this.bldg==='ALL'?'All':esc(this.bldg)})</span>
+          ${this.bldg!=='ALL'?`<button class="btn xs sec" onclick="App.editLandlord()">Edit Malik</button>`:''}
+        </div>
+        <div class="bento num">
+          <div class="kpi ok"><div class="lbl">Fresh Vasuli (Excl Dep Adj)</div><div class="val">${rs(h.freshVasuli)}</div><div class="muted">Dep Adj: ${rs(h.depAdj)}</div></div>
+          <div class="kpi warn"><div class="lbl">Repair (Rent Se Kata)</div><div class="val">${rs(h.repairDeducted)}</div><div class="muted">Malik Diya: ${rs(h.repairMalik)}</div></div>
+          <div class="kpi pri"><div class="lbl">Sent to Malik</div><div class="val">${rs(h.sentToMalik)}</div></div>
+          <div class="kpi ${h.balance>=0?'bad':'ok'}"><div class="lbl">Balance Payable</div><div class="val">${rs(h.balance)}</div></div>
+        </div>
+        <div class="muted mb6">Formula: ${rs(h.freshVasuli)} − ${rs(h.repairDeducted)} − ${rs(h.sentToMalik)} = <b>${rs(h.balance)}</b></div>
+        <div class="row wrap gap6">
+          <button class="btn sm warn" onclick="App.openAddExpense()">+ Repair Cost</button>
+          <button class="btn sm ok" onclick="App.openAddPayout()">+ Send to Malik</button>
+          <button class="btn sm soft" onclick="App.printMalikStatement()">🖨 Print</button>
+          <button class="btn sm sec" onclick="App.shareMalikWA()">💬 WA</button>
+          <button class="btn sm sec" onclick="App.exportMalikCSV()">CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Repair / Maintenance (${h.exps.length})</span></div>
+        ${h.exps.map(e=>`<div class="row mb6 num" style="font-size:12.5px">
+          <div><b>${esc(e.title)}</b> <span class="badge ${e.paidBy==='rent'?'warn':'mut'}">${e.paidBy==='rent'?'Rent Se Kata':'Malik Ne Diya'}</span><div class="muted">${esc(e.date)} • ${esc(e.building)}</div></div>
+          <div class="row gap6"><b>${rs(e.amount)}</b><button class="btn xs bad" onclick="App.delExpense('${e.id}')">✕</button></div>
+        </div>`).join('')||'<div class="muted">No repairs recorded this month.</div>'}
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Owner Payouts (${h.payouts.length})</span></div>
+        ${h.payouts.map(p=>`<div class="row mb6 num" style="font-size:12.5px">
+          <div><b>${rs(p.amount)}</b> <span class="badge pri">${esc(p.mode)}</span><div class="muted">${esc(p.date)} • ${esc(p.utr||'No UTR')} • ${esc(p.building)}</div></div>
+          <button class="btn xs bad" onclick="App.delPayout('${p.id}')">✕</button>
+        </div>`).join('')||'<div class="muted">No payouts recorded this month.</div>'}
+      </div>
+    `;
+  },
+  editLandlord(){
+    const ll=this.state.landlords[this.bldg]||{name:'',phone:''};
+    this.openSheet(`Landlord • ${this.bldg}`,`
+      <div class="field"><label>Landlord Name</label><input id="llName" class="input" value="${esc(ll.name)}" /></div>
+      <div class="field"><label>Phone</label><input id="llPhone" class="input" inputmode="tel" value="${esc(ll.phone)}" /></div>
+      <button class="btn full" onclick="App.state.landlords[App.bldg]={name:document.getElementById('llName').value.trim(),phone:document.getElementById('llPhone').value.trim()};App.saveLocal();App.closeSheet();App.render();">Save</button>
+    `);
+  },
+  openAddExpense(){
+    const defB=this.bldg==='ALL'?this.state.buildings[0]:this.bldg;
+    this.openSheet('Add Repair / Maintenance',`
+      <div class="field"><label>Building</label><select id="exBldg">${this.state.buildings.map(b=>`<option ${b===defB?'selected':''}>${esc(b)}</option>`).join('')}</select></div>
+      <div class="field"><label>Work / Item</label><input id="exTitle" class="input" placeholder="e.g. Motor repair, Plumbing" /></div>
+      <div class="grid2">
+        <div class="field"><label>Amount ₹</label><input id="exAmt" type="number" class="input" /></div>
+        <div class="field"><label>Paid By</label><select id="exBy"><option value="rent">Rent Se Kata (Deduct)</option><option value="malik">Malik Ne Diya</option></select></div>
+      </div>
+      <div class="field"><label>Date</label><input id="exDate" type="date" class="input" value="${new Date().toISOString().slice(0,10)}" /></div>
+      <button class="btn warn full" onclick="App.saveExpense()">Save Expense</button>
+    `);
+  },
+  saveExpense(){
+    const title=document.getElementById('exTitle').value.trim(), amount=Number(document.getElementById('exAmt').value)||0;
+    if(!title||amount<=0) return this.toast('Enter valid title & amount');
+    this.state.expenses.push({id:uid('exp'),building:document.getElementById('exBldg').value,month:this.month,date:document.getElementById('exDate').value,title,amount,paidBy:document.getElementById('exBy').value,updatedAt:Date.now()});
+    this.saveLocal(); this.closeSheet(); this.render(); playTone('ok');
+  },
+  delExpense(id){this.state.expenses=this.state.expenses.filter(x=>x.id!==id);this.state.deletedIds[id]=Date.now();this.saveLocal();this.render();},
+  openAddPayout(){
+    const defB=this.bldg==='ALL'?this.state.buildings[0]:this.bldg;
+    this.openSheet('Send Payment to Malik',`
+      <div class="field"><label>Building</label><select id="poBldg">${this.state.buildings.map(b=>`<option ${b===defB?'selected':''}>${esc(b)}</option>`).join('')}</select></div>
+      <div class="grid2">
+        <div class="field"><label>Amount ₹</label><input id="poAmt" type="number" class="input" /></div>
+        <div class="field"><label>Mode</label><select id="poMode"><option>UPI</option><option>Bank</option><option>Cash</option><option>Cheque</option></select></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>UTR / Ref No.</label><input id="poUtr" class="input" placeholder="Optional" /></div>
+        <div class="field"><label>Date</label><input id="poDate" type="date" class="input" value="${new Date().toISOString().slice(0,10)}" /></div>
+      </div>
+      <button class="btn ok full" onclick="App.savePayout()">Record Payout</button>
+    `);
+  },
+  savePayout(){
+    const amount=Number(document.getElementById('poAmt').value)||0;
+    if(amount<=0) return this.toast('Enter valid amount');
+    this.state.payouts.push({id:uid('po'),building:document.getElementById('poBldg').value,month:this.month,date:document.getElementById('poDate').value,amount,mode:document.getElementById('poMode').value,utr:document.getElementById('poUtr').value.trim(),updatedAt:Date.now()});
+    this.saveLocal(); this.closeSheet(); this.render(); playTone('pay');
+  },
+  delPayout(id){this.state.payouts=this.state.payouts.filter(x=>x.id!==id);this.state.deletedIds[id]=Date.now();this.saveLocal();this.render();},
+  shareMalikWA(){
+    const h=this.calcMalikHisab();
+    const ll=this.state.landlords[this.bldg]||{name:'Makan Malik',phone:''};
+    const msg=`*Malik Hisab — ${fmtMonth(this.month)} (${this.bldg})*\nFresh Vasuli: ${rs(h.freshVasuli)}\nRepair (Rent Se Kata): -${rs(h.repairDeducted)}\nSent to Malik: -${rs(h.sentToMalik)}\n*Balance: ${rs(h.balance)}*`;
+    window.open(`https://wa.me/${(ll.phone||'').replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`,'_blank');
+  },
+  exportMalikCSV(){
+    const h=this.calcMalikHisab();
+    const rows=[`Metric,Amount`,`Fresh Vasuli,${h.freshVasuli}`,`Repair Deducted,${h.repairDeducted}`,`Repair by Malik,${h.repairMalik}`,`Sent to Malik,${h.sentToMalik}`,`Balance,${h.balance}`];
+    this.downloadFile(`Malik_Hisab_${this.month}.csv`,rows.join('\n'),'text/csv');
+  },
+  printMalikStatement(){
+    const h=this.calcMalikHisab();
+    this.printHTML(`<h2>${esc(this.state.settings.appName)} — Makan Malik Statement</h2>
+      <p><b>Month:</b> ${fmtMonth(this.month)} | <b>Building:</b> ${esc(this.bldg)}</p>
+      <table class="ptbl"><tr><th>Fresh Vasuli (Cash/UPI/Bank)</th><th>Repair (Rent Se Kata)</th><th>Sent to Malik</th><th>Net Balance</th></tr>
+      <tr><td>${rs(h.freshVasuli)}</td><td>${rs(h.repairDeducted)}</td><td>${rs(h.sentToMalik)}</td><td><b>${rs(h.balance)}</b></td></tr></table>
+      <h3>Repair Expenses</h3><table class="ptbl"><tr><th>Date</th><th>Item</th><th>Paid By</th><th>Amount</th></tr>
+      ${h.exps.map(e=>`<tr><td>${e.date}</td><td>${esc(e.title)}</td><td>${e.paidBy}</td><td>${rs(e.amount)}</td></tr>`).join('')||'<tr><td colspan="4">None</td></tr>'}</table>
+      <h3>Owner Payouts</h3><table class="ptbl"><tr><th>Date</th><th>Mode</th><th>UTR</th><th>Amount</th></tr>
+      ${h.payouts.map(p=>`<tr><td>${p.date}</td><td>${p.mode}</td><td>${esc(p.utr||'-')}</td><td>${rs(p.amount)}</td></tr>`).join('')||'<tr><td colspan="4">None</td></tr>'}</table>`);
+  },
+
+  /* ---------- VIEW 5: PAYMENTS TAB (4 MODE CARDS + TXN TAGS) ---------- */
+  viewPayments(){
+    const pays = this.state.payments.filter(p=>p.month===this.month && (this.bldg==='ALL'||p.building===this.bldg)).sort((a,b)=>b.date.localeCompare(a.date));
+    const sumM = m => pays.filter(p=>p.mode===m).reduce((a,p)=>a+(+p.amount||0),0);
+    const upi=sumM('UPI'), bank=sumM('Bank'), cash=sumM('Cash'), dep=sumM('Deposit Adj');
+    return `
+      <div class="bento num">
+        <div class="kpi pri"><div class="lbl">UPI</div><div class="val">${rs(upi)}</div></div>
+        <div class="kpi"><div class="lbl">Bank</div><div class="val">${rs(bank)}</div></div>
+        <div class="kpi ok"><div class="lbl">Cash</div><div class="val">${rs(cash)}</div></div>
+        <div class="kpi warn"><div class="lbl">Deposit / Adj</div><div class="val">${rs(dep)}</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Transactions (${pays.length})</span><span class="badge ok">${rs(upi+bank+cash+dep)}</span></div>
+        ${pays.map(p=>{
+          const rm=this.state.rooms.find(r=>r.id===p.roomId);
+          return `<div class="row mb6" style="padding:7px;background:var(--bg);border-radius:10px">
+            <div>
+              <b>Room ${esc(rm?.roomNo||'?')} • ${esc(rm?.tenantName||'Past Tenant')}</b>
+              <div class="muted">${esc(p.date)} <span class="badge pri">#${esc(p.mode.toUpperCase())}</span> ${esc(p.note||'')}</div>
+            </div>
+            <div class="row gap6"><b class="num">${rs(p.amount)}</b><button class="btn xs bad" onclick="App.deletePayment('${p.id}')">✕</button></div>
+          </div>`;
+        }).join('')||'<div class="muted">No payments recorded for this month.</div>'}
+      </div>
+    `;
+  },
+
+  /* ---------- VIEW 6: PEOPLE DIRECTORY ---------- */
+  viewPeople(){
+    const list=[];
+    this.getFilteredRooms().forEach(r=>{
+      list.push({id:'t_'+r.id, roomId:r.id, roomNo:r.roomNo, bldg:r.building, name:r.tenantName||'Tenant', phone:r.phone, relation:'Primary Tenant'});
+      (r.people||[]).forEach(p=>list.push({...p, roomId:r.id, roomNo:r.roomNo, bldg:r.building}));
+    });
+    return `
+      <div class="card">
+        <div class="card-title"><span>👥 People Directory</span><span class="badge pri">${list.length} Total</span></div>
+        ${list.map(p=>`<div class="row mb6" style="padding:8px;background:var(--bg);border-radius:10px" onclick="App.openPersonDetail('${p.roomId}','${esc(p.name)}','${esc(p.phone||'')}','${esc(p.relation||'Member')}','${esc(p.idNo||'')}')" >
+          <div><b>${esc(p.name)}</b> <span class="badge mut">${esc(p.relation||'Member')}</span><div class="muted">Room ${esc(p.roomNo)} • ${esc(p.bldg)} • ${esc(p.phone||'No phone')}</div></div>
+          <span class="muted">›</span>
+        </div>`).join('')||'<div class="muted">No people found.</div>'}
+      </div>
+    `;
+  },
+  openPersonDetail(roomId,name,phone,relation,idNo){
+    this.openSheet(name,`
+      <div class="card"><div class="muted">Relation</div><b>${esc(relation)}</b><div class="muted mt6">Phone</div><b>${esc(phone||'N/A')}</b><div class="muted mt6">ID Ref</div><b>${esc(idNo||'Not provided')}</b></div>
+      <div class="row gap6">${phone?`<a class="btn ok full" href="tel:${esc(phone)}">📞 Call</a>`:''}<button class="btn soft full" onclick="App.openTenantProfile('${roomId}')">Open Room Profile</button></div>
+    `);
+  },
+  openAddPerson(roomId){
+    this.openSheet('Add Roommate / Family',`
+      <div class="field"><label>Full Name</label><input id="apName" class="input" /></div>
+      <div class="grid2">
+        <div class="field"><label>Relation</label><input id="apRel" class="input" placeholder="e.g. Wife, Roommate" /></div>
+        <div class="field"><label>Phone</label><input id="apPh" class="input" inputmode="tel" /></div>
+      </div>
+      <div class="field"><label>ID / Document Note</label><input id="apId" class="input" placeholder="Optional ID label" /></div>
+      <button class="btn ok full" onclick="App.savePerson('${roomId}')">Save Person</button>
+    `);
+  },
+  savePerson(roomId){
+    const name=document.getElementById('apName').value.trim(); if(!name) return this.toast('Name required');
+    const r=this.state.rooms.find(x=>x.id===roomId);
+    r.people=r.people||[]; r.people.push({id:uid('ppl'),name,relation:document.getElementById('apRel').value.trim()||'Member',phone:document.getElementById('apPh').value.trim(),idNo:document.getElementById('apId').value.trim()});
+    r.updatedAt=Date.now(); this.saveLocal(); this.openTenantProfile(roomId);
+  },
+  delPerson(roomId,pid){
+    const r=this.state.rooms.find(x=>x.id===roomId);
+    r.people=(r.people||[]).filter(p=>p.id!==pid); r.updatedAt=Date.now(); this.saveLocal(); this.openTenantProfile(roomId);
+  },
+
+  /* ---------- MOVE-OUT SETTLEMENT & ARCHIVE TAB ---------- */
+  openMoveOut(roomId){
+    const r=this.state.rooms.find(x=>x.id===roomId); if(!r) return;
+    const b=this.getRoomBill(r,this.month);
+    const refundSec=Math.max(0,(+r.securityDeposit||0)+(+r.advanceRent||0)-(+r.advanceUsed||0));
+    this.openSheet(`Move-Out Settlement • Room ${r.roomNo}`,`
+      <div class="card num">
+        <div class="row"><span>Pending Dues (${fmtMonth(this.month)})</span><b>${rs(b.baki)}</b></div>
+        <div class="row mt6"><span>Available Deposit / Advance</span><b style="color:var(--ok)">− ${rs(refundSec)}</b></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Damage / Cleaning ₹</label><input id="moDmg" type="number" class="input" value="0" /></div>
+        <div class="field"><label>Move-Out Date</label><input id="moDate" type="date" class="input" value="${new Date().toISOString().slice(0,10)}" /></div>
+      </div>
+      <div class="field"><label>Settlement Note</label><input id="moNote" class="input" placeholder="Key handed over, meter settled" /></div>
+      <button class="btn bad full" onclick="App.confirmMoveOut('${r.id}',${b.baki},${refundSec})">Finalize Settlement & Archive</button>
+    `);
+  },
+  confirmMoveOut(roomId, due, refundSec){
+    const idx=this.state.rooms.findIndex(x=>x.id===roomId); if(idx<0) return;
+    const dmg=Number(document.getElementById('moDmg').value)||0;
+    const net = (due + dmg) - refundSec; // positive = tenant pays, negative = refund to tenant
+    const [rm]=this.state.rooms.splice(idx,1);
+    const archEntry = {
+      ...rm, id:uid('arc'), origRoomId:rm.id, moveOutDate:document.getElementById('moDate').value,
+      settlement:{due, dmg, refundSec, net, note:document.getElementById('moNote').value.trim()},
+      updatedAt:Date.now()
+    };
+    this.state.archive.unshift(archEntry);
+    this.state.deletedIds[rm.id]=Date.now();
+    this.saveLocal(); this.closeSheet(); this.nav('archive'); playTone('ok'); this.toast('Moved to Archive');
+  },
+  viewArchive(){
+    const arch = this.state.archive.filter(a=>this.bldg==='ALL'||a.building===this.bldg);
+    const trash = this.state.trash.filter(t=>this.bldg==='ALL'||t.building===this.bldg);
+    return `
+      <div class="card">
+        <div class="card-title"><span>📦 Archived Past Tenants (${arch.length})</span></div>
+        ${arch.map(a=>`<div class="room-card">
+          <div class="row">
+            <div><b>${esc(a.tenantName)}</b> (Room ${esc(a.roomNo)} • ${esc(a.building)})<div class="muted">${esc(a.moveInDate||'-')} → ${esc(a.moveOutDate||'-')}</div></div>
+            <span class="badge ${a.settlement.net>0?'bad':'ok'}">${a.settlement.net>0?'Due '+rs(a.settlement.net):'Refund '+rs(Math.abs(a.settlement.net))}</span>
+          </div>
+          <div class="row gap6 mt6">
+            <button class="btn xs soft" onclick="App.openArchiveDetail('${a.id}')">📄 Settlement & KYC</button>
+            <button class="btn xs sec" onclick="App.printArchiveSettlement('${a.id}')">🖨 Print Bill</button>
+          </div>
+        </div>`).join('')||'<div class="muted">No archived tenants yet.</div>'}
+      </div>
+      <div class="card">
+        <div class="card-title"><span>🗑 Soft-Delete Trash (${trash.length})</span></div>
+        ${trash.map(t=>`<div class="row mb6">
+          <span><b>Room ${esc(t.roomNo)}</b> (${esc(t.tenantName||'Vacant')})</span>
+          <div class="row gap6">
+            <button class="btn xs ok" onclick="App.restoreTrash('${t.id}')">Restore</button>
+            <button class="btn xs bad" onclick="App.permDeleteTrash('${t.id}')">Erase</button>
+          </div>
+        </div>`).join('')||'<div class="muted">Trash is empty.</div>'}
+      </div>
+    `;
+  },
+  async openArchiveDetail(arcId){
+    const a=this.state.archive.find(x=>x.id===arcId); if(!a) return;
+    const kycs=[]; for(const k of (a.kycIds||[])){const d=await IDB.get('docs',k); if(d) kycs.push(d);}
+    const s=a.settlement;
+    this.openSheet(`Archive • ${a.tenantName}`,`
+      <div class="card num">
+        <div class="row"><span>Pending Dues</span><b>${rs(s.due)}</b></div>
+        <div class="row mt6"><span>Damage / Deduction</span><b>${rs(s.dmg)}</b></div>
+        <div class="row mt6"><span>Deposit Adjusted</span><b style="color:var(--ok)">− ${rs(s.refundSec)}</b></div>
+        <div class="divider"></div>
+        <div class="row"><b>${s.net>=0?'Net Payable by Tenant':'Net Refund to Tenant'}</b><b>${rs(Math.abs(s.net))}</b></div>
+        <div class="muted mt6">${esc(s.note||'')}</div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Saved KYC Docs (${kycs.length})</span></div>
+        ${kycs.map(k=>`<div class="row mb6"><span>${esc(k.name)}</span><button class="btn xs soft" onclick="App.viewDoc('${k.id}')">Open</button></div>`).join('')||'<div class="muted">No KYC files stored.</div>'}
+      </div>
+      <button class="btn full" onclick="App.printArchiveSettlement('${a.id}')">🖨 Print Final Settlement</button>
+    `);
+  },
+  printArchiveSettlement(arcId){
+    const a=this.state.archive.find(x=>x.id===arcId); if(!a) return;
+    const s=a.settlement;
+    this.printHTML(`<h2>${esc(this.state.settings.appName)} — Final Move-Out Settlement</h2>
+      <p><b>Tenant:</b> ${esc(a.tenantName)} | <b>Room:</b> ${esc(a.roomNo)} (${esc(a.building)}) | <b>Stay:</b> ${a.moveInDate} to ${a.moveOutDate}</p>
+      <table class="ptbl"><tr><th>Description</th><th>Amount</th></tr>
+      <tr><td>Unpaid Rent & Electricity Dues</td><td>${rs(s.due)}</td></tr>
+      <tr><td>Damage / Cleaning Charges</td><td>${rs(s.dmg)}</td></tr>
+      <tr><td>Less: Security Deposit / Advance</td><td>-${rs(s.refundSec)}</td></tr>
+      <tr><td><b>${s.net>=0?'Net Payable by Tenant':'Net Refundable to Tenant'}</b></td><td><b>${rs(Math.abs(s.net))}</b></td></tr></table>
+      <p>Note: ${esc(s.note||'Settled')}</p>`);
+  },
+  restoreTrash(id){
+    const idx=this.state.trash.findIndex(x=>x.id===id); if(idx<0) return;
+    const [rm]=this.state.trash.splice(idx,1);
+    rm.restoredAt=Date.now(); rm.updatedAt=Date.now();
+    this.state.rooms.push(rm);
+    this.saveLocal(); this.render(); playTone('ok'); this.toast('Room restored');
+  },
+  permDeleteTrash(id){
+    this.state.trash=this.state.trash.filter(x=>x.id!==id);
+    this.state.deletedIds[id]=Date.now();
+    this.saveLocal(); this.render();
+  },
+
+  /* ---------- INDIVIDUAL TENANT GRAPH MODAL (3 OFFLINE SVGs) ---------- */
+  openTenantGraphs(roomId){
+    const r=this.state.rooms.find(x=>x.id===roomId); if(!r) return;
+    const score=this.calcTrustScore(r);
+    const hist=[]; let cm=this.month;
+    for(let i=0;i<6;i++){const b=this.getRoomBill(r,cm); hist.unshift({m:cm,gross:b.gross,paid:b.paid,ok:b.baki===0}); cm=prevMonth(cm);}
+    const timeDots = hist.map((d,i)=>`<circle cx="${26+i*48}" cy="${d.ok?26:52}" r="7" fill="${d.ok?'var(--ok)':'var(--bad)'}"/><text x="${26+i*48}" y="72" text-anchor="middle" font-size="9" fill="var(--muted)">${d.m.slice(5)}</text>`).join('');
+    this.openSheet(`Analytics • Room ${r.roomNo} (${r.tenantName})`, `
+      <div class="card" style="text-align:center">
+        <div class="card-title"><span>1. Trust Score Gauge</span><span class="badge ${score>=75?'ok':score>=50?'warn':'bad'}">${score}/100</span></div>
+        ${this.svgDonut(score,'Trust Score')}
+      </div>
+      <div class="card">
+        <div class="card-title"><span>2. 6-Month Bill vs Paid</span></div>
+        ${this.svg6MonthBars(hist)}
+      </div>
+      <div class="card">
+        <div class="card-title"><span>3. Payment Timeliness</span><span class="muted">Top: Cleared • Bottom: Due</span></div>
+        <svg viewBox="0 0 300 80" width="100%" height="80">
+          <line x1="15" y1="26" x2="285" y2="26" stroke="var(--ok-soft)" stroke-width="2"/>
+          <line x1="15" y1="52" x2="285" y2="52" stroke="var(--bad-soft)" stroke-width="2"/>
+          ${timeDots}
+        </svg>
+      </div>
+    `);
+  },
+
+  /* ---------- RECEIPT, PRO BILL PACK & BARCODE STICKERS ---------- */
+  openReceipt(roomId){
+    const r=this.state.rooms.find(x=>x.id===roomId); if(!r) return;
+    const b=this.getRoomBill(r,this.month);
+    const stCol=b.status==='paid'?'var(--ok)':b.status==='partial'?'var(--warn)':'var(--bad)';
+    const stTxt=b.status==='paid'?'PAID':b.status==='partial'?'PARTIAL':'BAKI';
+    const ph=this.maskPhone(r.phone,r.id);
+    this.openSheet(`Rent Receipt • Room ${r.roomNo}`,`
+      <div class="card num" style="border:2px solid var(--border)">
+        <div class="row">
+          <div><b>${esc(this.state.settings.appName)}</b><div class="muted">${esc(r.building)} • ${fmtMonth(this.month)}</div></div>
+          <span class="stamp" style="color:${stCol}">${stTxt}</span>
+        </div>
+        <div class="divider"></div>
+        <div><b>Tenant:</b> ${esc(r.tenantName)} • <b>Room:</b> ${esc(r.roomNo)}</div>
+        <div class="muted">Phone: ${esc(ph)}</div>
+        <div class="divider"></div>
+        <div class="row"><span>Room Rent</span><b>${rs(b.rent)}</b></div>
+        <div class="row mt6"><span>Electricity (${b.rd.prev}→${b.rd.curr??'-'} = ${b.units}u @ ₹${b.rate})</span><b>${rs(b.bijli)}</b></div>
+        ${b.extra?`<div class="row mt6"><span>Extra Charges</span><b>${rs(b.extra)}</b></div>`:''}
+        ${b.lateFine?`<div class="row mt6"><span>Auto Late Fine</span><b>${rs(b.lateFine)}</b></div>`:''}
+        <div class="row mt6"><span>Pichla Baki (Open ${rs(b.openingUnpaid)} + Prior ${rs(b.prevUnpaid)})</span><b>${rs(b.pichlaBaki)}</b></div>
+        <div class="divider"></div>
+        <div class="row"><b>Gross Bill</b><b>${rs(b.gross)}</b></div>
+        <div class="row mt6" style="color:var(--ok)"><span>Total Paid</span><b>${rs(b.paid)}</b></div>
+        <div class="row mt6" style="color:var(--bad)"><b>Balance Due (Baki)</b><b>${rs(b.baki)}</b></div>
+        ${this.state.settings.upiId?`<div class="muted mt6">UPI ID: <b>${esc(this.state.settings.upiId)}</b></div>`:''}
+      </div>
+      <div class="row wrap gap6">
+        <button class="btn ok full" onclick="App.sendWhatsApp('${r.id}')">💬 Share on WhatsApp</button>
+        <button class="btn soft" onclick="App.printSingleReceipt('${r.id}')">🖨 Print / PDF</button>
+        <button class="btn sec" onclick="App.openSingleMeter('${r.id}')">✏ Inline Edit Bill</button>
+      </div>
+    `);
+  },
+  printSingleReceipt(roomId){
+    const r=this.state.rooms.find(x=>x.id===roomId); if(!r) return;
+    const b=this.getRoomBill(r,this.month);
+    this.printHTML(`
+      <div style="border:2px solid #0f172a;padding:16px;border-radius:10px;max-width:460px;margin:0 auto">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><h2 style="margin:0">${esc(this.state.settings.appName)}</h2><div>Official Rent Receipt • ${fmtMonth(this.month)}</div></div>
+          <div style="border:2px solid #000;padding:4px 10px;font-weight:900">${b.status.toUpperCase()}</div>
+        </div><hr/>
+        <p><b>Tenant:</b> ${esc(r.tenantName)} | <b>Room:</b> ${esc(r.roomNo)} (${esc(r.building)}) | <b>Phone:</b> ${esc(this.maskPhone(r.phone,r.id))}</p>
+        <table class="ptbl">
+          <tr><td>Monthly Rent</td><td>${rs(b.rent)}</td></tr>
+          <tr><td>Electricity (${b.units}u @ ₹${b.rate})</td><td>${rs(b.bijli)}</td></tr>
+          <tr><td>Extra / Late Fine</td><td>${rs(b.extra+b.lateFine)}</td></tr>
+          <tr><td>Pichla Baki</td><td>${rs(b.pichlaBaki)}</td></tr>
+          <tr><th>Gross Total</th><th>${rs(b.gross)}</th></tr>
+          <tr><td>Paid</td><td>${rs(b.paid)}</td></tr>
+          <tr><th>Balance Due</th><th>${rs(b.baki)}</th></tr>
+        </table>
+        ${this.state.settings.upiId?`<p><b>UPI ID:</b> ${esc(this.state.settings.upiId)}</p>`:''}
+      </div>
+    `);
+  },
+  printProBillPack(){
+    const rooms=this.getFilteredRooms();
+    let gross=0,paid=0,baki=0,subU=0,subB=0,kycOk=0;
+    const rows=rooms.map(r=>{
+      const b=this.getRoomBill(r,this.month);
+      gross+=b.gross;paid+=b.paid;baki+=b.baki;subU+=b.units;subB+=b.bijli;
+      if((r.kycIds||[]).length) kycOk++;
+      return `<tr><td>${esc(r.building)}</td><td>${esc(r.roomNo)}</td><td>${esc(r.tenantName)}</td><td>${rs(b.rent)}</td><td>${rs(b.bijli)} (${b.units}u)</td><td>${rs(b.extra+b.lateFine)}</td><td>${rs(b.pichlaBaki)}</td><td><b>${rs(b.gross)}</b></td><td>${rs(b.paid)}</td><td><b>${rs(b.baki)}</b></td><td>${(r.kycIds||[]).length?'✓':'Missing'}</td></tr>`;
+    }).join('');
+    const h=this.calcMalikHisab();
+    const pays=this.state.payments.filter(p=>p.month===this.month && (this.bldg==='ALL'||p.building===this.bldg));
+    const sm=m=>pays.filter(p=>p.mode===m).reduce((a,p)=>a+(+p.amount||0),0);
+    this.printHTML(`
+      <h2>${esc(this.state.settings.appName)} — Pro Monthly Bill Pack (${fmtMonth(this.month)})</h2>
+      <p><b>Building Filter:</b> ${esc(this.bldg)} | <b>Reconciliation:</b> Gross ${rs(gross)} = Paid ${rs(paid)} + Baki ${rs(baki)} | <b>KYC:</b> ${kycOk}/${rooms.length}</p>
+      <h3>1. Room-Wise Master Ledger</h3>
+      <table class="ptbl"><tr><th>Bldg</th><th>Room</th><th>Tenant</th><th>Rent</th><th>Bijli</th><th>Extra</th><th>Pichla</th><th>Gross</th><th>Paid</th><th>Baki</th><th>KYC</th></tr>${rows}</table>
+      <h3>2. Mode Split & Bijli Audit</h3>
+      <table class="ptbl"><tr><th>UPI</th><th>Bank</th><th>Cash</th><th>Deposit Adj</th><th>Sub-Meter Units</th><th>Sub-Meter Bill</th></tr>
+      <tr><td>${rs(sm('UPI'))}</td><td>${rs(sm('Bank'))}</td><td>${rs(sm('Cash'))}</td><td>${rs(sm('Deposit Adj'))}</td><td>${subU}u</td><td>${rs(subB)}</td></tr></table>
+      <h3>3. Makan Malik Hisab Summary</h3>
+      <table class="ptbl"><tr><th>Fresh Vasuli</th><th>Repair (Rent Se Kata)</th><th>Sent to Malik</th><th>Balance</th></tr>
+      <tr><td>${rs(h.freshVasuli)}</td><td>${rs(h.repairDeducted)}</td><td>${rs(h.sentToMalik)}</td><td><b>${rs(h.balance)}</b></td></tr></table>
+    `);
+  },
+  printBarcodeSheet(){
+    const rooms=this.getFilteredRooms();
+    this.printHTML(`<h2>Barcode Stickers — ${esc(this.bldg)}</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+      ${rooms.map(r=>`<div style="border:1px dashed #64748b;padding:8px;text-align:center;border-radius:8px">
+        <div style="font-weight:800">${esc(r.building)} • Room ${esc(r.roomNo)}</div>
+        <div style="font-size:11px;margin-bottom:4px">${esc(r.tenantName||'')}</div>
+        ${renderCode128SVG(r.barcode,36)}
+      </div>`).join('')}</div>`);
+  },
+  printHTML(html){
+    const pa=document.getElementById('printArea'); pa.innerHTML=html;
+    setTimeout(()=>window.print(), 120);
+  },
+
+  /* ---------- SMART REMINDERS & WHATSAPP VOICE STUDIO ---------- */
+  buildReminderText(r, tone=this.state.settings.reminderTone||'polite'){
+    const b=this.getRoomBill(r,this.month);
+    const upi = this.state.settings.upiId ? `\nUPI: ${this.state.settings.upiId}` : '';
+    const detail = `Room ${r.roomNo} (${fmtMonth(this.month)}):\nRent: ${rs(b.rent)} | Bijli: ${rs(b.bijli)} (${b.units}u)\nPichla Baki: ${rs(b.pichlaBaki)}\n*Total Due: ${rs(b.baki)}*${upi}`;
+    if(tone==='strict') return `⚠️ *FINAL NOTICE* — ${r.tenantName},\nYour rent & electricity balance is overdue.\n${detail}\nPlease clear immediately today to avoid late fine / action.`;
+    if(tone==='firm') return `🔔 *Payment Reminder* — ${r.tenantName},\nPlease clear your pending dues at the earliest.\n${detail}\nThank you.`;
+    return `🙏 Namaste ${r.tenantName} ji,\nGentle reminder for your monthly bill:\n${detail}\nPlease share screenshot after payment. Thank you!`;
+  },
+  sendWhatsApp(roomId, tone){
+    const r=this.state.rooms.find(x=>x.id===roomId); if(!r) return;
+    const msg=this.buildReminderText(r, tone);
+    const ph=(r.phone||'').replace(/\D/g,'');
+    const url=ph?`https://wa.me/${ph.length===10?'91'+ph:ph}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(url,'_blank');
+  },
+  viewReminders(){
+    const tone=this.state.settings.reminderTone||'polite';
+    const queue = this.getFilteredRooms().map(r=>({r,b:this.getRoomBill(r,this.month),score:this.calcTrustScore(r)}))
+      .filter(x=>x.b.baki>0).sort((a,b)=>a.score-b.score);
+    return `
+      <div class="card">
+        <div class="card-title"><span>🔔 Smart Reminder Queue (Worst Score First)</span><button class="btn xs soft" onclick="App.openVoiceStudio()">🎙 Voice</button></div>
+        <div class="tabs-pill">
+          ${['polite','firm','strict'].map(tn=>`<button class="chip ${tone===tn?'active':''}" onclick="App.state.settings.reminderTone='${tn}';App.saveLocal(true);App.render()">${tn.toUpperCase()}</button>`).join('')}
+        </div>
+        ${queue.map(({r,b,score})=>`<div class="room-card">
+          <div class="row">
+            <div><b>Room ${esc(r.roomNo)} • ${esc(r.tenantName)}</b><div class="muted">Score: ${score}/100 • Baki: <b style="color:var(--bad)">${rs(b.baki)}</b></div></div>
+            <button class="btn xs ok" onclick="App.sendWhatsApp('${r.id}','${tone}')">💬 Send</button>
+          </div>
+        </div>`).join('')||'<div class="muted">🎉 All filtered rooms are fully paid!</div>'}
+      </div>
+    `;
+  },
+  openAlertQueue(){
+    const list=this.getFilteredRooms().filter(r=>!(r.kycIds||[]).length || !r.phone);
+    this.openSheet(`KYC & Phone Alerts (${list.length})`, list.map(r=>`
+      <div class="row mb6" style="padding:8px;background:var(--bg);border-radius:10px">
+        <div><b>Room ${esc(r.roomNo)} • ${esc(r.tenantName||'Vacant')}</b><div class="muted">${!(r.kycIds||[]).length?'Missing KYC ':''}${!r.phone?'Missing Phone':''}</div></div>
+        <button class="btn xs soft" onclick="App.openTenantProfile('${r.id}')">Fix</button>
+      </div>`).join('')||'<div class="muted">All clear!</div>');
+  },
+  async openVoiceStudio(){
+    const slots = [
+      {id:'vc_1', label:'1. Polite Monthly Reminder'},
+      {id:'vc_2', label:'2. Due Date Notice'},
+      {id:'vc_3', label:'3. Firm Overdue Follow-up'},
+      {id:'vc_4', label:'4. Custom Voice Clip'}
+    ];
+    let html = '<div class="muted mb6">Record or upload audio — auto-converted to WhatsApp-ready Mono WAV (&lt;650 KB) via AudioContext.</div>';
+    for(const s of slots){
+      const clip = await IDB.get('audio', s.id);
+      html += `<div class="card">
+        <div class="row mb6"><b>${s.label}</b><span class="muted">${clip?`${clip.duration}s • ${Math.round(clip.size/1024)} KB`:'Empty'}</span></div>
+        ${clip?`<audio controls src="${clip.dataUrl}" style="width:100%;height:34px;margin-bottom:6px"></audio>`:''}
+        <div class="row wrap gap6">
+          <button class="btn xs bad" id="recBtn_${s.id}" onclick="App.toggleVoiceRec('${s.id}')">● Record</button>
+          <label class="btn xs sec" style="cursor:pointer">📁 Upload<input type="file" accept="audio/*" hidden onchange="App.uploadVoiceClip('${s.id}',this.files[0])"></label>
+          ${clip?`<button class="btn xs ok" onclick="App.shareVoiceClip('${s.id}')">Share WA</button><button class="btn xs sec" onclick="IDB.del('audio','${s.id}').then(()=>App.openVoiceStudio())">Del</button>`:''}
+        </div>
+      </div>`;
+    }
+    this.openSheet('🎙 WhatsApp Voice Reminder Studio', html);
+  },
+  async toggleVoiceRec(slotId){
+    const btn=document.getElementById('recBtn_'+slotId);
+    if(this.mediaRec && this.mediaRec.state==='recording'){
+      this.mediaRec.stop(); return;
+    }
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      this.recChunks=[];
+      this.mediaRec = new MediaRecorder(stream);
+      this.mediaRec.ondataavailable = e=>{if(e.data.size)this.recChunks.push(e.data);};
+      this.mediaRec.onstop = async()=>{
+        stream.getTracks().forEach(t=>t.stop());
+        const blob = new Blob(this.recChunks,{type:this.mediaRec.mimeType||'audio/webm'});
+        this.toast('Converting to Mono WAV...');
+        try{
+          const wav = await blobToMonoWavUnder650KB(blob);
+          await IDB.put('audio',{id:slotId, ...wav, ts:Date.now()});
+          playTone('ok'); this.toast(`Saved WAV (${Math.round(wav.size/1024)} KB)`);
+          this.openVoiceStudio();
+        }catch(err){this.toast('WAV convert failed: '+err.message);}
+      };
+      this.mediaRec.start();
+      if(btn){btn.textContent='■ Stop';btn.className='btn xs warn';}
+    }catch(e){this.toast('Mic permission denied');}
+  },
+  async uploadVoiceClip(slotId, file){
+    if(!file) return;
+    try{
+      const wav = await blobToMonoWavUnder650KB(file);
+      await IDB.put('audio',{id:slotId, ...wav, ts:Date.now()});
+      playTone('ok'); this.toast(`Converted to WAV (${Math.round(wav.size/1024)} KB)`);
+      this.openVoiceStudio();
+    }catch(e){this.toast('Audio error: '+e.message);}
+  },
+  async shareVoiceClip(slotId){
+    const clip = await IDB.get('audio',slotId); if(!clip) return;
+    const res = await fetch(clip.dataUrl); const blob = await res.blob();
+    const file = new File([blob], `${slotId}.wav`, {type:'audio/wav'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:'Rent Reminder Voice'});
+    } else {
+      const a=document.createElement('a'); a.href=clip.dataUrl; a.download=`${slotId}.wav`; a.click();
+      this.toast('WAV downloaded — attach in WhatsApp');
+    }
+  },
+
+  /* ---------- CAMERA BARCODE SCANNER (GLOBAL + INLINE + TORCH + BEEP) ---------- */
+  openScanner(){
+    this.openSheet('📷 Scan Room Barcode', `
+      <div class="video-box"><video id="scanVid" autoplay playsinline muted></video><div class="scan-line"></div></div>
+      <div class="row gap6 mt10">
+        <button class="btn soft full" onclick="App.toggleTorch()">🔦 Torch</button>
+        <button class="btn sec full" onclick="App.stopScanner();App.closeSheet()">Close</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row gap6">
+        <input id="manBcInp" class="input" placeholder="Or type/paste barcode..." />
+        <button class="btn" onclick="App.handleScannedCode(document.getElementById('manBcInp').value.trim())">Go</button>
+      </div>
+    `);
+    this.startCameraScan('scanVid', code=>this.handleScannedCode(code));
+  },
+  openInlineScanner(targetInputId){
+    const box=document.getElementById('inlineScanBox');
+    box.style.display='block';
+    box.innerHTML=`<div class="video-box"><video id="inScanVid" autoplay playsinline muted></video><div class="scan-line"></div></div><button class="btn xs sec mt6" onclick="App.stopScanner();document.getElementById('inlineScanBox').style.display='none'">Stop Cam</button>`;
+    this.startCameraScan('inScanVid', code=>{
+      playTone('scan');
+      document.getElementById(targetInputId).value = code;
+      this.stopScanner(); box.style.display='none';
+      this.toast('Scanned: '+code);
+    });
+  },
+  async startCameraScan(videoId, onCode){
+    this.stopScanner();
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+      this.scannerStream = stream;
+      const vid = document.getElementById(videoId); if(!vid) return;
+      vid.srcObject = stream;
+      if('BarcodeDetector' in window){
+        const det = new BarcodeDetector({formats:['code_128','qr_code','ean_13','code_39']});
+        this.scannerTimer = setInterval(async()=>{
+          if(!vid || vid.readyState<2) return;
+          try{const codes=await det.detect(vid); if(codes.length){onCode(codes[0].rawValue);}}catch(e){}
+        }, 350);
+      } else {
+        this.toast('Auto BarcodeDetector unsupported on this browser — use manual box');
+      }
+    }catch(e){this.toast('Camera permission required');}
+  },
+  async toggleTorch(){
+    try{
+      const track=this.scannerStream?.getVideoTracks()[0];
+      if(!track) return;
+      const caps=track.getCapabilities?.();
+      if(!caps?.torch) return this.toast('Torch not available');
+      this._torchOn=!this._torchOn;
+      await track.applyConstraints({advanced:[{torch:this._torchOn}]});
+    }catch(e){this.toast('Torch unavailable');}
+  },
+  stopScanner(){
+    clearInterval(this.scannerTimer); this.scannerTimer=null;
+    if(this.scannerStream){this.scannerStream.getTracks().forEach(t=>t.stop());this.scannerStream=null;}
+  },
+  handleScannedCode(code){
+    if(!code) return;
+    this.stopScanner(); playTone('scan');
+    const rm = this.state.rooms.find(r=>String(r.barcode).toLowerCase()===code.toLowerCase() || String(r.roomNo).toLowerCase()===code.toLowerCase());
+    if(rm){this.openPayModal(rm.id); this.toast('Matched Room '+rm.roomNo);}
+    else{this.toast('Unknown barcode — Opening Add Room'); this.openRoomForm(null, code);}
+  },
+
+  /* ---------- BOOK ENTRY GRID & SMART CSV/PASTE IMPORTER ---------- */
+  openBookGrid(){
+    const rooms=this.getFilteredRooms();
+    this.openSheet(`Book Entry Grid • ${fmtMonth(this.month)}`, `
+      <div class="tbl-wrap"><table class="grid">
+        <tr><th>Room</th><th>Rent</th><th>Prev</th><th>Curr</th><th>Extra</th></tr>
+        ${rooms.map(r=>{const rd=this.getReading(r,this.month);return `<tr>
+          <td><b>${esc(r.roomNo)}</b></td>
+          <td><input type="number" class="input bg-r" data-id="${r.id}" style="width:70px;padding:4px" value="${rd.rentOverride??r.rent}"></td>
+          <td><input type="number" class="input bg-p" data-id="${r.id}" style="width:65px;padding:4px" value="${rd.prev}"></td>
+          <td><input type="number" class="input bg-c" data-id="${r.id}" style="width:65px;padding:4px" value="${rd.curr??''}"></td>
+          <td><input type="number" class="input bg-e" data-id="${r.id}" style="width:60px;padding:4px" value="${rd.extra||0}"></td>
+        </tr>`;}).join('')}
+      </table></div>
+      <button class="btn ok full mt10" onclick="App.saveBookGrid()">Save All Grid Entries</button>
+    `);
+  },
+  saveBookGrid(){
+    this.getFilteredRooms().forEach(r=>{
+      const rv=document.querySelector(`.bg-r[data-id="${r.id}"]`)?.value;
+      const pv=document.querySelector(`.bg-p[data-id="${r.id}"]`)?.value;
+      const cv=document.querySelector(`.bg-c[data-id="${r.id}"]`)?.value;
+      const ev=document.querySelector(`.bg-e[data-id="${r.id}"]`)?.value;
+      const rd=this.getReading(r,this.month);
+      this.state.readings[`${r.id}_${this.month}`]={
+        ...rd, rentOverride:Number(rv)===Number(r.rent)?null:Number(rv),
+        prev:Number(pv)||0, curr:cv===''?null:Number(cv), extra:Number(ev)||0, updatedAt:Date.now()
+      };
+    });
+    this.saveLocal(); this.closeSheet(); this.render(); playTone('ok'); this.toast('Book Grid saved');
+  },
+  openCsvImporter(){
+    this.openSheet('Smart CSV / Copy-Paste Importer',`
+      <div class="muted mb6">Format per line: <b>RoomNo, TenantName, Phone, Rent, InitMeter, OpeningDue</b> (comma or tab separated)</div>
+      <textarea id="csvImpBox" rows="6" class="input" placeholder="101, Rahul Kumar, 9876543210, 3500, 120, 0&#10;102, Amit Singh, 9811223344, 4000, 85, 500"></textarea>
+      <button class="btn ok full mt10" onclick="App.runCsvImport()">Import Rooms</button>
+    `);
+  },
+  runCsvImport(){
+    const lines=document.getElementById('csvImpBox').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+    const bldg=this.bldg==='ALL'?this.state.buildings[0]:this.bldg;
+    let added=0;
+    for(const l of lines){
+      const parts=l.split(/[\t,]/).map(s=>s.trim());
+      if(!parts[0] || parts[0].toLowerCase()==='roomno') continue;
+      this.state.rooms.push({
+        id:uid('rm'), building:bldg, roomNo:parts[0], barcode:this.genUniqueBarcode(bldg,parts[0]),
+        tenantName:parts[1]||'Tenant', phone:parts[2]||'', rent:Number(parts[3])||0,
+        bijliRate:this.state.settings.defaultBijliRate||10, initMeter:Number(parts[4])||0,
+        openingDue:Number(parts[5])||0, moveInDate:new Date().toISOString().slice(0,10),
+        startMonth:this.month, depositRule:'security', securityDeposit:0, advanceRent:0, advanceUsed:0,
+        people:[], kycIds:[], photoId:'', updatedAt:Date.now()
+      });
+      added++;
+    }
+    this.saveLocal(); this.closeSheet(); this.render(); playTone('ok'); this.toast(`Imported ${added} rooms`);
+  },
+
+  /* ---------- VIEW 7: SETTINGS, BUILDING RENAME, DIAGNOSTICS, BACKUPS ---------- */
+  viewSettings(){
+    const s=this.state.settings;
+    const lsKB = Math.round((localStorage.getItem(STORAGE_KEY)||'').length/1024);
+    return `
+      <div class="card">
+        <div class="card-title"><span>🎨 Branding, Theme & Language</span></div>
+        <div class="grid2">
+          <div class="field"><label>App Name</label><input class="input" value="${esc(s.appName)}" onchange="App.state.settings.appName=this.value;App.saveLocal();App.applyAppearance()" /></div>
+          <div class="field"><label>Language</label>
+            <select onchange="App.state.settings.lang=this.value;App.saveLocal();App.applyAppearance();App.render()">
+              <option value="hinglish" ${s.lang==='hinglish'?'selected':''}>Hinglish</option>
+              <option value="hindi" ${s.lang==='hindi'?'selected':''}>हिंदी (Hindi)</option>
+              <option value="english" ${s.lang==='english'?'selected':''}>English</option>
+            </select>
+          </div>
+        </div>
+        <div class="tabs-pill">
+          ${['royal','dark','violet','teal','emerald','rose'].map(th=>`<button class="chip ${s.theme===th?'active':''}" onclick="App.state.settings.theme='${th}';App.saveLocal();App.applyAppearance();App.render()">${th.toUpperCase()}</button>`).join('')}
+        </div>
+        <div class="grid3">
+          <div class="field"><label>UPI ID</label><input class="input" value="${esc(s.upiId)}" onchange="App.state.settings.upiId=this.value;App.saveLocal()" placeholder="name@upi" /></div>
+          <div class="field"><label>Due Day</label><input type="number" class="input" value="${s.dueDay}" onchange="App.state.settings.dueDay=+this.value||5;App.saveLocal()" /></div>
+          <div class="field"><label>Late Fine ₹</label><input type="number" class="input" value="${s.lateFineAmt}" onchange="App.state.settings.lateFineAmt=+this.value||0;App.saveLocal()" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🏢 Rename Building (Auto-Propagates Everywhere)</span></div>
+        <div class="grid2">
+          <select id="renOld">${this.state.buildings.map(b=>`<option>${esc(b)}</option>`).join('')}</select>
+          <input id="renNew" class="input" placeholder="New building name" />
+        </div>
+        <button class="btn sm soft full mt6" onclick="App.renameBuilding()">Rename & Propagate</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🔐 Security & Cloud Account</span></div>
+        <div class="grid2 mb6">
+          <input id="setPinInp" class="input" maxlength="4" inputmode="numeric" value="${esc(s.pin)}" placeholder="4-Digit PIN (blank=off)" />
+          <button class="btn sm soft" onclick="App.state.settings.pin=document.getElementById('setPinInp').value.trim();App.saveLocal();App.toast('PIN updated')">Set PIN</button>
+        </div>
+        <div class="row wrap gap6">
+          <button class="btn sm sec" onclick="document.getElementById('authScreen').classList.add('open')">☁ Cloud Config / Login</button>
+          <button class="btn sm sec" onclick="App.openChangePass()">🔑 Change Password</button>
+          <button class="btn sm bad" onclick="App.safeLogout()">🚪 Safe Logout</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>💾 Data Tools & Time Machine</span></div>
+        <div class="row wrap gap6">
+          <button class="btn sm ok" onclick="App.exportFullJSON()">Full JSON + KYC Backup</button>
+          <label class="btn sm soft" style="cursor:pointer">Restore JSON<input type="file" accept=".json" hidden onchange="App.importFullJSON(this.files[0])"></label>
+          <button class="btn sm sec" onclick="App.exportOwnerCSV()">Owner CSV</button>
+          <button class="btn sm sec" onclick="App.openCsvImporter()">CSV / Paste Import</button>
+          <button class="btn sm warn" onclick="App.undoLastBackup()">⏪ Undo Last Auto-Backup</button>
+          <button class="btn sm sec" onclick="App.restoreConflictBackup()">Restore Conflict Backup</button>
+          <button class="btn sm sec" onclick="playTone('scan');setTimeout(()=>playTone('pay'),220);setTimeout(()=>playTone('err'),500);App.toast('Audio + Haptics Tested')">🔊 Sound Test</button>
+          <button class="btn sm bad" onclick="App.fullZeroReset()">⚠ Full Zero Reset</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🩺 Live Diagnostics</span><span class="badge ok">${navigator.onLine?'Online':'Offline'}</span></div>
+        <div class="muted num">
+          Storage: <b>${lsKB} KB</b> • Rooms: <b>${this.state.rooms.length}</b> • Payments: <b>${this.state.payments.length}</b> • Archive: <b>${this.state.archive.length}</b> • Trash: <b>${this.state.trash.length}</b> • SW: <b>${'serviceWorker' in navigator?'Supported':'No'}</b> • Auth: <b>${Cloud.user?Cloud.user.email:'Local/Offline'}</b>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🎛 20 Feature Toggles</span></div>
+        ${Object.keys(DEFAULT_TOGGLES).map(k=>`
+          <div class="toggle-row">
+            <span style="font-size:13px">${esc(TOGGLE_LABELS[k])}</span>
+            <label class="switch"><input type="checkbox" ${s.toggles[k]?'checked':''} onchange="App.state.settings.toggles['${k}']=this.checked;App.saveLocal();App.applyAppearance();App.render()" /><span class="slider"></span></label>
+          </div>`).join('')}
+      </div>
+    `;
+  },
+
+  renameBuilding(){
+    const oldN=document.getElementById('renOld').value, newN=document.getElementById('renNew').value.trim();
+    if(!newN || oldN===newN) return this.toast('Enter a different new name');
+    this.state.buildings = this.state.buildings.map(b=>b===oldN?newN:b);
+    this.state.rooms.forEach(r=>{if(r.building===oldN){r.building=newN;r.updatedAt=Date.now();}});
+    this.state.payments.forEach(p=>{if(p.building===oldN){p.building=newN;p.updatedAt=Date.now();}});
+    this.state.expenses.forEach(e=>{if(e.building===oldN){e.building=newN;e.updatedAt=Date.now();}});
+    this.state.payouts.forEach(p=>{if(p.building===oldN){p.building=newN;p.updatedAt=Date.now();}});
+    this.state.archive.forEach(a=>{if(a.building===oldN)a.building=newN;});
+    this.state.trash.forEach(t=>{if(t.building===oldN)t.building=newN;});
+    if(this.state.landlords[oldN]){this.state.landlords[newN]=this.state.landlords[oldN];delete this.state.landlords[oldN];}
+    Object.keys(this.state.boardBills).forEach(k=>{
+      if(k.startsWith(oldN+'_')){this.state.boardBills[newN+k.slice(oldN.length)]=this.state.boardBills[k];delete this.state.boardBills[k];}
+    });
+    if(this.bldg===oldN) this.bldg=newN;
+    this.saveLocal(); this.render(); playTone('ok'); this.toast(`Renamed "${oldN}" → "${newN}" across all records`);
+  },
+  openChangePass(){
+    this.openSheet('Change Cloud Password',`
+      <div class="field"><label>New Password (min 6 chars)</label><input id="cpNew" type="password" class="input" /></div>
+      <button class="btn full" onclick="App.doChangePass()">Update Password</button>
+    `);
+  },
+  async doChangePass(){
+    const np=document.getElementById('cpNew').value;
+    if(np.length<6) return this.toast('Min 6 characters required');
+    try{await Cloud.changePass(np);this.closeSheet();playTone('ok');this.toast('Password updated');}catch(e){this.toast(e.message);}
+  },
+  async exportFullJSON(){
+    const docs = await IDB.all('docs');
+    const audio = await IDB.all('audio');
+    const pack = {exportedAt:new Date().toISOString(), state:this.state, docs, audio};
+    this.downloadFile(`RentFlowPro_FullBackup_${this.month}.json`, JSON.stringify(pack), 'application/json');
+    this.toast('Full Backup with KYC exported');
+  },
+  async importFullJSON(file){
+    if(!file) return;
+    try{
+      const pack = JSON.parse(await file.text());
+      if(!pack.state) throw new Error('Invalid backup file');
+      this.state = {...makeDefaultState(), ...pack.state};
+      for(const d of (pack.docs||[])) await IDB.put('docs',d);
+      for(const a of (pack.audio||[])) await IDB.put('audio',a);
+      this.saveLocal(); this.applyAppearance(); this.render(); playTone('pay'); this.toast('Backup & KYC restored');
+    }catch(e){playTone('err');this.toast('Restore failed: '+e.message);}
+  },
+  exportOwnerCSV(){
+    const rows=['Building,Room,Tenant,Phone,Rent,Bijli,Extra,Pichla,Gross,Paid,Baki'];
+    this.getFilteredRooms().forEach(r=>{
+      const b=this.getRoomBill(r,this.month);
+      rows.push(`"${r.building}","${r.roomNo}","${r.tenantName}","${r.phone}",${b.rent},${b.bijli},${b.extra+b.lateFine},${b.pichlaBaki},${b.gross},${b.paid},${b.baki}`);
+    });
+    this.downloadFile(`Owner_Ledger_${this.month}.csv`,rows.join('\n'),'text/csv');
+  },
+  async undoLastBackup(){
+    const snaps=(await IDB.all('snapshots')).filter(s=>!s.conflict).sort((a,b)=>b.ts-a.ts);
+    const target=snaps[1]||snaps[0];
+    if(!target) return this.toast('No Time Machine snapshots available');
+    if(!confirm(`Restore snapshot from ${new Date(target.ts).toLocaleString()} (${target.rooms} rooms)?`)) return;
+    this.state=JSON.parse(target.data);
+    this.saveLocal(); this.applyAppearance(); this.render(); playTone('ok'); this.toast('Restored from Time Machine');
+  },
+  async restoreConflictBackup(){
+    const cb=await IDB.get('snapshots','conflict_backup');
+    if(!cb) return this.toast('No Conflict Backup found');
+    this.state=JSON.parse(cb.data);
+    this.saveLocal(); this.applyAppearance(); this.render(); playTone('ok'); this.toast('Conflict Backup restored');
+  },
+  async fullZeroReset(){
+    if(!confirm('⚠ STEP 1/2: Erase ALL rooms, payments, bills, and local files?')) return;
+    const check = prompt('⚠ STEP 2/2: Type RESET to confirm Full Zero Reset:');
+    if(check!=='RESET') return this.toast('Reset cancelled');
+    await IDB.clearAll();
+    this.state = makeDefaultState();
+    this.state.zeroResetAt = Date.now();
+    this.saveLocal(); this.applyAppearance(); this.render(); playTone('err'); this.toast('Full Zero Reset complete');
+  },
+
+  /* ---------- SHEET & FILE HELPERS ---------- */
+  openSheet(title, html){
+    document.getElementById('sheetTitle').textContent=title;
+    document.getElementById('sheetBody').innerHTML=html;
+    document.getElementById('sheetBg').classList.add('open');
+  },
+  closeSheet(){
+    this.stopScanner();
+    document.getElementById('sheetBg').classList.remove('open');
+  },
+  downloadFile(name, content, mime){
+    const blob=new Blob([content],{type:mime}), a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=name; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  }
+};
+
+window.App = App;
+window.IDB = IDB;
+window.playTone = playTone;
+App.init();
+</script>
+</body>
+</html>
